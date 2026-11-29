@@ -11,7 +11,7 @@ Web personal de portfolio (Product Designer & UX Specialist, Aarhus). Habla con 
 - Eventos de Analytics (`track.js`, en todas las páginas): cada clic en un enlace al CV envía `cv_open` al dataLayer (con `cv_link_text`, `cv_link_place` footer/menu/page y `page_path`); la 404 envía `page_not_found`. En GTM hay que crear un activador de evento personalizado para cada uno y una etiqueta de evento de GA4.
 - Página 404 (`404.html`, Vercel la sirve sola para cualquier enlace que no existe): "Error 404" + "This page took a *wrong turn*." + intro + botones "Back to home" / "See my work"; todas las rutas empiezan por "/" para que funcione en cualquier profundidad; `noindex`.
 - Carga externa: Google Tag Manager (arriba) y las fuentes de Google Fonts: DM Sans 500 (titulares, `--font-display`, también en cursiva para el saludo) e Inter 400/500/600 (texto, `--font`), las del "Warm Design System" de José (artifact https://claude.ai/artifact/ENaTEYr8ja8UbW9JrNJEEf).
-- Despliegue previsto: Vercel (plan Hobby), como sitio estático. Aún NO publicado: José tiene que iniciar sesión en Vercel. Primero en URL `.vercel.app`; `josellovet.com` se conecta después, solo cuando él lo diga.
+- Despliegue: PUBLICADO en Vercel (plan Hobby, sitio estático) con el dominio josellovet.com conectado. Cada push a `main` en GitHub actualiza la web. `vercel.json` activa `cleanUrls`: las páginas se ven sin `.html` (josellovet.com/about, /work, /case#id=…) y los enlaces con `.html` redirigen a la versión limpia. En el código los enlaces siguen con `.html` a propósito, para que la web funcione también en local (`python3 -m http.server`) y en la vista previa de Claude; Vercel los limpia con una redirección. Mientras esté "en construcción", la portada pública es `index.html` (ver Estructura).
 
 ## Origen y límites
 - Textos de presentación: centrados en cómo José ayuda a la empresa y en lo que la empresa busca. NO mencionar el máster ni el "background in advertising" en intros (José cree que resta seriedad); la formación solo va en Education de About.
@@ -72,7 +72,6 @@ Web personal de portfolio (Product Designer & UX Specialist, Aarhus). Habla con 
 - Nombrar el tercer design system (Approach de About, "Built to scale") cuando José diga cuál es.
 - (Hecho) Hover de Selected work: ver "Selected work" en Interacciones.
 - Banner de consentimiento de cookies para Google Analytics (GDPR), si José quiere cumplirlo.
-- Publicar en Vercel.
 
 ## Cómo trabajar
 - **Flujo obligatorio:** todo cambio se enseña primero a José en una vista previa (artifact con la web completa). Solo se hace commit y push a GitHub cuando José lo confirma.
