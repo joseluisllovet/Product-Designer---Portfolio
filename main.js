@@ -458,3 +458,8 @@ function findEgg(id) {
 renderEggs();
 
 $('#year').textContent = new Date().getFullYear();
+
+// Touch screens have no hover: tapping the photo brings its colour back (and taking it away).
+$('.hero__avatar')?.addEventListener('click', (e) => {
+  if (matchMedia('(hover: none)').matches) e.currentTarget.classList.toggle('is-color');
+});

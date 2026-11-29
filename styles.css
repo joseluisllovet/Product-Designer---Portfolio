@@ -52,6 +52,8 @@ html[data-theme='dark'] {
 }
 html {
   -webkit-text-size-adjust: 100%;
+  /* taps give their own feedback (see "Touch screens"), not the grey flash */
+  -webkit-tap-highlight-color: transparent;
 }
 html.locked {
   overflow: hidden;
@@ -107,7 +109,8 @@ section[id] {
   width: 100%;
   max-width: var(--max);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
 }
 .section {
   padding-top: var(--space);
@@ -252,7 +255,8 @@ section[id] {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding-inline: var(--gutter);
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
   background: var(--bg);
   border-bottom: 1px solid transparent;
   transition: border-color 0.3s;
@@ -358,9 +362,15 @@ html[data-theme='dark'] .nav__sun {
   z-index: 49;
   background: var(--bg);
   border-bottom: 1px solid var(--line);
-  padding: 12px var(--gutter) 24px;
+  padding: 12px max(var(--gutter), env(safe-area-inset-right)) 24px
+    max(var(--gutter), env(safe-area-inset-left));
   display: flex;
   flex-direction: column;
+  /* phones held sideways are shorter than the menu: let it scroll */
+  max-height: calc(100vh - 64px);
+  max-height: calc(100dvh - 64px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   transform: translateY(-12px);
   opacity: 0;
   pointer-events: none;
@@ -1118,7 +1128,7 @@ html[data-theme='dark'] .nav__sun {
 /* Footer */
 .foot {
   padding-top: 96px;
-  padding-bottom: 40px;
+  padding-bottom: calc(40px + env(safe-area-inset-bottom));
   margin-top: var(--space);
   background: var(--soft);
 }
@@ -1830,6 +1840,70 @@ dialog.closing::backdrop {
   }
 }
 
+/* Touch screens: no hover, so taps get the same terracotta feedback while the
+   finger is down, and small text links get a bigger invisible hit area. */
+@media (hover: none) {
+  .nav__anchors a:active,
+  .nav__sheet > a:active,
+  .link-u:active,
+  .card__link:active,
+  .card__icon:active,
+  .foot__talk:active,
+  .foot__bar a:active,
+  .case:active .case__title,
+  .case:active .case__link,
+  .client:active .client__logo,
+  .exp__btn:active .exp__co {
+    color: var(--brand);
+  }
+  .case:not(.case--feature):active .case__media,
+  .case--feature:active {
+    border-color: var(--brand);
+  }
+  .btn--primary:active {
+    background: var(--brand-active);
+  }
+  .btn--ghost:active,
+  .icon-btn:not([disabled]):active,
+  .nav__menu:active,
+  .nav__theme:active,
+  .sheet__close:active {
+    color: var(--brand);
+    border-color: var(--brand);
+  }
+  /* the photo can't wait for a hover: a tap brings the colour back */
+  .hero__avatar.is-color {
+    filter: none;
+  }
+}
+@media (pointer: coarse) {
+  .nav__anchors a,
+  .link-u,
+  .card__link,
+  .foot__bar a,
+  .stack dt a,
+  .dots button {
+    position: relative;
+  }
+  .nav__anchors a::before,
+  .link-u::before,
+  .card__link::before,
+  .foot__bar a::before,
+  .stack dt a::before {
+    content: '';
+    position: absolute;
+    inset: -12px -6px;
+  }
+  .dots {
+    gap: 10px;
+  }
+  .dots button::before {
+    content: '';
+    position: absolute;
+    inset: -19px -5px;
+  }
+}
+
 /* Responsive */
 @media (max-width: 1100px) {
   .nav__anchors {
@@ -1941,6 +2015,22 @@ dialog.closing::backdrop {
     width: 100%;
     margin-top: 16px;
     height: calc(100% - 16px);
+  }
+}
+@media (min-width: 600px) and (max-width: 860px) {
+  .stats {
+    grid-auto-flow: column;
+    gap: 24px;
+  }
+  .work .case:not(.case--feature) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+  }
+  .card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
   }
 }
 @media (max-width: 520px) {

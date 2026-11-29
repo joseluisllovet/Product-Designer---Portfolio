@@ -489,6 +489,7 @@ html[data-theme='dark'] .stack__logo img {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100svh;
 }
 .uc-page .foot {
   margin-top: auto;
@@ -599,6 +600,7 @@ html[data-theme='dark'] .stack__logo img {
 /* 404 */
 .nf {
   min-height: calc(100vh - 300px);
+  min-height: calc(100svh - 300px);
   padding-top: 120px;
 }
 .nf__title {
