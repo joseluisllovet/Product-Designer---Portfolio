@@ -466,6 +466,22 @@ html[data-theme='dark'] .nav__sun {
   left: 16px;
   bottom: 14px;
 }
+/* a real image instead of the mockup: it fills the frame (images stay light in dark mode) */
+.ph--img::after {
+  content: none;
+}
+.ph--img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* on the case cards a real screenshot keeps its own shape, nothing cropped */
+.case__media.ph--img {
+  aspect-ratio: auto;
+}
+.case__media.ph--img img {
+  height: auto;
+}
 .mock-browser {
   width: 78%;
   aspect-ratio: 16/10;
@@ -1043,6 +1059,21 @@ dialog.closing::backdrop {
 }
 .reveal__before {
   background: var(--tint);
+}
+/* with real screenshots the frame takes the AFTER screen's shape (1440×1024 exports), so
+   the new design shows whole; the BEFORE screen fills the frame, anchored top left */
+.reveal:has(img) {
+  aspect-ratio: 1440 / 1024;
+}
+.reveal__layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  pointer-events: none;
+}
+.reveal__after img {
+  object-fit: contain;
 }
 .reveal__after {
   background: var(--soft);

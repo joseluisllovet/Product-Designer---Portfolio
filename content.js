@@ -8,6 +8,9 @@
 //   role, industry, timeline   the facts on the Work page cards
 //   product   what the product is, on the Work page cards
 //   slides    screens carousel in the case study: [title, caption]
+//   image     optional main image: [file, alt text, width if not 2000]; the case header shows it, and the cards on
+//             Home and Work too unless cardImage is set (until then, the grey mockup)
+//   cardImage optional image for the Home and Work cards, if it should differ: [file, alt text]
 const CASES = [
   {
     id: 'aeroguest-ds',
@@ -17,6 +20,15 @@ const CASES = [
     role: 'Product Designer, sole owner of the system',
     industry: 'Hospitality, B2B2C SaaS',
     timeline: '6 months, 2025',
+    image: [
+      'images/cases/ds-cover.webp',
+      'The new Reservations screen in AeroGuest Flow, built on the design system',
+    ],
+    cardImage: [
+      'images/cases/ds-card.webp',
+      'The Reservations screen in AeroGuest Flow, rebuilt on the new design system',
+      1620,
+    ],
     product:
       'AeroGuest runs on three products: Zest, the internal software for hotel teams; Flow, where hotels manage guests, reservations and orders; and the Web & App guests use to check in, open doors, order and check out.',
     slides: [

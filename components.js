@@ -8,15 +8,27 @@ const browser =
 const arrows =
   '<div class="arrows"><button class="icon-btn" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg></button><button class="icon-btn" data-dir="1" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5"/></svg></button></div>';
 
-// Kicker, title and line under it, as on every case card. `extra` goes before the link.
-const caseText = (c, { heading, link, extra = '' }) => `
+// A case's main image (full-size file and a 1200 px one for small screens) or the grey mockup
+const caseImage = (
+  c,
+  cls,
+  label,
+  { lazy = true, sizes = '(max-width: 860px) 100vw, 600px' } = {},
+) =>
+  c.image
+    ? `<div class="ph ph--img ${cls}"><img src="${c.image[0]}" srcset="${c.image[0].replace('.webp', '-1200.webp')} 1200w, ${c.image[0]} ${c.image[2] || 2000}w" sizes="${sizes}" alt="${c.image[1]}"${lazy ? ' loading="lazy"' : ''} decoding="async"></div>`
+    : `<div class="ph ${cls}" data-ph="${label}">${browser}</div>`;
+
+// Kicker, title and line under it, as on every case card. `extra` goes before the link;
+// the card shows `cardImage` when the case has one, otherwise its main image.
+const caseText = (c, { heading, link, extra = '', image = c.cardImage || c.image }) => `
     <div class="case__text">
       <p class="case__kicker">${c.kicker[0]}<span>${c.kicker[1]}</span></p>
       <${heading} class="case__title">${c.title}</${heading}>
       <p class="case__sub">${c.sub}</p>${extra}
       <a class="case__link" href="case.html#id=${c.id}" aria-label="${link}: ${c.title}">${link} <span aria-hidden="true">→</span></a>
     </div>
-    <div class="ph case__media" data-ph="Case image · 16:10">${browser}</div>`;
+    ${caseImage({ ...c, image }, 'case__media', 'Case image · 16:10')}`;
 
 // Horizontal carousel: a .track of slides, .dots and the arrows above
 function initCarousel(root) {

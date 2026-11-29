@@ -6,7 +6,8 @@
 // version cards) and groups of sections for the left-hand menu.
 // Section blocks: p (paragraphs, <b> = highlighted), quote, rows [title, text],
 // table {head, rows}, cards [title, tag, text, note], duel {left, right},
-// steps [title, text, figure], reveals [title, text], screens, pending.
+// steps [title, text, figure], reveals [title, text, before image, after image]
+// (images are optional: without them the grey mockup shows), screens, pending.
 const STORIES = {
   'aeroguest-ds': {
     lede: 'Three products were built from screenshots and copy-paste. I built one design system for all of them, from scratch, while they kept shipping.',
@@ -205,10 +206,26 @@ const STORIES = {
               [
                 'Reservations',
                 'Bookings in the old Flow, then rebuilt with the AeroGuest Design System.',
+                'images/cases/ds-reservations-before.webp',
+                'images/cases/ds-reservations-after.webp',
               ],
               [
                 'Detail page',
                 'The same reservation, with details in tabs and actions in one column.',
+                'images/cases/ds-detail-before.webp',
+                'images/cases/ds-detail-after.webp',
+              ],
+              [
+                'Inbox',
+                'The room number and a link to the reservation now sit in the conversation header.',
+                'images/cases/ds-inbox-before.webp',
+                'images/cases/ds-inbox-after.webp',
+              ],
+              [
+                'Settings',
+                'Two rows of tabs became one grouped side menu.',
+                'images/cases/ds-settings-before.webp',
+                'images/cases/ds-settings-after.webp',
               ],
             ],
           },

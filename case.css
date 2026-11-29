@@ -581,3 +581,276 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
     font-size: 20px;
   }
 }
+
+/* ===== Version B (alternative under review): outcome first ===== */
+.csb-head {
+  padding-top: 56px;
+}
+.csb-kicker {
+  margin: 32px 0 16px;
+  color: var(--brand);
+}
+.csb-title {
+  max-width: 22ch;
+}
+.csb-head .cs-lede {
+  max-width: 60ch;
+}
+/* facts in one row under the title instead of a column on the right */
+.csb-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  gap: 16px 32px;
+  margin: 40px 0 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.csb-facts dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.csb-facts dd {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--ink);
+}
+/* body: the same left-hand menu as version A, following the chapters below */
+.csb-body {
+  padding-top: var(--space);
+}
+.csb-toc {
+  padding-top: 0;
+  border-top: 0;
+}
+.csb-toc__bar {
+  height: 2px;
+  margin-bottom: 20px;
+  background: var(--line);
+}
+.csb-toc__bar i {
+  display: block;
+  width: calc(var(--p, 0) * 100%);
+  height: 100%;
+  background: var(--ink);
+}
+.csb-main {
+  min-width: 0;
+  max-width: 880px;
+}
+.csb-chapter {
+  scroll-margin-top: 96px;
+}
+.csb-chapter + .csb-chapter {
+  margin-top: var(--space);
+  padding-top: var(--space);
+  border-top: 1px solid var(--line);
+}
+.csb-chapter__n span {
+  margin-right: 6px;
+  color: var(--brand);
+}
+.csb-chapter__title {
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.csb-chapter__lede {
+  max-width: 62ch;
+  margin-top: 20px;
+  font-size: 18px;
+  color: var(--muted);
+}
+.csb-results {
+  margin-top: 24px;
+}
+.csb-results .cs-section {
+  max-width: 880px;
+}
+/* problem and context sections as short cards */
+.csb-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+.csb-card {
+  padding: 28px;
+  background: var(--soft);
+  border-radius: var(--radius-lg);
+  scroll-margin-top: 96px;
+}
+
+.csb-card__t {
+  font-size: 18px;
+  font-weight: 600;
+}
+.csb-card > p {
+  margin-top: 12px;
+  color: var(--body);
+}
+/* folded detail: the full reasoning stays one click away */
+.csb-more {
+  margin-top: 16px;
+}
+.csb-more summary {
+  display: inline-flex;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand);
+  cursor: pointer;
+  list-style: none;
+}
+.csb-more summary::-webkit-details-marker {
+  display: none;
+}
+.csb-more summary::after {
+  content: '↓';
+  transition: transform 0.16s var(--ease-standard);
+}
+.csb-more[open] summary::after {
+  transform: rotate(180deg);
+}
+.csb-more[open] > :not(summary) {
+  margin-top: 16px;
+}
+/* decisions as numbered steps */
+.csb-steps {
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.csb-step {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 24px;
+  padding: 40px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 96px;
+}
+.csb-step__n {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 1;
+  color: var(--brand);
+}
+.csb-step__t {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.csb-step__q {
+  max-width: 60ch;
+  margin-top: 12px;
+  font-size: 18px;
+  color: var(--muted);
+}
+.csb-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 760px;
+  margin: 24px 0 0;
+}
+.csb-choice div {
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.csb-choice__call {
+  border-color: var(--brand) !important;
+}
+.csb-choice dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.csb-choice__call dt {
+  color: var(--brand);
+}
+.csb-choice dd {
+  margin: 6px 0 0;
+  font-weight: 500;
+  color: var(--ink);
+}
+.csb-step .cs-text,
+.csb-step .cs-table,
+.csb-step .cs-cards,
+.csb-step .cs-steps {
+  max-width: 760px;
+}
+/* A / B layout switch, only while comparing */
+.ver-switch {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 6px 6px 16px;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ver-switch span {
+  margin-right: 8px;
+  opacity: 0.7;
+}
+.ver-switch a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 99px;
+}
+.ver-switch a[aria-current] {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+@media (max-width: 860px) {
+  .csb-step {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .csb-step__n {
+    font-size: 36px;
+  }
+  .csb-step__t {
+    font-size: 24px;
+  }
+  .csb-choice {
+    grid-template-columns: 1fr;
+  }
+  .csb-card {
+    padding: 22px;
+  }
+}
+
+/* comparators grow out of the text column to the right: as wide as the content on a laptop,
+   wider still on large screens, so the screenshots can be read */
+@media (min-width: 1101px) {
+  .cs-section .ba__list {
+    width: max(100%, calc(50vw + 176px));
+  }
+}
+
+/* the case header keeps the main image's own shape (2000×1256), on every screen */
+.cs-hero.ph--img {
+  aspect-ratio: 2000 / 1256;
+}

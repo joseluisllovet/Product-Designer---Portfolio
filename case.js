@@ -7,10 +7,13 @@ const oldScreen =
   '<div class="scr scr--old"><div class="scr__side"></div><div class="scr__main"></div></div>';
 const newScreen =
   '<div class="scr scr--new"><div class="scr__side"><i></i><i></i><i></i><i></i><i></i></div><div class="scr__main"><div class="scr__bar"><i></i><i></i><i></i></div><div class="scr__kpi"><i></i><i></i><i></i></div><div class="scr__rows"></div></div></div>';
-const revealHTML = (title, text) => `<figure>
+// A real screenshot when there is one (images/cases/…), the grey mockup until then
+const shot = (src, mockup) =>
+  src ? `<img src="${src}" alt="" loading="lazy" decoding="async">` : mockup;
+const revealHTML = (title, text, before, after) => `<figure>
     <div class="reveal">
-      <div class="reveal__layer reveal__before">${oldScreen}</div>
-      <div class="reveal__layer reveal__after">${newScreen}</div>
+      <div class="reveal__layer reveal__before">${shot(before, oldScreen)}</div>
+      <div class="reveal__layer reveal__after">${shot(after, newScreen)}</div>
       <span class="reveal__tag reveal__tag--a">Before</span>
       <span class="reveal__tag reveal__tag--b">After</span>
       <div class="reveal__line"></div>
@@ -129,10 +132,13 @@ function initReveal(el) {
     const hash = new URLSearchParams(location.hash.slice(1));
     const query = new URLSearchParams(location.search);
     const id = hash.get('id') || query.get('id');
-    return Math.max(
-      0,
-      CASES.findIndex((x) => x.id === id),
-    );
+    return [
+      Math.max(
+        0,
+        CASES.findIndex((x) => x.id === id),
+      ),
+      hash.get('v') === 'b' ? 'b' : 'a',
+    ];
   };
   let cleanups = [];
 
@@ -155,7 +161,7 @@ function initReveal(el) {
       LOGOS[company] ? `<img src="${LOGOS[company]}" alt="" width="22" height="22">` : company[0]
     }</span>`;
 
-  function render(index) {
+  function render(index, version) {
     const c = CASES[index];
 
     const data = STORIES[c.id];
@@ -232,7 +238,7 @@ function initReveal(el) {
         ${s.table ? tableHTML(s.table) : ''}
         ${s.cards ? cardsHTML(s.cards) : ''}
         ${s.steps ? stepsHTML(s.steps, s.note) : ''}
-        ${s.reveals ? `<div class="ba__list">${s.reveals.map(([t, d]) => revealHTML(t, d)).join('')}</div>` : ''}
+        ${s.reveals ? `<div class="ba__list">${s.reveals.map((r) => revealHTML(...r)).join('')}</div>` : ''}
         ${s.screens ? screensHTML() : ''}
       </section>`;
     };
@@ -250,9 +256,147 @@ function initReveal(el) {
       )
       .join('');
 
+    /* Version B (alternative under review): outcome first, then the problem, then the
+       decisions as short numbered steps with the full reasoning folded away. */
+    const short = Object.fromEntries(data.short);
+    const caseLink = (id) => `case.html#id=${id}${version === 'b' ? '&v=b' : ''}`;
+    // a section as a short card: title, its first paragraph, the rest folded away
+    const condensed = (s) => {
+      const [first, ...rest] = s.p || [];
+      const more = [
+        rest.length ? `<div class="cs-text">${paras(rest)}</div>` : '',
+        s.quote ? `<p class="cs-quote">${s.quote}</p>` : '',
+        s.rows ? rowsHTML(s.rows) : '',
+        s.table ? tableHTML(s.table) : '',
+        s.cards ? cardsHTML(s.cards) : '',
+      ].join('');
+      return `
+      <article class="csb-card" id="${s.id}">
+        <h3 class="csb-card__t">${s.title}</h3>
+        ${s.pending ? `<p class="pending">${s.pending}</p>` : ''}
+        ${first ? `<p>${first}</p>` : ''}
+        ${more.trim() ? `<details class="csb-more"><summary>Read more</summary>${more}</details>` : ''}
+      </article>`;
+    };
+    const decisionStep = (s) => {
+      const more = [
+        s.p ? `<div class="cs-text">${paras(s.p)}</div>` : '',
+        s.table ? tableHTML(s.table) : '',
+        s.cards ? cardsHTML(s.cards) : '',
+        s.steps ? stepsHTML(s.steps, s.note) : '',
+      ].join('');
+      return `
+      <li class="csb-step" id="${s.id}">
+        <span class="csb-step__n">${num(s)}</span>
+        <div>
+          <h3 class="csb-step__t">${s.title}</h3>
+          ${s.quote ? `<p class="csb-step__q">${s.quote}</p>` : ''}
+          ${
+            s.duel
+              ? `<dl class="csb-choice">
+            <div><dt>Instead of</dt><dd>${s.duel.left[1]}</dd></div>
+            <div class="csb-choice__call"><dt>I chose</dt><dd>${s.duel.right[1]}</dd></div>
+          </dl>`
+              : ''
+          }
+          ${more.trim() ? `<details class="csb-more"><summary>Read the full reasoning</summary>${more}</details>` : ''}
+        </div>
+      </li>`;
+    };
+    const group = (label) => data.groups.find((g) => g.label === label)?.sections || [];
+    const results = group('Results');
+    const problem = group('The problem');
+    const context = group('Key decisions').filter((s) => !s.decision);
+    const tocGroup = (label, items) => `
+        <p class="cs-toc__group">${label}</p>
+        <ul>${items.map(([id, t, n]) => `<li><a href="#${id}">${n ? `<span>${n}</span>` : ''}${t}</a></li>`).join('')}</ul>`;
+    // same order as Ben's case studies: the problem, the key decisions, then results and impact
+    const tocB = [
+      tocGroup(
+        'The problem',
+        problem.map((x) => [x.id, x.title]),
+      ),
+      tocGroup('Key decisions', [
+        ...context.map((x) => [x.id, x.title]),
+        ...decisions.map((x) => [x.id, x.title, num(x)]),
+      ]),
+      tocGroup(
+        'Results and impact',
+        results.map((x) => [x.id, x.title]),
+      ),
+    ].join('');
+    const storyB = () => `
+    <section class="wrap csb-head">
+      <a class="cs-back" href="work.html"><span aria-hidden="true">←</span> All work</a>
+      <p class="label csb-kicker">${c.kicker[0]} · ${c.kicker[1]}</p>
+      <h1 class="cs-title csb-title">${c.title}</h1>
+      <p class="cs-lede">${data.lede}</p>
+      <dl class="csb-facts">
+        ${pairs(data.meta)}
+        <div><dt>Read</dt><dd>${READ[c.id]}</dd></div>
+      </dl>
+      ${caseImage(c, 'cs-hero', 'Case image · 16:9', {
+        lazy: false,
+        sizes: '(max-width: 1280px) 100vw, 1216px',
+      })}
+      ${data.stats.length ? `<dl class="cs-stats">${pairs(data.stats)}</dl>` : ''}
+    </section>
+
+    ${
+      data.short.length
+        ? `<section class="cs-short">
+      <div class="wrap">
+        <h2 class="cs-short__title">The short version</h2>
+        <div class="cs-short__grid">${data.short
+          .map(([k, v]) => `<div class="cs-short__card"><p class="label">${k}</p><p>${v}</p></div>`)
+          .join('')}</div>
+      </div>
+    </section>`
+        : ''
+    }
+
+    <div class="wrap cs-body csb-body">
+      <nav class="cs-toc csb-toc" aria-label="On this page">
+        <div class="csb-toc__bar" aria-hidden="true"><i></i></div>
+        ${tocB}
+      </nav>
+      <div class="csb-main">
+        <section class="csb-chapter" id="problem">
+          <p class="label csb-chapter__n"><span>01</span> The problem</p>
+          ${short.Problem ? `<h2 class="csb-chapter__title">${short.Problem}</h2>` : ''}
+          ${short.Context ? `<p class="csb-chapter__lede">${short.Context}</p>` : ''}
+          <div class="csb-cards">${problem.map(condensed).join('')}</div>
+        </section>
+
+        <section class="csb-chapter" id="decisions">
+          <p class="label csb-chapter__n"><span>02</span> Key decisions</p>
+          ${short['What I did'] ? `<h2 class="csb-chapter__title">${short['What I did']}</h2>` : ''}
+          ${context.length ? `<div class="csb-cards">${context.map(condensed).join('')}</div>` : ''}
+          <ol class="csb-steps">${decisions.map(decisionStep).join('')}</ol>
+        </section>
+
+        <section class="csb-chapter" id="results">
+          <p class="label csb-chapter__n"><span>03</span> Results and impact</p>
+          ${short.Impact ? `<h2 class="csb-chapter__title">${short.Impact}</h2>` : ''}
+          <div class="csb-results">${results.map(sectionHTML).join('')}</div>
+        </section>
+      </div>
+    </div>`;
+
+    // layout switch, only while José compares the two versions
+    const switchHTML = `
+    <div class="ver-switch" role="group" aria-label="Case study layout">
+      <span>Layout</span>
+      <a href="case.html#id=${c.id}"${version === 'a' ? ' aria-current="true"' : ''}>A</a>
+      <a href="case.html#id=${c.id}&v=b"${version === 'b' ? ' aria-current="true"' : ''}>B</a>
+    </div>`;
+
     document.title = `${c.title} · José Llovet`;
     $('meta[name="description"]')?.setAttribute('content', data.lede);
-    $('#case-page').innerHTML = `
+    $('#case-page').innerHTML =
+      (version === 'b'
+        ? storyB()
+        : `
     <section class="wrap cs-head">
       <a class="cs-back" href="work.html"><span aria-hidden="true">←</span> All work</a>
       <div class="cs-head__grid">
@@ -265,7 +409,10 @@ function initReveal(el) {
           <div><dt>Read</dt><dd>${READ[c.id]}</dd></div>
         </dl>
       </div>
-      <div class="ph cs-hero" data-ph="Case image · 16:9">${browser}</div>
+      ${caseImage(c, 'cs-hero', 'Case image · 16:9', {
+        lazy: false,
+        sizes: '(max-width: 1280px) 100vw, 1216px',
+      })}
       ${data.stats.length ? `<dl class="cs-stats">${pairs(data.stats)}</dl>` : ''}
     </section>
 
@@ -285,14 +432,14 @@ function initReveal(el) {
     <div class="wrap cs-body cs-body--story">
       <nav class="cs-toc" aria-label="On this page">${tocHTML}</nav>
       <div class="cs-content">${data.groups.map((g) => g.sections.map(sectionHTML).join('')).join('')}</div>
-    </div>
-
+    </div>`) +
+      `
     <section class="wrap cs-more">
       <p class="label">More case studies</p>
       <div class="cs-more__grid">${[...CASES.slice(index + 1), ...CASES.slice(0, index)]
         .map(
           (o) => `
-        <a class="cs-more__card" href="case.html#id=${o.id}">
+        <a class="cs-more__card" href="${caseLink(o.id)}">
           <span class="cs-more__top">
             ${logoHTML(company(o.id))}
             <span class="cs-more__co">${company(o.id)}</span>
@@ -303,7 +450,8 @@ function initReveal(el) {
         </a>`,
         )
         .join('')}</div>
-    </section>`;
+    </section>` +
+      switchHTML;
 
     cleanups.forEach((stop) => stop());
     $$('#case-page [data-carousel]').forEach(initCarousel);
@@ -321,15 +469,32 @@ function initReveal(el) {
         }),
       { rootMargin: '-30% 0px -60% 0px' },
     );
-    $$('.cs-section').forEach((sec) => spy.observe(sec));
+    tocLinks
+      .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+      .filter(Boolean)
+      .forEach((target) => spy.observe(target));
     cleanups.push(() => spy.disconnect());
+
+    // version B: the line above the menu fills as the story is read
+    const bar = $('.csb-toc__bar');
+    if (bar) {
+      const story = $('.csb-main');
+      const progress = () => {
+        const r = story.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+        bar.style.setProperty('--p', p);
+      };
+      progress();
+      addEventListener('scroll', progress, { passive: true });
+      cleanups.push(() => removeEventListener('scroll', progress));
+    }
   }
 
-  render(state());
-  // "Next case" only changes the hash, so render again and start at the top
+  render(...state());
+  // "Next case" and the layout switch only change the hash, so render again and start at the top
   addEventListener('hashchange', () => {
     if (!/id=/.test(location.hash)) return;
-    render(state());
+    render(...state());
     scrollTo(0, 0);
   });
 }
