@@ -7,10 +7,6 @@ const browser =
   '<div class="mock-browser"><div class="mock-browser__bar"><i></i><i></i><i></i></div><div class="mock-browser__body"><div class="mock-side"></div><div class="mock-main"><div class="mock-kpis"><i></i><i></i><i></i></div><div class="mock-chart"></div></div></div></div>';
 const arrows =
   '<div class="arrows"><button class="icon-btn" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg></button><button class="icon-btn" data-dir="1" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5"/></svg></button></div>';
-const metaHTML = (rows) =>
-  '<dl class="meta">' +
-  rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('') +
-  '</dl>';
 const who = (q) =>
   (q.photo ? `<img src="${q.photo}" alt="" width="38" height="38">` : '<i></i>') +
   `<div><b>${q.name}</b><span>${q.role}</span></div>`;
@@ -30,7 +26,7 @@ fill(
       <p class="case__kicker">${c.kicker[0]}<span>${c.kicker[1]}</span></p>
       <h3 class="case__title">${c.title}</h3>
       <p class="case__sub">${c.sub.replace(/<\/?strong>/g, '')}</p>
-      <button class="case__link" data-case="${i}" aria-label="View case: ${c.title}">View case <span aria-hidden="true">→</span></button>
+      <a class="case__link" href="case.html#id=${c.id}" aria-label="View case: ${c.title}">View case <span aria-hidden="true">→</span></a>
     </div>
     <div class="ph case__media" data-ph="Case image · 16:10">${browser}</div>
   </article>`,
@@ -53,7 +49,7 @@ fill(
         <div><dt>Industry</dt><dd>${c.details[0][1]}</dd></div>
         <div><dt>Timeline</dt><dd>${c.details[2][1]}</dd></div>
       </dl>
-      <button class="case__link" data-case="${i}" aria-label="View case study: ${c.title}">View case study <span aria-hidden="true">→</span></button>
+      <a class="case__link" href="case.html#id=${c.id}" aria-label="View case study: ${c.title}">View case study <span aria-hidden="true">→</span></a>
     </div>
     <div class="ph case__media" data-ph="Case image · 16:10">${browser}</div>
   </article>`,
@@ -212,64 +208,6 @@ function initReveal(el, scroller) {
   return io;
 }
 
-function caseHTML(i) {
-  const c = CASES[i],
-    nextIndex = (i + 1) % CASES.length;
-  const slides = c.slides
-    .map(
-      ([t, d]) => `
-    <div class="slide"><div class="ph" data-ph="Screen · 16:10">${browser}</div><b>${t}</b><span>${d}</span></div>`,
-    )
-    .join('');
-  return `
-    <p class="label">Case study</p>
-    <h2 class="display" id="case-title">${c.title}</h2>
-    <p class="lede">${c.sub.replace(/<\/?strong>/g, '')}</p>
-    ${metaHTML([...c.meta, ...c.details])}
-    <div data-carousel>
-      <div class="track">${slides}</div>
-      <div class="carousel__ctrl"><div class="dots"></div>${arrows}</div>
-    </div>
-
-    <div class="sblock">
-      <p class="label">${c.context.label}</p>
-      <h3 class="h2">${c.context.h}</h3>
-      <dl class="two"><div><dt>${c.context.a[0]}</dt><dd><p>${c.context.a[1]}</p></dd></div><div><dt>${c.context.b[0]}</dt><dd><p>${c.context.b[1]}</p></dd></div></dl>
-    </div>
-
-    <div class="sblock">
-      <p class="label">${c.challenge.label}</p>
-      <h3 class="h2">${c.challenge.h}</h3>
-      <div class="flow">
-        <div><p class="small flow__from">${c.challenge.from}</p>
-          <div class="pills">${c.challenge.chips.map((x) => `<span class="pill">${x}</span>`).join('')}<span class="pill pill--dash">${c.challenge.extra}</span></div></div>
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
-        <div class="flow__card"><span class="small">${c.title}</span><b>${c.challenge.card[0]}</b><p class="small">${c.challenge.card[1]}</p></div>
-      </div>
-    </div>
-
-    <div class="sblock ba">
-      <p class="label">Before &amp; after</p>
-      <h3 class="h2">${c.ba.h}</h3>
-      <div class="ba__list">
-        ${c.ba.items.map(([t, d]) => revealHTML(t, d)).join('')}
-      </div>
-    </div>
-
-    <div class="sblock">
-      <p class="label">Result</p>
-      <h3 class="h2">${c.result.h}</h3>
-      <div class="metrics">
-        ${c.result.m.map(([n, l]) => `<div class="metric"><b>${n}</b><span>${l}</span></div>`).join('')}
-      </div>
-    </div>
-
-    <div class="sheet__next">
-      <span class="small">Next case</span>
-      <button class="btn btn--ghost" data-case="${nextIndex}">${CASES[nextIndex].title} →</button>
-    </div>`;
-}
-
 /* Dialogs */
 const html = document.documentElement;
 function openDialog(dlg) {
@@ -302,18 +240,6 @@ $$('dialog').forEach((dlg) => {
   });
 });
 
-let caseObservers = [];
-function openCase(i) {
-  const sheet = $('#case-sheet');
-  $('#case-body').innerHTML = caseHTML(i);
-  openDialog(sheet);
-  $$('[data-carousel]', sheet).forEach(initCarousel);
-  caseObservers.forEach((io) => io.disconnect());
-  caseObservers = $$('.reveal', sheet).map((el) => initReveal(el, sheet));
-  // Always start at the top, also when arriving from "Next case".
-  sheet.focus({ preventScroll: true });
-  sheet.scrollTop = 0;
-}
 function openModal(content) {
   $('#modal-body').innerHTML = content;
   openDialog($('#modal'));
@@ -418,12 +344,9 @@ anchors.filter((a) => a.hash && $(a.hash)).forEach((a) => sectionIO.observe($(a.
 document.addEventListener('click', (e) => {
   if (menuOpen() && !navSheet.contains(e.target) && !menu.contains(e.target)) setMenu(false);
 
-  const caseEl = e.target.closest('[data-case]');
   const quoteEl = e.target.closest('[data-quote]');
   const clientEl = e.target.closest('[data-client]');
-  if (caseEl) {
-    openCase(+caseEl.dataset.case);
-  } else if (quoteEl) {
+  if (quoteEl) {
     const q = QUOTES[+quoteEl.dataset.quote];
     openModal(
       `<p class="label" id="modal-title">Recommendation</p>${q.full.map((p) => `<p>${p}</p>`).join('')}<div class="who">${who(q)}</div>`,
@@ -459,57 +382,6 @@ if (hello)
       hello.classList.remove('out');
     }, 200);
   }, 5000);
-
-/* Slower, smoother scrolling: the mouse wheel and in-page links glide to their
-   target instead of jumping. Touch, keys, dialogs, carousels and reduced motion
-   keep the browser's own scrolling. */
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const EASE = 0.07; // share of the remaining distance covered each frame
-  let target = scrollY;
-  let current = scrollY;
-  let raf = 0;
-  const maxScroll = () => html.scrollHeight - innerHeight;
-  const step = () => {
-    current += (target - current) * EASE;
-    if (Math.abs(target - current) < 0.5) current = target;
-    scrollTo(0, current);
-    raf = current === target ? 0 : requestAnimationFrame(step);
-  };
-  const glideTo = (y) => {
-    if (!raf) current = scrollY;
-    target = Math.max(0, Math.min(maxScroll(), y));
-    if (!raf) raf = requestAnimationFrame(step);
-  };
-  addEventListener(
-    'wheel',
-    (e) => {
-      const busy = html.classList.contains('locked') || html.classList.contains('intro-on');
-      if (e.ctrlKey || busy || e.target.closest('dialog, .track, .nav__sheet')) return;
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      glideTo((raf ? target : scrollY) + e.deltaY * (e.deltaMode === 1 ? 40 : 1));
-    },
-    { passive: false },
-  );
-  // scrolling some other way (keys, scrollbar, touch) resets the glide
-  addEventListener(
-    'scroll',
-    () => {
-      if (!raf) target = current = scrollY;
-    },
-    { passive: true },
-  );
-  document.addEventListener('click', (e) => {
-    const link = e.target.closest('a[href^="#"]');
-    if (!link) return;
-    const hash = link.getAttribute('href');
-    const section = hash.length > 1 && hash !== '#top' ? $(hash) : null;
-    if (hash.length > 1 && hash !== '#top' && !section) return;
-    e.preventDefault();
-    const offset = section ? parseFloat(getComputedStyle(section).scrollMarginTop) || 0 : 0;
-    glideTo(section ? section.getBoundingClientRect().top + scrollY - offset : 0);
-  });
-}
 
 /* Intro: count to 100 while the line fills, then the name flies into the menu
    and becomes the logo, the screen fades and the hero comes in (see .intro in styles.css) */

@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google Tag Manager (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PDS7NKJS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // the start event GTM's "page view" triggers listen for
+  dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+</script>
 <title>Contact · José Luis Llovet · Product Designer & UX Specialist</title>
 <link rel="icon" href="images/favicon.ico" sizes="any">
 <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
@@ -12,21 +21,30 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500;1,9..40,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>
+  // Colour theme: the visitor's choice, or their system setting the first time.
+  try {
+    document.documentElement.dataset.theme =
+      localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  } catch (e) {}
+</script>
 <link rel="stylesheet" href="about.css">
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PDS7NKJS" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header class="nav" id="nav">
-  <a class="nav__name" href="index.html" aria-label="José Llovet, home"><span aria-hidden="true">Jos<span class="nav__e">e</span> Llovet</span></a>
+  <a class="nav__name" href="home.html" aria-label="José Llovet, home"><span aria-hidden="true">Jos<span class="nav__e">e</span> Llovet</span></a>
   <nav class="nav__anchors" aria-label="Pages">
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
+    <a href="home.html">Home</a>
     <a href="work.html">Work</a>
+    <a href="about.html">About</a>
     <a href="stack.html">Stack</a>
     <a class="active" href="contact.html" aria-current="page">Contact</a>
   </nav>
   <nav class="nav__links" aria-label="Actions">
-    <a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn</a>
+    <button class="nav__theme" id="theme-toggle" type="button" aria-label="Switch to dark mode"><svg class="nav__moon" viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M15 10.6A6.2 6.2 0 1 1 7.4 3a5 5 0 0 0 7.6 7.6Z"/></svg><svg class="nav__sun" viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.5v1.8M9 14.7v1.8M1.5 9h1.8M14.7 9h1.8M3.7 3.7l1.3 1.3M13 13l1.3 1.3M3.7 14.3 5 13M13 5l1.3-1.3"/></svg></button>
     <a class="btn btn--primary btn--sm" href="mailto:hello@josellovet.com">Get in touch</a>
     <button class="nav__menu" id="nav-menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav-sheet">
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6h14"/><path d="M2 12h14"/></svg>
@@ -34,14 +52,13 @@
   </nav>
 </header>
 <div class="nav__sheet" id="nav-sheet" inert>
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
+  <a href="home.html">Home</a>
   <a href="work.html">Work</a>
+  <a href="about.html">About</a>
   <a href="stack.html">Stack</a>
   <a href="contact.html" aria-current="page">Contact</a>
   <div class="nav__sheet-row">
-    <a class="btn btn--ghost btn--sm" href="cv-jose-luis-llovet.pdf" download>Download CV</a>
-    <a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn btn--ghost btn--sm" href="cv-jose-luis-llovet.pdf" target="_blank" rel="noopener">See CV</a>
     <a class="btn btn--primary btn--sm" href="mailto:hello@josellovet.com">Get in touch</a>
   </div>
 </div>
@@ -59,19 +76,24 @@
   <section class="wrap contact">
     <div class="contact__card">
       <p class="label">Email</p>
-      <div class="contact__email">
-        <span id="contact-email">hello@josellovet.com</span>
-        <button class="btn btn--ghost btn--sm contact__copy" id="contact-copy" type="button">Copy <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button>
-      </div>
+      <a class="contact__email" href="mailto:hello@josellovet.com">
+        <span>hello@josellovet.com</span>
+        <span class="contact__email-arrow" aria-hidden="true">→</span>
+      </a>
       <p class="contact__note">Based in Aarhus, Denmark (CET).</p>
       <div class="contact__links">
         <a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
         <a class="btn btn--ghost btn--sm" href="https://github.com/joseluisllovet" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-        <a class="btn btn--ghost btn--sm" href="cv-jose-luis-llovet.pdf" download>CV <span aria-hidden="true">↓</span></a>
+        <a class="btn btn--ghost btn--sm" href="cv-jose-luis-llovet.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <form class="contact__card contact__form" id="contact-form">
+    <form class="contact__card contact__form" id="contact-form" action="https://formsubmit.co/hello@josellovet.com" method="POST">
       <p class="label">Or send a message</p>
+      <input type="hidden" name="_subject" value="New message from josellovet.com">
+      <input type="hidden" name="_template" value="box">
+      <input type="hidden" name="_captcha" value="false">
+      <!-- spam trap: people never see or fill this field -->
+      <input class="contact__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label for="cf-name">Name</label>
       <input id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
       <label for="cf-email">Email</label>
@@ -79,7 +101,7 @@
       <label for="cf-message">Message</label>
       <textarea id="cf-message" name="message" rows="6" required></textarea>
       <button class="btn btn--primary" type="submit">Send message</button>
-      <p class="contact__hint">Opens your email app with the message ready to send.</p>
+      <p class="contact__status" id="contact-status" role="status" aria-live="polite"></p>
     </form>
   </section>
 
@@ -103,12 +125,15 @@
       </div>
       <div class="foot__row">
         <span>© <span id="year"></span> José Llovet. Designed and built in Denmark <svg class="foot__flag" viewBox="0 0 37 28" role="img" aria-label="Danish flag"><path fill="#c8102e" d="M0 0h37v28H0z"/><path fill="#fff" d="M12 0h4v28h-4zM0 12h37v4H0z"/></svg></span>
-        <nav><a href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/joseluisllovet" target="_blank" rel="noopener">GitHub</a><a href="cv-jose-luis-llovet.pdf" download>CV</a><a href="#top">Back to top ↑</a></nav>
+        <nav><a href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/joseluisllovet" target="_blank" rel="noopener">GitHub</a><a href="cv-jose-luis-llovet.pdf" target="_blank" rel="noopener">CV</a><a href="#top">Back to top ↑</a></nav>
       </div>
     </div>
   </div>
 </footer>
 
+<script src="track.js"></script>
+<script src="theme.js"></script>
+<script src="scroll.js"></script>
 <script src="pages.js"></script>
 </body>
 </html>

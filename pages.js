@@ -38,28 +38,37 @@ if (stack)
   </section>`,
   ).join('');
 
-/* Contact: copy the email, and send the form through the visitor's email app
-   (a static site has no server to receive messages) */
-const copyBtn = $('#contact-copy');
-if (copyBtn)
-  copyBtn.addEventListener('click', async () => {
-    const email = $('#contact-email').textContent;
-    try {
-      await navigator.clipboard.writeText(email);
-    } catch {
-      getSelection().selectAllChildren($('#contact-email'));
-    }
-    copyBtn.firstChild.textContent = 'Copied ';
-    setTimeout(() => (copyBtn.firstChild.textContent = 'Copy '), 2000);
-  });
+/* Contact form: sent straight to José's inbox through FormSubmit (the site has
+   no server). Without JavaScript the form still posts to the same address. */
 const form = $('#contact-form');
 if (form)
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const data = new FormData(form);
-    const subject = `Hello from ${data.get('name')}`;
-    const body = `${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`;
-    location.href = `mailto:hello@josellovet.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const button = $('button[type="submit"]', form);
+    const status = $('#contact-status');
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    status.className = 'contact__status';
+    status.textContent = '';
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/hello@josellovet.com', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) === 'false') throw new Error(data.message);
+      form.reset();
+      status.classList.add('contact__status--ok');
+      status.textContent = 'Thanks! Your message is on its way. I’ll get back to you soon.';
+      (window.dataLayer = window.dataLayer || []).push({ event: 'contact_form_submit' });
+    } catch {
+      status.classList.add('contact__status--error');
+      status.innerHTML =
+        'Something went wrong. Please email me at <a href="mailto:hello@josellovet.com">hello@josellovet.com</a>.';
+    }
+    button.disabled = false;
+    button.textContent = 'Send message';
   });
 
 /* Nav */

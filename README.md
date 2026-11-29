@@ -6,7 +6,11 @@ Static site: plain HTML, CSS and JavaScript, no build step and no dependencies.
 
 | File | What's in it |
 | --- | --- |
-| `index.html` | Home page: structure and fixed text |
+| `index.html` | Temporary "under construction" front page, until the portfolio launches |
+| `home.html` | The real home page (becomes `index.html` at launch) |
+| `case.html`, `case.js`, `case-content.js`, `case.css` | Case study pages |
+| `404.html` | Page for broken links |
+| `theme.js`, `scroll.js`, `track.js` | Light/dark toggle, smooth scrolling, analytics events |
 | `about.html`, `work.html`, `stack.html`, `contact.html` | The other pages |
 | `about.css` | Styles for the inner pages |
 | `pages.js` | Menu, footer and content for About, Stack and Contact |

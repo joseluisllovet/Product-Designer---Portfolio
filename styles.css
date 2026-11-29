@@ -11,6 +11,8 @@
   --line: #e5e5e5;
   --brand: #b5583f;
   --brand-active: #a9513a;
+  --on-brand: #fff;
+  --btn-line: var(--line);
   --ok: #22c55e;
   --radius: 16px;
   --radius-lg: 24px;
@@ -24,6 +26,24 @@
   --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     sans-serif;
+}
+/* Dark theme: the same warm palette, inverted. The brand colour gets lighter so
+   text in it keeps AA contrast, and primary buttons switch to dark text. */
+html[data-theme='dark'] {
+  --bg: #15120f;
+  --soft: #1d1a16;
+  --tint: #29241f;
+  --tint-2: #3a332c;
+  --ink: #f6f1ea;
+  --body: #d9d1c6;
+  --muted: #a1978b;
+  --line: #2e2924;
+  --brand: #e08a6d;
+  --brand-active: #ea9c81;
+  --on-brand: #15120f;
+  --btn-line: #574e44; /* button borders a step lighter than hairlines */
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
 }
 *,
 *::before,
@@ -173,13 +193,13 @@ section[id] {
 }
 .btn--primary {
   background: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
 }
 .btn--primary:active {
   background: var(--brand-active);
 }
 .btn--ghost {
-  border: 1px solid var(--line);
+  border: 1px solid var(--btn-line);
   background: var(--bg);
   color: var(--ink);
 }
@@ -200,7 +220,7 @@ section[id] {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--btn-line);
   display: grid;
   place-items: center;
   background: var(--bg);
@@ -288,13 +308,33 @@ section[id] {
   margin-right: 10px;
   font-weight: 500;
 }
+.nav__theme {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--btn-line);
+  background: var(--bg);
+  color: var(--ink);
+  transition:
+    border-color 0.16s var(--ease-standard),
+    color 0.16s var(--ease-standard);
+}
+.nav__sun,
+html[data-theme='dark'] .nav__moon {
+  display: none;
+}
+html[data-theme='dark'] .nav__sun {
+  display: block;
+}
 .nav__menu {
   display: none;
   width: 36px;
   height: 36px;
   border-radius: 8px;
   place-items: center;
-  border: 1px solid var(--line);
+  border: 1px solid var(--btn-line);
   background: var(--bg);
   transition:
     border-color 0.16s var(--ease-standard),
@@ -446,7 +486,7 @@ section[id] {
 .mock-browser {
   width: 78%;
   aspect-ratio: 16/10;
-  background: var(--bg);
+  background: #fffcf7; /* stands in for a screenshot, so it stays light */
   border-radius: 12px;
   display: flex;
   flex-direction: column;
@@ -1100,6 +1140,12 @@ section[id] {
 .foot__talk span {
   transition: transform 0.16s var(--ease-standard);
 }
+.foot__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
 .foot__bar {
   display: grid;
   gap: 16px;
@@ -1213,7 +1259,7 @@ dialog.closing::backdrop {
   height: 44px;
   border-radius: 12px;
   background: var(--bg);
-  border: 1px solid var(--line);
+  border: 1px solid var(--btn-line);
   color: var(--ink);
   display: grid;
   place-items: center;
@@ -1632,6 +1678,7 @@ dialog.closing::backdrop {
   .btn--ghost:hover,
   .icon-btn:not([disabled]):hover,
   .nav__menu:hover,
+  .nav__theme:hover,
   .sheet__close:hover {
     color: var(--brand);
     border-color: var(--brand);

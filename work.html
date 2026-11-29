@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google Tag Manager (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PDS7NKJS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // the start event GTM's "page view" triggers listen for
+  dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+</script>
 <title>Work · José Luis Llovet · Product Designer & UX Specialist</title>
 <link rel="icon" href="images/favicon.ico" sizes="any">
 <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
@@ -12,21 +21,30 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500;1,9..40,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>
+  // Colour theme: the visitor's choice, or their system setting the first time.
+  try {
+    document.documentElement.dataset.theme =
+      localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  } catch (e) {}
+</script>
 <link rel="stylesheet" href="about.css">
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PDS7NKJS" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header class="nav" id="nav">
-  <a class="nav__name" href="index.html" aria-label="José Llovet, home"><span aria-hidden="true">Jos<span class="nav__e">e</span> Llovet</span></a>
+  <a class="nav__name" href="home.html" aria-label="José Llovet, home"><span aria-hidden="true">Jos<span class="nav__e">e</span> Llovet</span></a>
   <nav class="nav__anchors" aria-label="Pages">
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
+    <a href="home.html">Home</a>
     <a class="active" href="work.html" aria-current="page">Work</a>
+    <a href="about.html">About</a>
     <a href="stack.html">Stack</a>
     <a href="contact.html">Contact</a>
   </nav>
   <nav class="nav__links" aria-label="Actions">
-    <a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn</a>
+    <button class="nav__theme" id="theme-toggle" type="button" aria-label="Switch to dark mode"><svg class="nav__moon" viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M15 10.6A6.2 6.2 0 1 1 7.4 3a5 5 0 0 0 7.6 7.6Z"/></svg><svg class="nav__sun" viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.5v1.8M9 14.7v1.8M1.5 9h1.8M14.7 9h1.8M3.7 3.7l1.3 1.3M13 13l1.3 1.3M3.7 14.3 5 13M13 5l1.3-1.3"/></svg></button>
     <a class="btn btn--primary btn--sm" href="mailto:hello@josellovet.com">Get in touch</a>
     <button class="nav__menu" id="nav-menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav-sheet">
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6h14"/><path d="M2 12h14"/></svg>
@@ -34,14 +52,13 @@
   </nav>
 </header>
 <div class="nav__sheet" id="nav-sheet" inert>
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
+  <a href="home.html">Home</a>
   <a href="work.html" aria-current="page">Work</a>
+  <a href="about.html">About</a>
   <a href="stack.html">Stack</a>
   <a href="contact.html">Contact</a>
   <div class="nav__sheet-row">
-    <a class="btn btn--ghost btn--sm" href="cv-jose-luis-llovet.pdf" download>Download CV</a>
-    <a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn btn--ghost btn--sm" href="cv-jose-luis-llovet.pdf" target="_blank" rel="noopener">See CV</a>
     <a class="btn btn--primary btn--sm" href="mailto:hello@josellovet.com">Get in touch</a>
   </div>
 </div>
@@ -64,6 +81,10 @@
   <div class="wrap">
     <p class="label">Hiring, or just want to talk design?</p>
     <h2 class="foot__cta"><a class="foot__talk" href="mailto:hello@josellovet.com">Let’s <em>talk</em> <span aria-hidden="true">→</span></a></h2>
+    <div class="foot__actions">
+      <a class="btn btn--ghost" href="cv-jose-luis-llovet.pdf" target="_blank" rel="noopener">See CV <span aria-hidden="true">↗</span></a>
+      <a class="btn btn--ghost" href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
     <div class="foot__bar">
       <div class="foot__row">
         <span>Aarhus, <a class="foot__loc" href="https://maps.app.goo.gl/3vEScP7Lpeujjcaw5" target="_blank" rel="noopener">56.1567°N 10.2069°E</a></span>
@@ -71,24 +92,20 @@
       </div>
       <div class="foot__row">
         <span>© <span id="year"></span> José Llovet. Designed and built in Denmark <svg class="foot__flag" viewBox="0 0 37 28" role="img" aria-label="Danish flag"><path fill="#c8102e" d="M0 0h37v28H0z"/><path fill="#fff" d="M12 0h4v28h-4zM0 12h37v4H0z"/></svg></span>
-        <nav><a href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/joseluisllovet" target="_blank" rel="noopener">GitHub</a><a href="cv-jose-luis-llovet.pdf" download>CV</a><a href="#top">Back to top ↑</a></nav>
+        <nav><a href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/joseluisllovet" target="_blank" rel="noopener">GitHub</a><a href="cv-jose-luis-llovet.pdf" target="_blank" rel="noopener">CV</a><a href="#top">Back to top ↑</a></nav>
       </div>
     </div>
   </div>
 </footer>
-
-<dialog class="sheet" id="case-sheet" aria-labelledby="case-title" tabindex="-1">
-  <div class="sheet__bar">
-    <button class="sheet__close" data-close aria-label="Close case study"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
-  </div>
-  <div class="sheet__inner" id="case-body"></div>
-</dialog>
 
 <dialog class="modal" id="modal" aria-labelledby="modal-title">
   <button class="icon-btn modal__close" data-close aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
   <div id="modal-body"></div>
 </dialog>
 
+<script src="track.js"></script>
+<script src="theme.js"></script>
+<script src="scroll.js"></script>
 <script src="content.js"></script>
 <script src="main.js"></script>
 </body>

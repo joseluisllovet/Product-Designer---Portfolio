@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google Tag Manager (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PDS7NKJS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // the start event GTM's "page view" triggers listen for
+  dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+</script>
+<title>José Luis Llovet · Product Designer & UX Specialist</title>
+<meta name="description" content="José Luis Llovet, Product Designer & UX Specialist in Aarhus, Denmark. I turn complex workflows into clear, consistent interfaces built on scalable design systems.">
+<meta property="og:title" content="José Luis Llovet · Product Designer & UX Specialist">
+<meta property="og:description" content="Complex workflows, made clear. Design systems, B2B SaaS and close collaboration with engineering.">
+<meta property="og:image" content="images/photo.jpg">
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="theme-color" content="#fefcfa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500;1,9..40,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Colour theme: the visitor's choice, or their system setting the first time.
+  try {
+    document.documentElement.dataset.theme =
+      localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  } catch (e) {}
+</script>
+<script>
+  // Loading intro: full on the first page view of a visit, short when the page is reloaded,
+  // none when coming back to Home from another page.
+  try {
+    var reload = (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
+    var seen = sessionStorage.getItem('intro-seen');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && (!seen || reload)) {
+      document.documentElement.classList.add('intro-on');
+      if (seen) document.documentElement.classList.add('intro-fast');
+      sessionStorage.setItem('intro-seen', '1');
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PDS7NKJS" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="intro" aria-hidden="true">
+  <p class="intro__name">Jos<span class="nav__e">e</span> Llovet</p>
+  <p class="intro__count"><span id="intro-count">0</span>%</p>
+</div>
+
+<header class="nav" id="nav">
+  <a class="nav__name" href="#top" aria-label="José Llovet, back to top"><span aria-hidden="true">Jos<span class="nav__e">e</span> Llovet</span></a>
+  <nav class="nav__anchors" aria-label="Pages">
+    <a class="active" href="home.html" aria-current="page">Home</a>
+    <a href="work.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="stack.html">Stack</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <nav class="nav__links" aria-label="Actions">
+    <button class="nav__theme" id="theme-toggle" type="button" aria-label="Switch to dark mode"><svg class="nav__moon" viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M15 10.6A6.2 6.2 0 1 1 7.4 3a5 5 0 0 0 7.6 7.6Z"/></svg><svg class="nav__sun" viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.5v1.8M9 14.7v1.8M1.5 9h1.8M14.7 9h1.8M3.7 3.7l1.3 1.3M13 13l1.3 1.3M3.7 14.3 5 13M13 5l1.3-1.3"/></svg></button>
+    <a class="btn btn--primary btn--sm" href="mailto:hello@josellovet.com">Get in touch</a>
+    <button class="nav__menu" id="nav-menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav-sheet">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6h14"/><path d="M2 12h14"/></svg>
+    </button>
+  </nav>
+</header>
+<div class="nav__sheet" id="nav-sheet" inert>
+  <a href="home.html" aria-current="page">Home</a>
+  <a href="work.html">Work</a>
+  <a href="about.html">About</a>
+  <a href="stack.html">Stack</a>
+  <a href="contact.html">Contact</a>
+  <div class="nav__sheet-row">
+    <a class="btn btn--ghost btn--sm" href="cv-jose-luis-llovet.pdf" target="_blank" rel="noopener">See CV</a>
+    <a class="btn btn--primary btn--sm" href="mailto:hello@josellovet.com">Get in touch</a>
+  </div>
+</div>
+
+<main>
+
+  <section class="hero wrap">
+    <div class="hero__text">
+      <!-- availability badge, hidden for now
+      <p class="hero__avail"><span class="hero__dot"></span>Open to new opportunities · Aarhus, Denmark</p>
+      -->
+      <div>
+        <img class="hero__avatar" src="images/photo-avatar.jpg" alt="José Llovet" width="120" height="120">
+        <p class="hero__eyebrow">Product Designer &amp; UX&nbsp;Specialist, Aarhus&nbsp;DK</p>
+        <h1 class="display" aria-label="Hi, I’m José Llovet"><span aria-hidden="true"><em class="hero__hello">Hi</em>, I’m<br>José Llovet</span></h1>
+      </div>
+      <div>
+        <p class="lede">I design products across B2B and B2C, from compliance tools to hotel operations used by millions of guests at&nbsp;AeroGuest. My throughline: complex workflows made clear, on design systems built from scratch and shipped hand in hand with engineering. <span class="hero__now">Currently</span> a Product Designer &amp; UX&nbsp;Specialist at AeroGuest, from&nbsp;Aarhus.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="mailto:hello@josellovet.com">Get in touch</a>
+          <a class="btn btn--ghost" href="work.html">See my work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="highlights">
+    <div class="stats">
+      <div><p class="stat__n">6M+ people</p><p class="stat__l">Covered by the products I’ve designed, from 5M+ employees on Formalize to 1M+ hotel guests on AeroGuest.</p></div>
+      <div><p class="stat__n">AI tools, adopted</p><p class="stat__l">Built into my everyday design workflow, to explore, prototype and ship faster.</p></div>
+      <div><p class="stat__n">From screens to systems</p><p class="stat__l">I’ve built multiple design systems for complete platforms, entirely from scratch.</p></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="work">
+    <p class="label">Selected work</p>
+    <div class="work" id="work-list"><!-- rendered from CASES --></div>
+  </section>
+
+  <section class="section wrap" id="clients">
+    <p class="label">Additional work</p>
+    <h2 class="h2">More products and teams I’ve shaped.</h2>
+    <div class="clients" id="clients-grid"><!-- rendered from CLIENTS --></div>
+  </section>
+
+  <section class="section wrap" id="about">
+    <h2 class="h3 about__title">About</h2>
+    <div class="about">
+      <div>
+        <p class="about__lede">I’m a Product Designer &amp; UX Specialist based in Aarhus. I’ve shaped B2B and B2C products across hospitality and compliance, from Formalize’s first design system to leading UX for key product areas at AeroGuest, where the app and physical door locks have to work as one. I take design all the way to implementation: research, flows, components and documentation that engineers can build from, which means fewer handoff gaps and faster iteration.</p>
+        <dl class="about__facts">
+          <div><dt>Based in</dt><dd>Aarhus, Denmark</dd></div>
+          <div><dt>Currently</dt><dd>AeroGuest</dd></div>
+          <div><dt>Previously</dt><dd>Formalize</dd></div>
+        </dl>
+        <a class="link-u about__more" href="about.html">More about me <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <p class="label">Disciplines</p>
+        <ol class="about__list">
+          <li><span>01</span>Product Design</li>
+          <li><span>02</span>UX Research &amp; Usability Testing</li>
+          <li><span>03</span>Design Systems</li>
+          <li><span>04</span>Interaction Design &amp; Prototyping</li>
+          <li><span>05</span>AI-assisted Design Workflows</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="personal">
+    <p class="label">Side projects</p>
+    <p class="lede"><strong>Things I design and build myself.</strong> From the first sketch to live code, because knowing how it’s built makes me a better designer.</p>
+    <article class="card">
+      <div class="ph card__media"><div class="mock-browser"><div class="mock-browser__bar"><i></i><i></i><i></i></div><div class="mock-browser__body"><div class="mock-side"></div><div class="mock-main"><div class="mock-kpis"><i></i><i></i><i></i></div><div class="mock-chart"></div></div></div></div></div>
+      <div class="card__body">
+        <h3 class="card__t">josellovet.com</h3>
+        <p class="card__d">This portfolio. Designed and hand-coded in HTML, CSS and JavaScript, no framework, and deployed on Vercel.</p>
+        <div class="pills"><span class="pill">Web</span><span class="pill">HTML/CSS/JS</span><span class="pill">Vercel</span></div>
+        <div class="card__links">
+          <a class="card__link link-u" href="https://josellovet.com" target="_blank" rel="noopener">josellovet.com</a>
+          <a class="card__link link-u card__gh" href="https://github.com/joseluisllovet/Product-Designer---Portfolio" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> View the code on GitHub</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="section wrap" id="experience">
+    <p class="label">Experience</p>
+    <div class="exp" id="exp-list"><!-- rendered from EXPERIENCE --></div>
+    <div class="exp__actions">
+      <a class="btn btn--ghost btn--sm" href="cv-jose-luis-llovet.pdf" target="_blank" rel="noopener">See CV</a>
+      <button class="btn btn--ghost btn--sm" id="exp-all" aria-expanded="false">Show all experience
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 4.5 3 3 3-3"/></svg></button>
+    </div>
+  </section>
+  <section class="section" id="testimonials" data-carousel>
+    <div class="wrap">
+      <p class="label">What people say</p>
+      <h2 class="h2">In their words.</h2>
+    </div>
+    <div class="track" id="quotes"><!-- rendered from QUOTES --></div>
+    <div class="wrap carousel__ctrl">
+      <div class="dots"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <p class="label">Liked this? Want to hear the whole story?</p>
+    <h2 class="foot__cta"><a class="foot__talk" href="mailto:hello@josellovet.com">Let’s <em>talk</em> <span aria-hidden="true">→</span></a></h2>
+    <div class="foot__actions">
+      <a class="btn btn--ghost" href="cv-jose-luis-llovet.pdf" target="_blank" rel="noopener">See CV <span aria-hidden="true">↗</span></a>
+      <a class="btn btn--ghost" href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="foot__bar">
+      <div class="foot__row">
+        <span>Aarhus, <a class="foot__loc" href="https://maps.app.goo.gl/3vEScP7Lpeujjcaw5" target="_blank" rel="noopener">56.1567°N 10.2069°E</a></span>
+        <span class="foot__eggs"><i aria-hidden="true"></i><span id="eggs"></span></span>
+      </div>
+      <div class="foot__row">
+        <span>© <span id="year"></span> José Llovet. Designed and built in Denmark <svg class="foot__flag" viewBox="0 0 37 28" role="img" aria-label="Danish flag"><path fill="#c8102e" d="M0 0h37v28H0z"/><path fill="#fff" d="M12 0h4v28h-4zM0 12h37v4H0z"/></svg></span>
+        <nav><a href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/joseluisllovet" target="_blank" rel="noopener">GitHub</a><a href="cv-jose-luis-llovet.pdf" target="_blank" rel="noopener">CV</a><a href="#top">Back to top ↑</a></nav>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<dialog class="modal" id="modal" aria-labelledby="modal-title">
+  <button class="icon-btn modal__close" data-close aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+  <div id="modal-body"></div>
+</dialog>
+
+<script src="track.js"></script>
+<script src="theme.js"></script>
+<script src="scroll.js"></script>
+<script src="content.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

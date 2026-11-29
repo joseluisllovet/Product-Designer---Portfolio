@@ -93,7 +93,7 @@ const CASES = [
 
   {
     id: 'aeroguest-analytics',
-    title: 'How I turned raw data into dashboards hotel teams can act on',
+    title: 'From raw data to dashboards hotel teams act on',
     kicker: ['AeroGuest · Product Designer & UX Specialist', '2026'],
     sub: '<strong>From raw numbers to clear decisions.</strong> Analytics dashboards designed from scratch for a hospitality platform.',
     meta: [
@@ -154,7 +154,7 @@ const CASES = [
 
   {
     id: 'aeroguest-gij',
-    title: 'How I let guests the hotel couldn’t reach start check-in on their own',
+    title: 'Guests the hotel couldn’t reach, now checking in on their own',
     kicker: ['AeroGuest · Product Designer & UX Research', '2026'],
     sub: '<strong>One QR code, no booking number.</strong> Guests scan it in the lobby or their room and find their booking with details they already know.',
     meta: [
@@ -223,7 +223,7 @@ const CASES = [
 
   {
     id: 'formalize',
-    title: 'How I turned dense compliance tools into clear, consistent workflows',
+    title: 'How I made dense compliance tools feel simple',
     kicker: ['Formalize · Product Designer', '2024'],
     sub: '<strong>The company’s first design system,</strong> and clear workflows for a compliance SaaS platform.',
     meta: [
