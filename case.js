@@ -132,13 +132,10 @@ function initReveal(el) {
     const hash = new URLSearchParams(location.hash.slice(1));
     const query = new URLSearchParams(location.search);
     const id = hash.get('id') || query.get('id');
-    return [
-      Math.max(
-        0,
-        CASES.findIndex((x) => x.id === id),
-      ),
-      hash.get('v') === 'b' ? 'b' : 'a',
-    ];
+    return Math.max(
+      0,
+      CASES.findIndex((x) => x.id === id),
+    );
   };
   let cleanups = [];
 
@@ -161,7 +158,7 @@ function initReveal(el) {
       LOGOS[company] ? `<img src="${LOGOS[company]}" alt="" width="22" height="22">` : company[0]
     }</span>`;
 
-  function render(index, version) {
+  function render(index) {
     const c = CASES[index];
 
     const data = STORIES[c.id];
@@ -238,28 +235,16 @@ function initReveal(el) {
         ${s.table ? tableHTML(s.table) : ''}
         ${s.cards ? cardsHTML(s.cards) : ''}
         ${s.steps ? stepsHTML(s.steps, s.note) : ''}
+        ${s.image ? `<figure class="cs-shot"><img src="${s.image[0]}" alt="${s.image[1]}" loading="lazy" decoding="async"></figure>` : ''}
         ${s.reveals ? `<div class="ba__list">${s.reveals.map((r) => revealHTML(...r)).join('')}</div>` : ''}
         ${s.screens ? screensHTML() : ''}
       </section>`;
     };
 
-    const tocHTML = data.groups
-      .map(
-        (g) => `
-      <p class="cs-toc__group">${g.label}</p>
-      <ul>${g.sections
-        .map(
-          (s) =>
-            `<li><a href="#${s.id}">${s.decision ? `<span>${num(s)}</span>` : ''}${s.title}</a></li>`,
-        )
-        .join('')}</ul>`,
-      )
-      .join('');
-
-    /* Version B (alternative under review): outcome first, then the problem, then the
-       decisions as short numbered steps with the full reasoning folded away. */
+    /* The story, in the same order as Ben's case studies: the problem, the key decisions,
+       then results and impact. Each part is short, with the full detail folded away. */
     const short = Object.fromEntries(data.short);
-    const caseLink = (id) => `case.html#id=${id}${version === 'b' ? '&v=b' : ''}`;
+    const caseLink = (id) => `case.html#id=${id}`;
     // a section as a short card: title, its first paragraph, the rest folded away
     const condensed = (s) => {
       const [first, ...rest] = s.p || [];
@@ -311,7 +296,7 @@ function initReveal(el) {
         <p class="cs-toc__group">${label}</p>
         <ul>${items.map(([id, t, n]) => `<li><a href="#${id}">${n ? `<span>${n}</span>` : ''}${t}</a></li>`).join('')}</ul>`;
     // same order as Ben's case studies: the problem, the key decisions, then results and impact
-    const tocB = [
+    const toc = [
       tocGroup(
         'The problem',
         problem.map((x) => [x.id, x.title]),
@@ -325,7 +310,7 @@ function initReveal(el) {
         results.map((x) => [x.id, x.title]),
       ),
     ].join('');
-    const storyB = () => `
+    const storyHTML = `
     <section class="wrap csb-head">
       <a class="cs-back" href="work.html"><span aria-hidden="true">←</span> All work</a>
       <p class="label csb-kicker">${c.kicker[0]} · ${c.kicker[1]}</p>
@@ -358,7 +343,7 @@ function initReveal(el) {
     <div class="wrap cs-body csb-body">
       <nav class="cs-toc csb-toc" aria-label="On this page">
         <div class="csb-toc__bar" aria-hidden="true"><i></i></div>
-        ${tocB}
+        ${toc}
       </nav>
       <div class="csb-main">
         <section class="csb-chapter" id="problem">
@@ -383,56 +368,10 @@ function initReveal(el) {
       </div>
     </div>`;
 
-    // layout switch, only while José compares the two versions
-    const switchHTML = `
-    <div class="ver-switch" role="group" aria-label="Case study layout">
-      <span>Layout</span>
-      <a href="case.html#id=${c.id}"${version === 'a' ? ' aria-current="true"' : ''}>A</a>
-      <a href="case.html#id=${c.id}&v=b"${version === 'b' ? ' aria-current="true"' : ''}>B</a>
-    </div>`;
-
     document.title = `${c.title} · José Llovet`;
     $('meta[name="description"]')?.setAttribute('content', data.lede);
     $('#case-page').innerHTML =
-      (version === 'b'
-        ? storyB()
-        : `
-    <section class="wrap cs-head">
-      <a class="cs-back" href="work.html"><span aria-hidden="true">←</span> All work</a>
-      <div class="cs-head__grid">
-        <div>
-          <h1 class="cs-title">${c.title}</h1>
-          <p class="cs-lede">${data.lede}</p>
-        </div>
-        <dl class="cs-meta">
-          ${pairs(data.meta)}
-          <div><dt>Read</dt><dd>${READ[c.id]}</dd></div>
-        </dl>
-      </div>
-      ${caseImage(c, 'cs-hero', 'Case image · 16:9', {
-        lazy: false,
-        sizes: '(max-width: 1280px) 100vw, 1216px',
-      })}
-      ${data.stats.length ? `<dl class="cs-stats">${pairs(data.stats)}</dl>` : ''}
-    </section>
-
-    ${
-      data.short.length
-        ? `<section class="cs-short">
-      <div class="wrap">
-        <h2 class="cs-short__title">The short version</h2>
-        <div class="cs-short__grid">${data.short
-          .map(([k, v]) => `<div class="cs-short__card"><p class="label">${k}</p><p>${v}</p></div>`)
-          .join('')}</div>
-      </div>
-    </section>`
-        : ''
-    }
-
-    <div class="wrap cs-body cs-body--story">
-      <nav class="cs-toc" aria-label="On this page">${tocHTML}</nav>
-      <div class="cs-content">${data.groups.map((g) => g.sections.map(sectionHTML).join('')).join('')}</div>
-    </div>`) +
+      storyHTML +
       `
     <section class="wrap cs-more">
       <p class="label">More case studies</p>
@@ -450,8 +389,7 @@ function initReveal(el) {
         </a>`,
         )
         .join('')}</div>
-    </section>` +
-      switchHTML;
+    </section>`;
 
     cleanups.forEach((stop) => stop());
     $$('#case-page [data-carousel]').forEach(initCarousel);
@@ -475,9 +413,9 @@ function initReveal(el) {
       .forEach((target) => spy.observe(target));
     cleanups.push(() => spy.disconnect());
 
-    // version B: the line above the menu fills as the story is read
+    // the line above the menu fills as the story is read
     const bar = $('.csb-toc__bar');
-    if (bar) {
+    {
       const story = $('.csb-main');
       const progress = () => {
         const r = story.getBoundingClientRect();
@@ -490,11 +428,11 @@ function initReveal(el) {
     }
   }
 
-  render(...state());
-  // "Next case" and the layout switch only change the hash, so render again and start at the top
+  render(state());
+  // the "More case studies" cards only change the hash, so render again and start at the top
   addEventListener('hashchange', () => {
     if (!/id=/.test(location.hash)) return;
-    render(...state());
+    render(state());
     scrollTo(0, 0);
   });
 }

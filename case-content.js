@@ -7,7 +7,8 @@
 // Section blocks: p (paragraphs, <b> = highlighted), quote, rows [title, text],
 // table {head, rows}, cards [title, tag, text, note], duel {left, right},
 // steps [title, text, figure], reveals [title, text, before image, after image]
-// (images are optional: without them the grey mockup shows), screens, pending.
+// (images are optional: without them the grey mockup shows), screens, pending,
+// image [file, alt text] (a screenshot under the text).
 const STORIES = {
   'aeroguest-ds': {
     lede: 'Three products were built from screenshots and copy-paste. I built one design system for all of them, from scratch, while they kept shipping.',
@@ -20,8 +21,8 @@ const STORIES = {
     stats: [
       ['3', 'products on one system: Zest, Flow and Web & App'],
       ['6 mo', 'from the first token to a complete library'],
-      ['81', 'button variants, designed once'],
-      ['1', 'source of truth for design and engineering'],
+      ['Faster', 'implementation: engineering builds from shared tokens and components'],
+      ['3 → 1', 'updates per fix: one change now reaches all three products'],
     ],
     short: [
       [

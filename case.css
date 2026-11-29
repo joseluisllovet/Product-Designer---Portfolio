@@ -1,9 +1,6 @@
-/* Case study pages (case.html). Loads after styles.css and about.css. */
+/* Case study pages (case.html). Loads after styles.css. */
 
-/* Header: back link, title and lede, meta on the right */
-.cs-head {
-  padding-top: 56px;
-}
+/* Header: back link and title */
 .cs-back {
   display: inline-flex;
   gap: 8px;
@@ -13,13 +10,6 @@
   font-weight: 500;
   color: var(--muted);
   transition: color 0.16s var(--ease-standard);
-}
-.cs-head__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
-  gap: 32px 80px;
-  align-items: start;
-  margin-top: 32px;
 }
 .cs-title {
   font-family: var(--font-display);
@@ -36,17 +26,6 @@
   color: var(--muted);
   max-width: 58ch;
 }
-.cs-meta {
-  margin: 8px 0 0;
-}
-.cs-meta div {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-}
-.cs-meta div:first-child {
-  padding-top: 0;
-}
-.cs-meta dt,
 .cs-stats dd,
 .cs-section__eyebrow {
   font-size: 12px;
@@ -54,11 +33,6 @@
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--muted);
-}
-.cs-meta dd {
-  margin: 4px 0 0;
-  font-size: 14px;
-  color: var(--ink);
 }
 .cs-hero {
   aspect-ratio: 16 / 9;
@@ -123,7 +97,6 @@
   color: var(--muted);
 }
 .cs-short__card b,
-.cs-body--story .cs-text b,
 .cs-rows b,
 .cs-table b,
 .cs-cards b {
@@ -186,9 +159,6 @@
   background: var(--soft);
   font-weight: 500;
 }
-.cs-content {
-  max-width: 760px;
-}
 .cs-section {
   scroll-margin-top: 96px;
   padding-bottom: 80px;
@@ -218,9 +188,6 @@
 }
 
 /* muted text with the key phrases in ink, like a decision log */
-.cs-body--story .cs-text {
-  color: var(--muted);
-}
 .cs-quote {
   margin-top: 24px;
   padding-left: 20px;
@@ -508,6 +475,7 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
     transform: translateX(4px);
   }
 }
+
 /* touch screens: the same feedback while the finger is down */
 @media (hover: none) {
   .cs-back:active,
@@ -532,12 +500,6 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
   }
 }
 @media (max-width: 860px) {
-  .cs-head {
-    padding-top: 32px;
-  }
-  .cs-head__grid {
-    grid-template-columns: 1fr;
-  }
   .cs-lede {
     font-size: 18px;
   }
@@ -582,7 +544,7 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
   }
 }
 
-/* ===== Version B (alternative under review): outcome first ===== */
+/* ===== The case layout: header, short version, then the story with a left-hand menu ===== */
 .csb-head {
   padding-top: 56px;
 }
@@ -596,6 +558,7 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
 .csb-head .cs-lede {
   max-width: 60ch;
 }
+
 /* facts in one row under the title instead of a column on the right */
 .csb-facts {
   display: grid;
@@ -618,7 +581,8 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
   font-size: 14px;
   color: var(--ink);
 }
-/* body: the same left-hand menu as version A, following the chapters below */
+
+/* body: the left-hand menu follows the chapters (problem, key decisions, results) */
 .csb-body {
   padding-top: var(--space);
 }
@@ -673,6 +637,7 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
 .csb-results .cs-section {
   max-width: 880px;
 }
+
 /* problem and context sections as short cards */
 .csb-cards {
   display: grid;
@@ -686,7 +651,6 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
   border-radius: var(--radius-lg);
   scroll-margin-top: 96px;
 }
-
 .csb-card__t {
   font-size: 18px;
   font-weight: 600;
@@ -695,6 +659,7 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
   margin-top: 12px;
   color: var(--body);
 }
+
 /* folded detail: the full reasoning stays one click away */
 .csb-more {
   margin-top: 16px;
@@ -721,6 +686,7 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
 .csb-more[open] > :not(summary) {
   margin-top: 16px;
 }
+
 /* decisions as numbered steps */
 .csb-steps {
   margin: 56px 0 0;
@@ -791,38 +757,8 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
 .csb-step .cs-steps {
   max-width: 760px;
 }
-/* A / B layout switch, only while comparing */
-.ver-switch {
-  position: fixed;
-  left: 50%;
-  bottom: calc(20px + env(safe-area-inset-bottom));
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 6px 6px 16px;
-  transform: translateX(-50%);
-  background: var(--ink);
-  color: var(--bg);
-  border-radius: 99px;
-  font-size: 13px;
-  font-weight: 600;
-}
-.ver-switch span {
-  margin-right: 8px;
-  opacity: 0.7;
-}
-.ver-switch a {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 99px;
-}
-.ver-switch a[aria-current] {
-  background: var(--brand);
-  color: var(--on-brand);
-}
+
+/* small screens */
 @media (max-width: 860px) {
   .csb-step {
     grid-template-columns: 1fr;
@@ -844,7 +780,20 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
 
 /* comparators grow out of the text column to the right: as wide as the content on a laptop,
    wider still on large screens, so the screenshots can be read */
+
+/* a single screenshot under a section's text (e.g. Invoices) */
+.cs-shot {
+  margin: 40px 0 0;
+}
+.cs-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
 @media (min-width: 1101px) {
+  .cs-section .cs-shot,
   .cs-section .ba__list {
     width: max(100%, calc(50vw + 176px));
   }
