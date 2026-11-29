@@ -238,11 +238,15 @@ const STORIES = {
               'The old Flow had <b>no invoice page</b>. I built it from the detail page template, with the same tokens and components.',
               'Hotels can see the total and status, download a PDF, send it by email or print it.',
             ],
+            image: [
+              'images/cases/ds-invoices.webp',
+              'An invoice in AeroGuest Flow: the document, its total and status, and buttons to download, email or print it',
+            ],
           },
           {
             id: 'in-short',
             eyebrow: 'In short',
-            title: 'What changed',
+            title: 'Impact of the work',
             rows: [
               ['Problem', 'Three products built from screenshots and copy-paste.'],
               ['Decision', 'Our own system, token-first, structured with Atomic Design.'],
