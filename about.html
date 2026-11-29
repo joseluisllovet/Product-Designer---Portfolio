@@ -22,11 +22,7 @@
 <link rel="icon" href="images/favicon.ico" sizes="any">
 <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<meta name="theme-color" content="#fefcfa">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500;1,9..40,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#fffcf7">
 <script>
   // Colour theme: the visitor's choice, or their system setting the first time.
   try {
@@ -34,6 +30,10 @@
       localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   } catch (e) {}
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500;1,9..40,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="about.css">
 </head>
 <body>
@@ -80,7 +80,7 @@
         <a class="btn btn--primary" href="cv-jose-luis-llovet.pdf" target="_blank" rel="noopener">See my CV <span aria-hidden="true">↗</span></a>
         <a class="btn btn--ghost" href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="pending">Pendiente: tu historia en una o dos frases, de dónde vienes y cómo llegaste a Aarhus (en la referencia: “São Paulo raised me, Barcelona trained me, Zürich sharpened me”).</p>
+      <p class="pending">To do: your story in one or two sentences, where you come from and how you ended up in Aarhus (as in the reference: “São Paulo raised me, Barcelona trained me, Zürich sharpened me”).</p>
     </div>
     <figure class="ab-photo ab-hero__photo">
       <div class="ab-photo__img" role="img" aria-label="Photo of José (coming soon)"></div>
@@ -90,7 +90,12 @@
 
   <section class="wrap ab-sec" id="experience">
     <p class="label ab-sec__label"><span>01</span> Experience</p>
-    <div class="ab-list" id="ab-exp"></div>
+    <div>
+      <div class="ab-list" id="ab-exp"></div>
+      <div class="exp__actions">
+        <a class="btn btn--ghost btn--sm" href="cv-jose-luis-llovet.pdf" target="_blank" rel="noopener">See CV</a>
+      </div>
+    </div>
   </section>
 
   <section class="wrap ab-sec" id="education">
@@ -98,7 +103,7 @@
     <div class="ab-list">
       <div class="ab-edu"><div><p class="ab-edu__t">Master’s in Interaction &amp; User Experience Design</p><p class="ab-edu__d">UX research, information architecture, interaction and interface design, usability testing, UX strategy.</p></div><p class="ab-meta">Universitat Oberta de Catalunya<br>2024 – 2025</p></div>
       <div class="ab-edu"><div><p class="ab-edu__t">Bachelor’s in Advertising &amp; Public Relations</p><p class="ab-edu__d">Graphic design, visual communication and branding.</p></div><p class="ab-meta">University of Cádiz<br>2019 – 2023</p></div>
-      <p class="pending">Pendiente: certificaciones y cursos (nombre, escuela y año). Si no tienes, el título se queda en “Education”.</p>
+      <p class="pending">To do: certifications and courses (name, school and year). If there are none, the title becomes just “Education”.</p>
     </div>
   </section>
 
@@ -132,7 +137,7 @@
           <li>JavaScript</li>
           <li>WordPress</li>
         </ul>
-        <p class="pending">Pendiente: añade las herramientas que uses (FigJam, Notion, Claude Code, Maze…). Ahora solo están las de tu CV.</p>
+        <p class="pending">To do: add the tools you use (FigJam, Notion, Claude Code, Maze…). Only the ones from your CV are here for now.</p>
       </section>
     </div>
   </div>
@@ -147,7 +152,7 @@
         <div><dt>From notes to insight, faster</dt><dd>AI helps me summarise research and spot patterns. I check every conclusion against what users actually said.</dd></div>
         <div><dt>Judgement stays human</dt><dd>Every AI output is reviewed, edited and owned by me before it reaches a team or a user.</dd></div>
       </dl>
-      <p class="pending">Revisa: he escrito estos principios a partir de lo que me has contado. Cámbialos por tus palabras y dime qué herramientas de IA usas (Claude, Figma AI, Cursor…).</p>
+      <p class="pending">To review: these principles were written from what you shared. Put them in your own words and list the AI tools you use (Claude, Figma AI, Cursor…).</p>
     </div>
   </section>
 
@@ -160,7 +165,7 @@
         <figure class="ab-photo"><div class="ab-photo__img" role="img" aria-label="Photo coming soon"></div><figcaption>In the ring, Aarhus</figcaption></figure>
         <figure class="ab-photo"><div class="ab-photo__img" role="img" aria-label="Photo coming soon"></div><figcaption>Always curious</figcaption></figure>
       </div>
-      <p class="pending">Pendiente: las 4 fotos (la tuya de arriba y estas 3) y, si quieres, enlaces como los de la referencia (un proyecto, un curso…).</p>
+      <p class="pending">To do: the 4 photos (yours at the top and these 3) and, if you like, links as in the reference (a project, a course…).</p>
     </div>
   </section>
 
@@ -190,7 +195,8 @@
 <script src="track.js"></script>
 <script src="theme.js"></script>
 <script src="scroll.js"></script>
+<script src="site.js"></script>
 <script src="content.js"></script>
-<script src="pages.js"></script>
+<script src="about.js"></script>
 </body>
 </html>

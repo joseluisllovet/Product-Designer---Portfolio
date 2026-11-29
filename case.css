@@ -216,6 +216,7 @@
   font-size: 17px;
   line-height: 1.65;
 }
+
 /* muted text with the key phrases in ink, like a decision log */
 .cs-body--story .cs-text {
   color: var(--muted);
@@ -418,9 +419,7 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
 
 /* Reused pieces inside the story */
 .cs-section .ba__list,
-.cs-section .cs-carousel,
-.cs-section .metrics,
-.cs-section .flow {
+.cs-section .cs-carousel {
   margin-top: 32px;
 }
 
@@ -496,7 +495,6 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
   color: var(--ink);
   transition: color 0.16s var(--ease-standard);
 }
-
 @media (hover: hover) {
   .cs-back:hover,
   .cs-toc a:hover,
@@ -510,7 +508,17 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
     transform: translateX(4px);
   }
 }
-
+/* touch screens: the same feedback while the finger is down */
+@media (hover: none) {
+  .cs-back:active,
+  .cs-toc a:active,
+  .cs-more__card:active .cs-more__t {
+    color: var(--brand);
+  }
+  .cs-more__card:active {
+    border-color: var(--brand);
+  }
+}
 @media (max-width: 1100px) {
   .cs-body {
     grid-template-columns: 200px minmax(0, 1fr);

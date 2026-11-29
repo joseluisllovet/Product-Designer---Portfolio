@@ -44,8 +44,9 @@
       const link = e.target.closest('a[href^="#"]');
       if (!link) return;
       const hash = link.getAttribute('href');
-      const section = hash.length > 1 && hash !== '#top' ? document.querySelector(hash) : null;
-      if (hash.length > 1 && hash !== '#top' && !section) return;
+      const toTop = hash === '#' || hash === '#top';
+      const section = toTop ? null : document.querySelector(hash);
+      if (!toTop && !section) return;
       e.preventDefault();
       const offset = section ? parseFloat(getComputedStyle(section).scrollMarginTop) || 0 : 0;
       glideTo(section ? section.getBoundingClientRect().top + scrollY - offset : 0);

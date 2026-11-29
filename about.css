@@ -320,46 +320,80 @@ html[data-theme='dark'] .stack__logo img {
   color: var(--muted);
   max-width: 56ch;
 }
-/* Contact: the email card (the message form was removed: José prefers plain email) */
-.contact {
+
+/* Work page: the side project at the end. Outlined instead of the cream case cards,
+   text on the left and a small fact sheet on the right (José asked for a different layout). */
+.side {
   display: grid;
-  grid-template-columns: minmax(0, 640px);
-  gap: 32px;
-  align-items: start;
-  padding-top: 72px;
-}
-.contact__card {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 32px 56px;
   padding: 40px;
-  background: var(--soft);
+  border: 1px solid var(--btn-line);
   border-radius: var(--radius-lg);
 }
-.contact__card .label {
+.side__t {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.side__d {
+  margin-top: 16px;
+  max-width: 44ch;
+}
+.side__link {
+  margin-top: 28px;
+  font-size: 14px;
+}
+.side__facts {
+  margin: 0;
+}
+.side__facts div {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.side__facts div:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.side__facts dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.side__facts dd {
+  margin: 4px 0 0;
+  color: var(--ink);
+}
+
+/* Contact: the email, big and without a box (José, from a reference he liked).
+   The form was removed: FormSubmit never got activated. */
+.contact {
+  padding-top: 96px;
+}
+.contact .label {
   margin-bottom: 20px;
 }
-.contact__email {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 20px;
-  background: var(--bg);
-  border: 2px solid var(--line);
-  border-radius: var(--radius-sm);
-  font-size: 18px;
+.contact__mail {
+  display: inline-block;
+  font-family: var(--font-display);
   font-weight: 500;
+  font-size: clamp(30px, 9.2vw, 104px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
   color: var(--ink);
   overflow-wrap: anywhere;
-  transition:
-    border-color 0.16s var(--ease-standard),
-    color 0.16s var(--ease-standard);
+  transition: color 0.16s var(--ease-standard);
 }
-.contact__email-arrow {
-  flex: none;
-  font-size: 20px;
-  transition: transform 0.16s var(--ease-standard);
+.contact__mail em {
+  font-style: italic;
+  color: var(--brand);
 }
 .contact__note {
-  margin-top: 14px;
+  margin-top: 24px;
   font-size: 14px;
   color: var(--muted);
 }
@@ -374,48 +408,24 @@ html[data-theme='dark'] .stack__logo img {
   color: var(--muted);
   transition: color 0.16s var(--ease-standard);
 }
-.foot--bare {
-  padding-top: 40px;
-}
-.foot--bare .foot__bar {
-  margin-top: 0;
-  border-top: 0;
-  padding-top: 0;
-}
 @media (hover: hover) {
-  .contact__email:hover .contact__email-arrow {
-    transform: translateX(6px);
-  }
-  .contact__email:hover {
-    border-color: var(--brand);
-  }
-  .contact__email:hover,
+  .contact__mail:hover,
   .stack dt a:hover,
   .stack dt a:hover span {
     color: var(--brand);
   }
 }
-
-/* Notes for José about missing content (removed once the content arrives) */
-.pending {
-  margin-top: 20px;
-  padding: 12px 16px;
-  border: 1px dashed var(--brand);
-  border-radius: var(--radius-sm);
-  background: var(--soft);
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--brand-active);
-  max-width: 62ch;
+@media (hover: none) {
+  .stack dt a:active,
+  .stack dt a:active span {
+    color: var(--brand);
+  }
 }
+
+/* a pending note right under the photos needs a little more room */
 .ab-gallery + .pending {
   margin-top: 40px;
 }
-
-.foot {
-  margin-top: var(--space);
-}
-
 /* Page header without a photo (Work) */
 .ab-hero--solo {
   grid-template-columns: 1fr;
@@ -563,11 +573,6 @@ html[data-theme='dark'] .stack__logo img {
 }
 
 /* Work, Stack and Contact: empty until José fills them */
-.ab-hero--empty {
-  grid-template-columns: 1fr;
-  min-height: 40vh;
-}
-
 @media (max-width: 860px) {
   .ab-hero {
     grid-template-columns: 1fr;
@@ -624,11 +629,15 @@ html[data-theme='dark'] .stack__logo img {
     padding: 24px;
   }
   .contact {
-    grid-template-columns: 1fr;
-    padding-top: 40px;
+    padding-top: 56px;
   }
-  .contact__card {
+  .side {
+    grid-template-columns: 1fr;
     padding: 24px;
+  }
+  .side__facts {
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
   }
   .ab-ai div,
   .stack div {

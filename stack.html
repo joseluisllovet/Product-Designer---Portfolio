@@ -22,11 +22,7 @@
 <link rel="icon" href="images/favicon.ico" sizes="any">
 <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<meta name="theme-color" content="#fefcfa">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500;1,9..40,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#fffcf7">
 <script>
   // Colour theme: the visitor's choice, or their system setting the first time.
   try {
@@ -34,6 +30,10 @@
       localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   } catch (e) {}
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500;1,9..40,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="about.css">
 </head>
 <body>
@@ -76,7 +76,7 @@
       <p class="label ab-hero__eyebrow">My stack</p>
       <h1 class="ab-hero__title">The tools behind the <em>work</em>.</h1>
       <p class="ab-hero__lede">What I use to research, design and ship, from the first sketch to the design system engineers build from. Updated as it changes.</p>
-      <p class="pending">Revisa las frases de cada herramienta: las he escrito yo. Mobbin, Photoshop, Illustrator, Lovable y VS Code llevan iniciales porque no tienen logo libre.</p>
+      <p class="pending">To review: the line for each tool was written by Claude. Mobbin, Photoshop, Illustrator, Lovable and VS Code show initials because they have no free logo.</p>
     </div>
   </section>
 
@@ -108,7 +108,8 @@
 <script src="track.js"></script>
 <script src="theme.js"></script>
 <script src="scroll.js"></script>
+<script src="site.js"></script>
 <script src="content.js"></script>
-<script src="pages.js"></script>
+<script src="stack.js"></script>
 </body>
 </html>

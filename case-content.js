@@ -263,7 +263,7 @@ const STORIES = {
             eyebrow: 'Business problem',
             title: 'Plenty of data, very little insight',
             pending:
-              'Faltan tus datos: para quién son los dashboards, qué decisiones tomaste, métricas reales y resultados. Los textos de este caso son provisionales.',
+              'Missing: who the dashboards are for, the decisions you made, real metrics and results. The text in this case is a placeholder.',
             p: [
               'AeroGuest captures data at every step of the guest journey. It existed only as <b>raw numbers</b>: scattered metrics, no overview and nothing easy to compare.',
             ],
@@ -573,7 +573,7 @@ const STORIES = {
             eyebrow: 'Business problem',
             title: 'Compliance is complex. The product shouldn’t feel that way.',
             pending:
-              'Faltan detalles de este caso (decisiones, investigación, resultados). Pásame tu material de Formalize y lo amplío como los de AeroGuest.',
+              'Missing: details for this case (decisions, research, results). Send the Formalize material and it will be expanded like the AeroGuest cases.',
             rows: [
               ['Complex requirements', 'Regulations turned into long, manual processes.'],
               ['Dense interfaces', 'Screens that asked too much of an already demanding job.'],

@@ -1,7 +1,127 @@
 // Case study page (case.html#id=…): header, short version, a sticky menu on the
 // left and the story on the right, written as a decision log (STORIES in
-// case-content.js). Uses browser, arrows, revealHTML, initReveal and
-// initCarousel from main.js.
+// case-content.js). Uses browser, arrows and initCarousel from components.js.
+
+/* Before / after comparator */
+const oldScreen =
+  '<div class="scr scr--old"><div class="scr__side"></div><div class="scr__main"></div></div>';
+const newScreen =
+  '<div class="scr scr--new"><div class="scr__side"><i></i><i></i><i></i><i></i><i></i></div><div class="scr__main"><div class="scr__bar"><i></i><i></i><i></i></div><div class="scr__kpi"><i></i><i></i><i></i></div><div class="scr__rows"></div></div></div>';
+const revealHTML = (title, text) => `<figure>
+    <div class="reveal">
+      <div class="reveal__layer reveal__before">${oldScreen}</div>
+      <div class="reveal__layer reveal__after">${newScreen}</div>
+      <span class="reveal__tag reveal__tag--a">Before</span>
+      <span class="reveal__tag reveal__tag--b">After</span>
+      <div class="reveal__line"></div>
+      <div class="reveal__handle" role="slider" tabindex="0" aria-label="Compare before and after: ${title}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5 2 10l5 5M13 5l5 5-5 5"/></svg>
+      </div>
+    </div>
+    <figcaption><b>${title}</b>${text}</figcaption>
+  </figure>`;
+
+// Until the first interaction the handle sweeps 18% ↔ 82% (6 s period) while on screen.
+function initReveal(el) {
+  const handle = $('.reveal__handle', el);
+  let x = 50,
+    auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = false,
+    raf = 0,
+    last = 0,
+    phase = 0,
+    touchStart = null,
+    dragging = false;
+
+  const set = (v) => {
+    x = Math.max(0, Math.min(100, v));
+    el.style.setProperty('--x', x + '%');
+    // screen readers only hear the value change when it moves a whole step
+    if (+handle.getAttribute('aria-valuenow') !== Math.round(x))
+      handle.setAttribute('aria-valuenow', Math.round(x));
+  };
+  const stopAuto = () => {
+    auto = false;
+    cancelAnimationFrame(raf);
+  };
+  const moveTo = (e) => {
+    const r = el.getBoundingClientRect();
+    set(((e.clientX - r.left) / r.width) * 100);
+  };
+  const startDrag = (e) => {
+    stopAuto();
+    dragging = true;
+    el.setPointerCapture(e.pointerId);
+    moveTo(e);
+  };
+
+  const loop = (now) => {
+    if (!auto || !visible) return;
+    if (last) phase += (now - last) / 1000;
+    last = now;
+    set(50 + 32 * Math.sin((phase * Math.PI) / 3));
+    raf = requestAnimationFrame(loop);
+  };
+  const io = new IntersectionObserver(
+    ([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && auto) {
+        cancelAnimationFrame(raf);
+        last = 0;
+        raf = requestAnimationFrame(loop);
+      }
+    },
+    { threshold: 0.35 },
+  );
+  io.observe(el);
+
+  // On touch, only a mostly horizontal move grabs the handle, so scrolling past doesn't.
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') startDrag(e);
+    else touchStart = { x: e.clientX, y: e.clientY };
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (dragging) return moveTo(e);
+    if (!touchStart) return;
+    const dx = Math.abs(e.clientX - touchStart.x),
+      dy = Math.abs(e.clientY - touchStart.y);
+    if (dx > 6 && dx > dy) startDrag(e);
+  });
+  el.addEventListener('pointerup', (e) => {
+    if (touchStart && !dragging) {
+      stopAuto();
+      moveTo(e);
+    } // tap
+    dragging = false;
+    touchStart = null;
+  });
+  el.addEventListener('pointercancel', () => {
+    dragging = false;
+    touchStart = null;
+  });
+
+  handle.addEventListener('keydown', (e) => {
+    const step = e.shiftKey ? 10 : 2;
+    const to = {
+      ArrowLeft: x - step,
+      ArrowDown: x - step,
+      ArrowRight: x + step,
+      ArrowUp: x + step,
+      Home: 0,
+      End: 100,
+    }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    stopAuto();
+    set(to);
+  });
+  // called when the page re-renders another case: stop the sweep and the observer
+  return () => {
+    stopAuto();
+    io.disconnect();
+  };
+}
+
 {
   // The case lives in the hash (case.html#id=formalize), which survives every
   // host; ?id= in the query still works too.
@@ -14,15 +134,19 @@
       CASES.findIndex((x) => x.id === id),
     );
   };
-  let observers = [];
+  let cleanups = [];
 
-  // reading time from the words of the story, like a blog post
-  const readTime = (story) => {
-    const words = JSON.stringify(story)
-      .replace(/<[^>]+>/g, ' ')
-      .split(/\s+/).length;
-    return `${Math.max(2, Math.round(words / 220))} min`;
-  };
+  // reading time from the words of each story, like a blog post (worked out once)
+  const READ = Object.fromEntries(
+    Object.entries(STORIES).map(([id, story]) => {
+      const words = JSON.stringify(story)
+        .replace(/<[^>]+>/g, ' ')
+        .split(/\s+/).length;
+      return [id, `${Math.max(2, Math.round(words / 220))} min`];
+    }),
+  );
+  // company name for the "More case studies" cards, from the first fact of each story
+  const company = (id) => STORIES[id].meta[0][1].split(' · ')[0];
   // company logos: add a file to images/logos/ and its path here; until then
   // the card shows the company's initial in the same tile
   const LOGOS = {};
@@ -38,8 +162,8 @@
 
     /* Blocks */
     const paras = (list) => list.map((t) => `<p>${t}</p>`).join('');
-    const rowsHTML = (rows) =>
-      `<dl class="cs-rows">${rows.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
+    const pairs = (rows) => rows.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+    const rowsHTML = (rows) => `<dl class="cs-rows">${pairs(rows)}</dl>`;
     const tableHTML = ({ head, rows }) => `
     <div class="cs-table" role="region" tabindex="0" aria-label="Table">
       <table>
@@ -76,7 +200,7 @@
     <ol class="cs-steps">${steps
       .map(
         ([t, d, fig], i) => `
-      <li><span class="cs-steps__n">${String(i + 1).padStart(2, '0')}</span><div><b>${t}</b><span>${d}</span></div><span class="cs-steps__fig">${fig.length > 2 ? fig : ''}</span></li>`,
+      <li><span class="cs-steps__n">${pad2(i + 1)}</span><div><b>${t}</b><span>${d}</span></div><span class="cs-steps__fig">${fig.length > 2 ? fig : ''}</span></li>`,
       )
       .join('')}</ol>${note ? `<p class="cs-note">${note}</p>` : ''}`;
     const screensHTML = () => `
@@ -90,12 +214,11 @@
       <div class="carousel__ctrl"><div class="dots"></div>${arrows}</div>
     </div>`;
 
-    let decisionCount = 0;
-    const totalDecisions = data.groups.flatMap((g) => g.sections).filter((s) => s.decision).length;
+    // number the decisions once: the sections and the left-hand menu both use it
+    const decisions = data.groups.flatMap((g) => g.sections).filter((s) => s.decision);
+    const num = (s) => pad2(decisions.indexOf(s) + 1);
     const sectionHTML = (s) => {
-      const eyebrow = s.decision
-        ? `Decision ${String(++decisionCount).padStart(2, '0')} of ${String(totalDecisions).padStart(2, '0')}`
-        : s.eyebrow;
+      const eyebrow = s.decision ? `Decision ${num(s)} of ${pad2(decisions.length)}` : s.eyebrow;
       return `
       <section class="cs-section" id="${s.id}">
         <p class="label cs-section__eyebrow">${eyebrow}</p>
@@ -114,10 +237,6 @@
       </section>`;
     };
 
-    // reading time from the words on the page, like a blog post
-    const read = readTime(data);
-
-    let n = 0;
     const tocHTML = data.groups
       .map(
         (g) => `
@@ -125,7 +244,7 @@
       <ul>${g.sections
         .map(
           (s) =>
-            `<li><a href="#${s.id}">${s.decision ? `<span>${String(++n).padStart(2, '0')}</span>` : ''}${s.title}</a></li>`,
+            `<li><a href="#${s.id}">${s.decision ? `<span>${num(s)}</span>` : ''}${s.title}</a></li>`,
         )
         .join('')}</ul>`,
       )
@@ -142,16 +261,12 @@
           <p class="cs-lede">${data.lede}</p>
         </div>
         <dl class="cs-meta">
-          ${data.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
-          <div><dt>Read</dt><dd>${read}</dd></div>
+          ${pairs(data.meta)}
+          <div><dt>Read</dt><dd>${READ[c.id]}</dd></div>
         </dl>
       </div>
       <div class="ph cs-hero" data-ph="Case image · 16:9">${browser}</div>
-      ${
-        data.stats.length
-          ? `<dl class="cs-stats">${data.stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`
-          : ''
-      }
+      ${data.stats.length ? `<dl class="cs-stats">${pairs(data.stats)}</dl>` : ''}
     </section>
 
     ${
@@ -174,27 +289,25 @@
 
     <section class="wrap cs-more">
       <p class="label">More case studies</p>
-      <div class="cs-more__grid">${CASES.map((_, k) => CASES[(index + 1 + k) % CASES.length])
-        .slice(0, CASES.length - 1)
-        .map((o) => {
-          const company = STORIES[o.id].meta[0][1].split(' · ')[0];
-          return `
+      <div class="cs-more__grid">${[...CASES.slice(index + 1), ...CASES.slice(0, index)]
+        .map(
+          (o) => `
         <a class="cs-more__card" href="case.html#id=${o.id}">
           <span class="cs-more__top">
-            ${logoHTML(company)}
-            <span class="cs-more__co">${company}</span>
-            <span class="cs-more__read">${readTime(STORIES[o.id])}</span>
+            ${logoHTML(company(o.id))}
+            <span class="cs-more__co">${company(o.id)}</span>
+            <span class="cs-more__read">${READ[o.id]}</span>
             <span class="cs-more__arrow" aria-hidden="true">→</span>
           </span>
           <span class="cs-more__t">${o.title}</span>
-        </a>`;
-        })
+        </a>`,
+        )
         .join('')}</div>
     </section>`;
 
-    observers.forEach((io) => io.disconnect());
+    cleanups.forEach((stop) => stop());
     $$('#case-page [data-carousel]').forEach(initCarousel);
-    observers = $$('#case-page .reveal').map((el) => initReveal(el, null));
+    cleanups = $$('#case-page .reveal').map(initReveal);
 
     // highlight the section being read in the left-hand menu
     const tocLinks = $$('.cs-toc a');
@@ -209,7 +322,7 @@
       { rootMargin: '-30% 0px -60% 0px' },
     );
     $$('.cs-section').forEach((sec) => spy.observe(sec));
-    observers.push(spy);
+    cleanups.push(() => spy.disconnect());
   }
 
   render(state());

@@ -10,7 +10,8 @@
       'aria-label',
       theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
     );
-    bar?.setAttribute('content', theme === 'dark' ? '#15120f' : '#fffcf7');
+    // the browser bar takes the page background (--bg in styles.css)
+    bar?.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
   };
   apply(root.dataset.theme === 'dark' ? 'dark' : 'light');
   button?.addEventListener('click', () => {
