@@ -38,49 +38,6 @@ if (stack)
   </section>`,
   ).join('');
 
-/* Contact form: sent straight to José's inbox through FormSubmit (the site has
-   no server). Without JavaScript the form still posts to the same address. */
-const form = $('#contact-form');
-if (form)
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const button = $('button[type="submit"]', form);
-    const status = $('#contact-status');
-    button.disabled = true;
-    button.textContent = 'Sending…';
-    status.className = 'contact__status';
-    status.textContent = '';
-    // FormSubmit can be slow: say so after a few seconds, and give up after 30 s
-    // (with the email as a way out) instead of spinning forever.
-    const ctrl = new AbortController();
-    const slow = setTimeout(() => {
-      status.textContent = 'Still sending… this can take a few seconds.';
-    }, 6000);
-    const giveUp = setTimeout(() => ctrl.abort(), 30000);
-    try {
-      const res = await fetch('https://formsubmit.co/ajax/hello@josellovet.com', {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new FormData(form),
-        signal: ctrl.signal,
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) === 'false') throw new Error(data.message);
-      form.reset();
-      status.classList.add('contact__status--ok');
-      status.textContent = 'Thanks! Your message is on its way. I’ll get back to you soon.';
-      (window.dataLayer = window.dataLayer || []).push({ event: 'contact_form_submit' });
-    } catch {
-      status.className = 'contact__status contact__status--error';
-      status.innerHTML =
-        'Something went wrong. Please email me at <a href="mailto:hello@josellovet.com">hello@josellovet.com</a>.';
-    }
-    clearTimeout(slow);
-    clearTimeout(giveUp);
-    button.disabled = false;
-    button.textContent = 'Send message';
-  });
-
 /* Nav */
 const nav = $('#nav'),
   navSheet = $('#nav-sheet'),
