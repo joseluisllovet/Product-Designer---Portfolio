@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact · José Luis Llovet · Product Designer & UX Specialist</title>
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="theme-color" content="#fefcfa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500;1,9..40,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="about.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="nav__name" href="index.html" aria-label="José Llovet, home"><span aria-hidden="true">Jos<span class="nav__e">e</span> Llovet</span></a>
+  <nav class="nav__anchors" aria-label="Pages">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="work.html">Work</a>
+    <a href="stack.html">Stack</a>
+    <a class="active" href="contact.html" aria-current="page">Contact</a>
+  </nav>
+  <nav class="nav__links" aria-label="Actions">
+    <a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn btn--primary btn--sm" href="mailto:hello@josellovet.com">Get in touch</a>
+    <button class="nav__menu" id="nav-menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav-sheet">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6h14"/><path d="M2 12h14"/></svg>
+    </button>
+  </nav>
+</header>
+<div class="nav__sheet" id="nav-sheet" inert>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="work.html">Work</a>
+  <a href="stack.html">Stack</a>
+  <a href="contact.html" aria-current="page">Contact</a>
+  <div class="nav__sheet-row">
+    <a class="btn btn--ghost btn--sm" href="cv-jose-luis-llovet.pdf" download>Download CV</a>
+    <a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn btn--primary btn--sm" href="mailto:hello@josellovet.com">Get in touch</a>
+  </div>
+</div>
+
+<main id="top">
+
+  <section class="wrap ab-hero ab-hero--solo">
+    <div class="ab-hero__text">
+      <p class="label ab-hero__eyebrow">Contact, Aarhus DK</p>
+      <h1 class="ab-hero__title">Let’s make something <em>clear</em>.</h1>
+      <p class="ab-hero__lede">Hiring for a product design role, or want to talk about design systems, UX research or a workflow that feels too complicated? Get in touch. I’m based in Aarhus, Denmark.</p>
+    </div>
+  </section>
+
+  <section class="wrap contact">
+    <div class="contact__card">
+      <p class="label">Email</p>
+      <div class="contact__email">
+        <span id="contact-email">hello@josellovet.com</span>
+        <button class="btn btn--ghost btn--sm contact__copy" id="contact-copy" type="button">Copy <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button>
+      </div>
+      <p class="contact__note">Based in Aarhus, Denmark (CET).</p>
+      <div class="contact__links">
+        <a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--ghost btn--sm" href="https://github.com/joseluisllovet" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--ghost btn--sm" href="cv-jose-luis-llovet.pdf" download>CV <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <form class="contact__card contact__form" id="contact-form">
+      <p class="label">Or send a message</p>
+      <label for="cf-name">Name</label>
+      <input id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+      <label for="cf-email">Email</label>
+      <input id="cf-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+      <label for="cf-message">Message</label>
+      <textarea id="cf-message" name="message" rows="6" required></textarea>
+      <button class="btn btn--primary" type="submit">Send message</button>
+      <p class="contact__hint">Opens your email app with the message ready to send.</p>
+    </form>
+  </section>
+
+  <section class="wrap ab-sec">
+    <p class="label ab-sec__label">Details</p>
+    <dl class="stack">
+      <div><dt>Based in</dt><dd>Aarhus, Denmark</dd></div>
+      <div><dt>Currently</dt><dd>Product Designer &amp; UX Specialist at AeroGuest</dd></div>
+      <div><dt>Languages</dt><dd>Spanish, English and German</dd></div>
+    </dl>
+  </section>
+
+</main>
+
+<footer class="foot foot--bare" id="contact">
+  <div class="wrap">
+    <div class="foot__bar">
+      <div class="foot__row">
+        <span>Aarhus, <a class="foot__loc" href="https://maps.app.goo.gl/3vEScP7Lpeujjcaw5" target="_blank" rel="noopener">56.1567°N 10.2069°E</a></span>
+        <span class="foot__eggs"><i aria-hidden="true"></i><span id="eggs"></span></span>
+      </div>
+      <div class="foot__row">
+        <span>© <span id="year"></span> José Llovet. Designed and built in Denmark <svg class="foot__flag" viewBox="0 0 37 28" role="img" aria-label="Danish flag"><path fill="#c8102e" d="M0 0h37v28H0z"/><path fill="#fff" d="M12 0h4v28h-4zM0 12h37v4H0z"/></svg></span>
+        <nav><a href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/joseluisllovet" target="_blank" rel="noopener">GitHub</a><a href="cv-jose-luis-llovet.pdf" download>CV</a><a href="#top">Back to top ↑</a></nav>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="pages.js"></script>
+</body>
+</html>

@@ -6,8 +6,11 @@ Static site: plain HTML, CSS and JavaScript, no build step and no dependencies.
 
 | File | What's in it |
 | --- | --- |
-| `index.html` | Page structure and the fixed text (hero, about, how I work, side projects, beyond the work, footer) |
-| `content.js` | Text for case studies, additional work, testimonials and experience |
+| `index.html` | Home page: structure and fixed text |
+| `about.html`, `work.html`, `stack.html`, `contact.html` | The other pages |
+| `about.css` | Styles for the inner pages |
+| `pages.js` | Menu, footer and content for About, Stack and Contact |
+| `content.js` | Text for case studies, additional work, testimonials, experience and the stack |
 | `styles.css` | All styles. Colours and spacing tokens are at the top, in `:root` |
 | `main.js` | Behaviour: rendering, case study overlay, carousels, comparator, menu |
 | `images/` | Photos and graphics: hero photo, testimonial photos and favicons |

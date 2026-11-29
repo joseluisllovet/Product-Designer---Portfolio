@@ -508,26 +508,99 @@ section[id] {
 #personal .lede {
   max-width: 40ch;
 }
+/* About (home) */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 48px 80px;
+  margin-top: 28px;
+}
+.about__lede {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--body);
+  max-width: 60ch;
+}
+.about__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 28px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.about__facts dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.about__facts dd {
+  margin: 6px 0 0;
+  color: var(--ink);
+  font-weight: 500;
+}
+.about__more {
+  display: inline-block;
+  margin-top: 24px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.about__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.about__list li {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 19px;
+  line-height: 1.2;
+  letter-spacing: -0.016em;
+  color: var(--ink);
+}
+.about__list span {
+  flex: none;
+  width: 24px;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--brand);
+}
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   gap: 24px;
   margin-top: 48px;
   border-top: 1px solid var(--line);
   padding-top: 32px;
 }
+.stats:first-child {
+  margin-top: 0;
+}
 .stat__n {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(40px, 4.4vw, 56px);
-  letter-spacing: -0.036em;
-  line-height: 1;
+  font-size: clamp(26px, 2.6vw, 34px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   color: var(--ink);
 }
 .stat__l {
-  margin-top: 10px;
-  font-size: 14px;
+  margin-top: 12px;
+  font-size: 15px;
   color: var(--muted);
+  max-width: 34ch;
 }
 
 /* Numbered rows */
@@ -596,6 +669,15 @@ section[id] {
 .card__links .card__link {
   margin-top: 0;
 }
+.card__gh {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.card__gh svg {
+  width: 16px;
+  height: 16px;
+}
 .card__icon {
   display: grid;
   color: var(--muted);
@@ -605,19 +687,88 @@ section[id] {
   height: 18px;
 }
 
-/* Selected work */
+/* Selected work: the first case as a large card (image left, text right),
+   the rest as smaller cards underneath (image on top) */
 .work {
-  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px 32px;
+  margin-top: 16px;
 }
-/* one row per case: text left, smaller image right */
 .case {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.case__media {
+  order: -1;
+}
+.case--feature {
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 48px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 56px;
   align-items: center;
-  padding: 48px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 40px 56px 40px 40px;
+  background: var(--soft);
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  transition: border-color 0.16s var(--ease-standard);
+}
+.case--feature .case__media {
+  background: transparent;
+}
+.case:not(.case--feature) .case__sub {
+  display: none;
+}
+.case:not(.case--feature) .case__title {
+  font-size: clamp(24px, 2.4vw, 32px);
+  max-width: 20ch;
+}
+/* Work page: every case large, image side alternating */
+.work-page {
+  display: grid;
+  gap: 40px;
+  padding-top: 72px;
+}
+.case--big {
+  padding: 48px 56px 48px 48px;
+}
+.case--big .case__title {
+  font-size: clamp(32px, 3.6vw, 48px);
+}
+.case--flip {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  padding: 48px 48px 48px 56px;
+}
+.case--flip .case__media {
+  order: 1;
+}
+.case__more {
+  margin-top: 12px;
+  max-width: 48ch;
+  color: var(--muted);
+}
+.case__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--tint-2);
+}
+.case__facts dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.case__facts dd {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--ink);
 }
 .case__kicker {
   font-size: 12px;
@@ -632,7 +783,7 @@ section[id] {
 }
 .case__title {
   margin-top: 12px;
-  max-width: 16ch;
+  max-width: 20ch;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(28px, 3.2vw, 40px);
@@ -666,8 +817,12 @@ section[id] {
 }
 .case__media {
   aspect-ratio: 16/10;
+  border: 2px solid transparent;
   border-radius: var(--radius);
-  transition: box-shadow 0.16s var(--ease-standard);
+  transition: border-color 0.16s var(--ease-standard);
+}
+.case--feature .case__media {
+  border: 0;
 }
 .case__media .mock-browser {
   width: 84%;
@@ -1193,15 +1348,30 @@ dialog.closing::backdrop {
   color: var(--body);
   font-size: 14px;
 }
+/* case titles are full sentences, so the title inside the case is a step smaller */
+#case-title {
+  font-size: clamp(36px, 4.4vw, 56px);
+  line-height: 1.05;
+  max-width: 20ch;
+}
 .sheet__next {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   margin-top: clamp(80px, 9vw, 130px);
   padding: 32px 0 96px;
   border-top: 1px solid var(--line);
 }
 
+/* long case titles wrap inside the button */
+.sheet__next .btn {
+  height: auto;
+  min-height: 44px;
+  padding-block: 10px;
+  white-space: normal;
+  text-align: left;
+}
 /* Before / after reveal (inside the case sheet) */
 .ba__list {
   display: grid;
@@ -1451,9 +1621,10 @@ dialog.closing::backdrop {
   .case:hover .case__link span {
     transform: translateX(4px);
   }
-  /* the design system's shadow-soft, meant for rare hover-elevated states */
-  .case:hover .case__media {
-    box-shadow: var(--shadow-soft);
+  /* a terracotta border on the card (or the image of the small cards), no shadow */
+  .case:not(.case--feature):hover .case__media,
+  .case--feature:hover {
+    border-color: var(--brand);
   }
   .btn--primary:hover {
     background: var(--brand-active);
@@ -1572,6 +1743,35 @@ dialog.closing::backdrop {
   transition-delay: 0.65s;
 }
 
+/* Short version when the page is reloaded */
+.intro-fast .intro__name {
+  transition-duration: 0.55s;
+}
+.intro-fast .intro::before,
+.intro-fast .intro::after {
+  transition-duration: 0.35s;
+}
+.intro-fast.intro-out .hero__eyebrow,
+.intro-fast.intro-out .hero .display,
+.intro-fast.intro-out .hero .lede,
+.intro-fast.intro-out .hero__actions,
+.intro-fast.intro-out .hero__avatar {
+  transition-duration: 0.45s;
+}
+.intro-fast.intro-out .hero__avatar,
+.intro-fast.intro-out .hero__eyebrow {
+  transition-delay: 0.15s;
+}
+.intro-fast.intro-out .hero .display {
+  transition-delay: 0.2s;
+}
+.intro-fast.intro-out .hero .lede {
+  transition-delay: 0.25s;
+}
+.intro-fast.intro-out .hero__actions {
+  transition-delay: 0.3s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   dialog[open] {
     animation: none;
@@ -1605,7 +1805,8 @@ dialog.closing::backdrop {
     height: 96px;
   }
   .stats {
-    gap: 16px;
+    grid-auto-flow: row;
+    gap: 28px;
   }
   .row {
     grid-template-columns: 1fr;
@@ -1617,13 +1818,35 @@ dialog.closing::backdrop {
     grid-template-columns: 1fr;
     gap: 24px;
   }
-  .case {
+  .work {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .about {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    margin-top: 32px;
+  }
+  .about__list li {
+    font-size: 18px;
+  }
+  .case--feature {
     grid-template-columns: 1fr;
     gap: 24px;
-    padding: 32px 0;
+    padding: 20px 20px 28px;
   }
-  .case__media {
+  .case--flip .case__media {
     order: -1;
+  }
+  .sheet__next {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .work-page {
+    padding-top: 48px;
+  }
+  .case__facts {
+    grid-template-columns: 1fr 1fr;
   }
   .beyond,
   .meta,

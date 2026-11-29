@@ -15,9 +15,17 @@ const who = (q) =>
   (q.photo ? `<img src="${q.photo}" alt="" width="38" height="38">` : '<i></i>') +
   `<div><b>${q.name}</b><span>${q.role}</span></div>`;
 
-$('#work-list').innerHTML = CASES.map(
-  (c, i) => `
-  <article class="case">
+// Each page only has some of these lists; fill the ones that are there.
+const fill = (sel, markup) => {
+  const el = $(sel);
+  if (el) el.innerHTML = markup;
+};
+
+fill(
+  '#work-list',
+  CASES.map(
+    (c, i) => `
+  <article class="case${i === 0 ? ' case--feature' : ''}">
     <div class="case__text">
       <p class="case__kicker">${c.kicker[0]}<span>${c.kicker[1]}</span></p>
       <h3 class="case__title">${c.title}</h3>
@@ -26,36 +34,69 @@ $('#work-list').innerHTML = CASES.map(
     </div>
     <div class="ph case__media" data-ph="Case image · 16:10">${browser}</div>
   </article>`,
-).join('');
+  ).join(''),
+);
 
-$('#clients-grid').innerHTML = CLIENTS.map(
-  (c, i) => `
+/* Work page: every case as a large card with a longer description */
+fill(
+  '#work-page',
+  CASES.map(
+    (c, i) => `
+  <article class="case case--feature case--big${i % 2 ? ' case--flip' : ''}">
+    <div class="case__text">
+      <p class="case__kicker">${c.kicker[0]}<span>${c.kicker[1]}</span></p>
+      <h2 class="case__title">${c.title}</h2>
+      <p class="case__sub">${c.sub.replace(/<\/?strong>/g, '')}</p>
+      <p class="case__more">${c.context.a[1]}</p>
+      <dl class="case__facts">
+        <div><dt>Role</dt><dd>${c.meta[0][1]}</dd></div>
+        <div><dt>Industry</dt><dd>${c.details[0][1]}</dd></div>
+        <div><dt>Timeline</dt><dd>${c.details[2][1]}</dd></div>
+      </dl>
+      <button class="case__link" data-case="${i}" aria-label="View case study: ${c.title}">View case study <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="ph case__media" data-ph="Case image · 16:10">${browser}</div>
+  </article>`,
+  ).join(''),
+);
+
+fill(
+  '#clients-grid',
+  CLIENTS.map(
+    (c, i) => `
   <button class="client" data-client="${i}">
     <span class="client__logo"><i></i>${c.name}</span>
     <span class="client__d">${c.d}</span>
     <span class="pill">${c.tag}</span>
   </button>`,
-).join('');
+  ).join(''),
+);
 
-$('#quotes').innerHTML = QUOTES.map(
-  (q, i) => `
+fill(
+  '#quotes',
+  QUOTES.map(
+    (q, i) => `
   <figure class="quote">
     <p>${q.short}</p>
     <button class="link-u" data-quote="${i}">Read the full recommendation</button>
     <figcaption class="who">${who(q)}</figcaption>
   </figure>`,
-).join('');
-$('#testimonials .carousel__ctrl').insertAdjacentHTML('beforeend', arrows);
+  ).join(''),
+);
+$('#testimonials .carousel__ctrl')?.insertAdjacentHTML('beforeend', arrows);
 
-$('#exp-list').innerHTML = EXPERIENCE.map(
-  ([co, date, role, tag, text], i) => `
+fill(
+  '#exp-list',
+  EXPERIENCE.map(
+    ([co, date, role, tag, text], i) => `
   <div class="exp__row" data-open="false" ${i >= EXP_VISIBLE ? 'hidden data-extra' : ''}>
     <button class="exp__btn" aria-expanded="false">
       <span class="exp__co">${co}</span><span class="exp__date">${date}</span><span class="exp__role">${role}</span><span class="pill">${tag}</span>${chevron}
     </button>
     <div class="exp__panel" inert><div><div><p>${text}</p></div></div></div>
   </div>`,
-).join('');
+  ).join(''),
+);
 
 /* Before / after comparator */
 const oldScreen =
@@ -327,7 +368,7 @@ function initCarousel(root) {
 $$('main [data-carousel]').forEach(initCarousel);
 
 /* Experience */
-$('#exp-list').addEventListener('click', (e) => {
+$('#exp-list')?.addEventListener('click', (e) => {
   const btn = e.target.closest('.exp__btn');
   if (!btn) return;
   const row = btn.parentElement,
@@ -336,7 +377,7 @@ $('#exp-list').addEventListener('click', (e) => {
   btn.setAttribute('aria-expanded', open);
   $('.exp__panel', row).inert = !open;
 });
-$('#exp-all').addEventListener('click', (e) => {
+$('#exp-all')?.addEventListener('click', (e) => {
   const btn = e.currentTarget,
     show = btn.getAttribute('aria-expanded') !== 'true';
   btn.setAttribute('aria-expanded', show);
@@ -372,7 +413,7 @@ const sectionIO = new IntersectionObserver(
     }),
   { rootMargin: '-45% 0px -50% 0px' },
 );
-anchors.forEach((a) => sectionIO.observe($(a.hash)));
+anchors.filter((a) => a.hash && $(a.hash)).forEach((a) => sectionIO.observe($(a.hash)));
 
 document.addEventListener('click', (e) => {
   if (menuOpen() && !navSheet.contains(e.target) && !menu.contains(e.target)) setMenu(false);
@@ -405,18 +446,19 @@ document.addEventListener('keydown', (e) => {
 const hello = $('.hero__hello');
 const HELLOS = ['Hi', 'Hey', 'Hej', 'Hola', 'Hallo', 'Grüezi'];
 let helloIndex = 0;
-setInterval(() => {
-  helloIndex = (helloIndex + 1) % HELLOS.length;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    hello.textContent = HELLOS[helloIndex];
-    return;
-  }
-  hello.classList.add('out');
-  setTimeout(() => {
-    hello.textContent = HELLOS[helloIndex];
-    hello.classList.remove('out');
-  }, 200);
-}, 5000);
+if (hello)
+  setInterval(() => {
+    helloIndex = (helloIndex + 1) % HELLOS.length;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      hello.textContent = HELLOS[helloIndex];
+      return;
+    }
+    hello.classList.add('out');
+    setTimeout(() => {
+      hello.textContent = HELLOS[helloIndex];
+      hello.classList.remove('out');
+    }, 200);
+  }, 5000);
 
 /* Slower, smoother scrolling: the mouse wheel and in-page links glide to their
    target instead of jumping. Touch, keys, dialogs, carousels and reduced motion
@@ -476,7 +518,8 @@ if (html.classList.contains('intro-on')) {
   const name = $('.intro__name');
   const count = $('#intro-count');
   const t0 = performance.now();
-  const duration = 1400;
+  const fast = html.classList.contains('intro-fast');
+  const duration = fast ? 500 : 1400;
   const land = () => {
     // move and shrink the big name onto the menu logo
     const from = name.getBoundingClientRect();
@@ -491,10 +534,13 @@ if (html.classList.contains('intro-on')) {
       () => {
         intro.remove();
         $('.nav__name').style.visibility = 'visible';
-        setTimeout(() => {
-          html.classList.remove('intro-on', 'intro-out');
-          $('.nav__name').style.visibility = '';
-        }, 700);
+        setTimeout(
+          () => {
+            html.classList.remove('intro-on', 'intro-out', 'intro-fast');
+            $('.nav__name').style.visibility = '';
+          },
+          fast ? 450 : 700,
+        );
       },
       { once: true },
     );

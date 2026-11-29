@@ -16,7 +16,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500;1,9..40,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-on')</script>
+<script>
+  // Loading intro: full on the first page view of a visit, short when the page is reloaded,
+  // none when coming back to Home from another page.
+  try {
+    var reload = (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
+    var seen = sessionStorage.getItem('intro-seen');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && (!seen || reload)) {
+      document.documentElement.classList.add('intro-on');
+      if (seen) document.documentElement.classList.add('intro-fast');
+      sessionStorage.setItem('intro-seen', '1');
+    }
+  } catch (e) {}
+</script>
 </head>
 <body>
 
@@ -27,31 +39,31 @@
 
 <header class="nav" id="nav">
   <a class="nav__name" href="#top" aria-label="José Llovet, back to top"><span aria-hidden="true">Jos<span class="nav__e">e</span> Llovet</span></a>
-  <nav class="nav__anchors" aria-label="Sections">
-    <a href="#about">About</a>
-    <a href="#work">Work</a>
-    <a href="#testimonials">References</a>
-    <a href="#experience">Experience</a>
+  <nav class="nav__anchors" aria-label="Pages">
+    <a class="active" href="index.html" aria-current="page">Home</a>
+    <a href="about.html">About</a>
+    <a href="work.html">Work</a>
+    <a href="stack.html">Stack</a>
+    <a href="contact.html">Contact</a>
   </nav>
   <nav class="nav__links" aria-label="Actions">
-    <a class="nav__text" href="https://github.com/joseluisllovet" target="_blank" rel="noopener">GitHub</a>
     <a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn btn--primary btn--sm" href="mailto:jlllovet00@gmail.com">Get in touch</a>
+    <a class="btn btn--primary btn--sm" href="mailto:hello@josellovet.com">Get in touch</a>
     <button class="nav__menu" id="nav-menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav-sheet">
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6h14"/><path d="M2 12h14"/></svg>
     </button>
   </nav>
 </header>
 <div class="nav__sheet" id="nav-sheet" inert>
-  <a href="#about">About</a>
-  <a href="#work">Work</a>
-  <a href="#testimonials">References</a>
-  <a href="#experience">Experience</a>
+  <a href="index.html" aria-current="page">Home</a>
+  <a href="about.html">About</a>
+  <a href="work.html">Work</a>
+  <a href="stack.html">Stack</a>
+  <a href="contact.html">Contact</a>
   <div class="nav__sheet-row">
     <a class="btn btn--ghost btn--sm" href="cv-jose-luis-llovet.pdf" download>Download CV</a>
     <a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn btn--ghost btn--sm" href="https://github.com/joseluisllovet" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn btn--primary btn--sm" href="mailto:jlllovet00@gmail.com">Get in touch</a>
+    <a class="btn btn--primary btn--sm" href="mailto:hello@josellovet.com">Get in touch</a>
   </div>
 </div>
 
@@ -64,45 +76,24 @@
       -->
       <div>
         <img class="hero__avatar" src="images/photo-avatar.jpg" alt="José Llovet" width="120" height="120">
-        <p class="hero__eyebrow">Product Designer, Aarhus&nbsp;DK</p>
+        <p class="hero__eyebrow">Product Designer &amp; UX&nbsp;Specialist, Aarhus&nbsp;DK</p>
         <h1 class="display" aria-label="Hi, I’m José Llovet"><span aria-hidden="true"><em class="hero__hello">Hi</em>, I’m<br>José Llovet</span></h1>
       </div>
       <div>
-        <p class="lede">2+ years of product design across B2B and B2C, from compliance tools to hotel operations used by millions of guests at&nbsp;AeroGuest. My throughline: complex workflows made clear, on design systems built from scratch and shipped hand in hand with engineering. <span class="hero__now">Currently</span> a Product Designer at AeroGuest, from&nbsp;Aarhus.</p>
+        <p class="lede">I design products across B2B and B2C, from compliance tools to hotel operations used by millions of guests at&nbsp;AeroGuest. My throughline: complex workflows made clear, on design systems built from scratch and shipped hand in hand with engineering. <span class="hero__now">Currently</span> a Product Designer &amp; UX&nbsp;Specialist at AeroGuest, from&nbsp;Aarhus.</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="mailto:jlllovet00@gmail.com">Get in touch</a>
+          <a class="btn btn--primary" href="mailto:hello@josellovet.com">Get in touch</a>
           <a class="btn btn--ghost" href="cv-jose-luis-llovet.pdf" download>Download CV</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section wrap" id="about">
-    <p class="label">About me</p>
-    <h2 class="h2">Complex workflows, made clear and consistent.</h2>
-    <p class="lede"><strong>I get into the problem before I touch Figma.</strong> With a Master’s in Interaction & UX Design and a background in advertising, I balance user needs, business goals and technical constraints, from early discovery to implementation-ready handoff.</p>
+  <section class="section wrap" id="highlights">
     <div class="stats">
-      <div><p class="stat__n">2+</p><p class="stat__l">Years of product design experience</p></div>
-      <div><p class="stat__n">3</p><p class="stat__l">Design systems built from scratch</p></div>
-      <div><p class="stat__n">3</p><p class="stat__l">Products I’ve designed entirely myself</p></div>
-    </div>
-  </section>
-
-  <section class="section wrap" id="skills">
-    <p class="label">How I work</p>
-    <div class="rows">
-      <div class="row">
-        <div class="row__head"><span class="row__n">01</span><h3 class="h3">Problem first</h3></div>
-        <p class="row__d">I start with the problem, not the pixels. At AeroGuest I lead UX for key product areas, from problem framing to shipped feature, using Shape Up to scope the work and usability tests to check it with real users. <a class="link-u" href="#work">See selected work.</a></p>
-      </div>
-      <div class="row">
-        <div class="row__head"><span class="row__n">02</span><h3 class="h3">Built to scale</h3></div>
-        <p class="row__d">I’ve built three design systems from the ground up, including Formalize’s first, in Figma, and AeroGuest’s, which now supports all three of its products. Tokens, components, patterns and documentation that make implementation faster and more consistent.</p>
-      </div>
-      <div class="row">
-        <div class="row__head"><span class="row__n">03</span><h3 class="h3">Close to code</h3></div>
-        <p class="row__d">Before product design I built 20+ websites in HTML, CSS, JavaScript and WordPress, so I know how things get made. I partner daily with PMs and engineers and hand off designs that are ready to build.</p>
-      </div>
+      <div><p class="stat__n">6M+ people</p><p class="stat__l">Covered by the products I’ve designed, from 5M+ employees on Formalize to 1M+ hotel guests on AeroGuest.</p></div>
+      <div><p class="stat__n">AI tools, adopted</p><p class="stat__l">Built into my everyday design workflow, to explore, prototype and ship faster.</p></div>
+      <div><p class="stat__n">From screens to systems</p><p class="stat__l">I’ve built multiple design systems for complete platforms, entirely from scratch.</p></div>
     </div>
   </section>
 
@@ -113,8 +104,33 @@
 
   <section class="section wrap" id="clients">
     <p class="label">Additional work</p>
-    <h2 class="h2">More products, teams and websites I’ve shaped.</h2>
+    <h2 class="h2">More products and teams I’ve shaped.</h2>
     <div class="clients" id="clients-grid"><!-- rendered from CLIENTS --></div>
+  </section>
+
+  <section class="section wrap" id="about">
+    <h2 class="h3 about__title">About</h2>
+    <div class="about">
+      <div>
+        <p class="about__lede">I’m a Product Designer &amp; UX Specialist based in Aarhus. I’ve shaped B2B and B2C products across hospitality and compliance, from Formalize’s first design system to leading UX for key product areas at AeroGuest, where the app and physical door locks have to work as one. I take design all the way to implementation: research, flows, components and documentation that engineers can build from, which means fewer handoff gaps and faster iteration.</p>
+        <dl class="about__facts">
+          <div><dt>Based in</dt><dd>Aarhus, Denmark</dd></div>
+          <div><dt>Currently</dt><dd>AeroGuest</dd></div>
+          <div><dt>Previously</dt><dd>Formalize</dd></div>
+        </dl>
+        <a class="link-u about__more" href="about.html">More about me <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <p class="label">Disciplines</p>
+        <ol class="about__list">
+          <li><span>01</span>Product Design</li>
+          <li><span>02</span>UX Research &amp; Usability Testing</li>
+          <li><span>03</span>Design Systems</li>
+          <li><span>04</span>Interaction Design &amp; Prototyping</li>
+          <li><span>05</span>AI-assisted Design Workflows</li>
+        </ol>
+      </div>
+    </div>
   </section>
 
   <section class="section wrap" id="personal">
@@ -128,7 +144,7 @@
         <div class="pills"><span class="pill">Web</span><span class="pill">HTML/CSS/JS</span><span class="pill">Vercel</span></div>
         <div class="card__links">
           <a class="card__link link-u" href="https://josellovet.com" target="_blank" rel="noopener">josellovet.com</a>
-          <a class="card__icon" href="https://github.com/joseluisllovet" target="_blank" rel="noopener" aria-label="José Luis Llovet on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+          <a class="card__link link-u card__gh" href="https://github.com/joseluisllovet/Product-Designer---Portfolio" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> View the code on GitHub</a>
         </div>
       </div>
     </article>
@@ -154,21 +170,12 @@
     </div>
   </section>
 
-  <section class="section wrap" id="beyond">
-    <p class="label">Beyond the work</p>
-    <div class="beyond">
-      <div><h3>On the water</h3><p>I sail. Reading the wind and adjusting as you go is not that different from shipping product.</p></div>
-      <div><h3>In the ring</h3><p>Boxing at Rules Boxing Club in Aarhus. It keeps me disciplined and reminds me to push myself.</p></div>
-      <div><h3>Always curious</h3><p>Long walks, beach escapes and a habit of asking why. Working hard, staying curious.</p></div>
-    </div>
-  </section>
-
 </main>
 
 <footer class="foot" id="contact">
   <div class="wrap">
     <p class="label">Liked this? Want to hear the whole story?</p>
-    <h2 class="foot__cta"><a class="foot__talk" href="mailto:jlllovet00@gmail.com">Let’s <em>talk</em> <span aria-hidden="true">→</span></a></h2>
+    <h2 class="foot__cta"><a class="foot__talk" href="mailto:hello@josellovet.com">Let’s <em>talk</em> <span aria-hidden="true">→</span></a></h2>
     <div class="foot__bar">
       <div class="foot__row">
         <span>Aarhus, <a class="foot__loc" href="https://maps.app.goo.gl/3vEScP7Lpeujjcaw5" target="_blank" rel="noopener">56.1567°N 10.2069°E</a></span>

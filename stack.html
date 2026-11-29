@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stack · José Luis Llovet · Product Designer & UX Specialist</title>
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="theme-color" content="#fefcfa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500;1,9..40,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="about.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="nav__name" href="index.html" aria-label="José Llovet, home"><span aria-hidden="true">Jos<span class="nav__e">e</span> Llovet</span></a>
+  <nav class="nav__anchors" aria-label="Pages">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="work.html">Work</a>
+    <a class="active" href="stack.html" aria-current="page">Stack</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <nav class="nav__links" aria-label="Actions">
+    <a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn btn--primary btn--sm" href="mailto:hello@josellovet.com">Get in touch</a>
+    <button class="nav__menu" id="nav-menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav-sheet">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6h14"/><path d="M2 12h14"/></svg>
+    </button>
+  </nav>
+</header>
+<div class="nav__sheet" id="nav-sheet" inert>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="work.html">Work</a>
+  <a href="stack.html" aria-current="page">Stack</a>
+  <a href="contact.html">Contact</a>
+  <div class="nav__sheet-row">
+    <a class="btn btn--ghost btn--sm" href="cv-jose-luis-llovet.pdf" download>Download CV</a>
+    <a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn btn--primary btn--sm" href="mailto:hello@josellovet.com">Get in touch</a>
+  </div>
+</div>
+
+<main id="top">
+
+  <section class="wrap ab-hero ab-hero--solo">
+    <div class="ab-hero__text">
+      <p class="label ab-hero__eyebrow">My stack</p>
+      <h1 class="ab-hero__title">The tools behind the <em>work</em>.</h1>
+      <p class="ab-hero__lede">What I use to research, design and ship, from the first sketch to the design system engineers build from. Updated as it changes.</p>
+      <p class="pending">Revisa las frases de cada herramienta: las he escrito yo. Mobbin, Photoshop, Illustrator, Lovable y VS Code llevan iniciales porque no tienen logo libre.</p>
+    </div>
+  </section>
+
+  <div id="stack"><!-- rendered from STACK in content.js --></div>
+
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <p class="label">Questions about a tool, or want a walkthrough?</p>
+    <h2 class="foot__cta"><a class="foot__talk" href="mailto:hello@josellovet.com">Let’s <em>talk</em> <span aria-hidden="true">→</span></a></h2>
+    <div class="foot__bar">
+      <div class="foot__row">
+        <span>Aarhus, <a class="foot__loc" href="https://maps.app.goo.gl/3vEScP7Lpeujjcaw5" target="_blank" rel="noopener">56.1567°N 10.2069°E</a></span>
+        <span class="foot__eggs"><i aria-hidden="true"></i><span id="eggs"></span></span>
+      </div>
+      <div class="foot__row">
+        <span>© <span id="year"></span> José Llovet. Designed and built in Denmark <svg class="foot__flag" viewBox="0 0 37 28" role="img" aria-label="Danish flag"><path fill="#c8102e" d="M0 0h37v28H0z"/><path fill="#fff" d="M12 0h4v28h-4zM0 12h37v4H0z"/></svg></span>
+        <nav><a href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/joseluisllovet" target="_blank" rel="noopener">GitHub</a><a href="cv-jose-luis-llovet.pdf" download>CV</a><a href="#top">Back to top ↑</a></nav>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>
