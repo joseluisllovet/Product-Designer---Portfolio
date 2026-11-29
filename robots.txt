@@ -1,0 +1,5 @@
+# Everything is open to search engines (the 404 page tells them not to index it)
+User-agent: *
+Allow: /
+
+Sitemap: https://josellovet.com/sitemap.xml

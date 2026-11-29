@@ -12,6 +12,11 @@
   // the start event GTM's "page view" triggers listen for
   dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
 </script>
+<!-- Vercel Web Analytics (plain HTML version of @vercel/analytics) -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <title>Page not found · José Llovet</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/images/favicon.ico" sizes="any">

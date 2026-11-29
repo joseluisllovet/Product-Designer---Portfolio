@@ -19,6 +19,7 @@ Static site: plain HTML, CSS and JavaScript, no build step and no dependencies.
 | `main.js` | Behaviour: rendering, case study overlay, carousels, comparator, menu |
 | `images/` | Photos and graphics: hero photo, testimonial photos and favicons |
 | `cv-jose-luis-llovet.pdf` | CV (the "Download CV" buttons) |
+| `robots.txt`, `sitemap.xml` | For search engines: what to crawl and the list of pages |
 | `vercel.json` | Vercel settings: clean URLs without `.html` |
 | `CLAUDE.md` | Project context and decisions for Claude Code |
 

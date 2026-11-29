@@ -132,6 +132,7 @@
       .join('');
 
     document.title = `${c.title} · José Llovet`;
+    $('meta[name="description"]')?.setAttribute('content', data.lede);
     $('#case-page').innerHTML = `
     <section class="wrap cs-head">
       <a class="cs-back" href="work.html"><span aria-hidden="true">←</span> All work</a>
