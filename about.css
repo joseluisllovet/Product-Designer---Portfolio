@@ -102,6 +102,12 @@
   padding: 28px 0;
   border-bottom: 1px solid var(--line);
 }
+.ab-exp__more {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
 .ab-exp__date {
   margin-top: 4px;
   font-weight: 500;
@@ -234,7 +240,7 @@
 }
 .ab-gallery {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
   margin-top: 48px;
 }
@@ -246,6 +252,9 @@
 }
 .ab-gallery .ab-photo:nth-child(3) {
   transform: rotate(-0.5deg);
+}
+.ab-gallery .ab-photo:nth-child(4) {
+  transform: rotate(1.5deg) translateY(10px);
 }
 
 /* AI */
@@ -660,7 +669,8 @@ html[data-theme='dark'] .stack__logo img {
     gap: 6px;
   }
   .ab-gallery {
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
     margin-top: 32px;
   }
 }

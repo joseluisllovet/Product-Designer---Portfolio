@@ -142,13 +142,15 @@ const QUOTES = [
   ...q,
 }));
 
-// Experience on the About page, newest first: [company, dates, role, description].
+// Experience on the About page, newest first: [company, dates, role, description,
+// optional link shown under it: [text, href]].
 const EXPERIENCE = [
   [
     'AeroGuest',
     'Sep 2025 – Now',
     'Product Designer & UX Specialist',
-    'Lead UX for key product areas, from problem framing to shipped feature. I built the Design System from the ground up, apply Shape Up to complex user problems, designed connected experiences like digital keys where the app and physical door locks must work seamlessly together, and run usability tests that keep improving the product.',
+    'I own UX across AeroGuest’s products, from problem framing to shipped feature: I built the design system from the ground up, apply Shape Up to complex user problems, design connected experiences like digital keys, where the app and the door locks have to work as one, and run usability tests that keep improving the product.',
+    ['See the case studies', 'work.html'],
   ],
   [
     'Formalize',
@@ -214,6 +216,7 @@ const STACK = [
     group: 'Development',
     tools: [
       ['VS Code', 'VS', 'Code editor for prototypes and this site.'],
+      ['Warp', 'warp.svg', 'My terminal for Claude Code, Git and local previews.'],
       [
         'GitHub',
         'github.svg',
