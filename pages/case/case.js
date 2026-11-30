@@ -139,6 +139,12 @@ function initReveal(el) {
   };
   let cleanups = [];
 
+  // Key decisions: on larger screens the full reasoning is always open (its toggle is hidden in
+  // case.css); on a phone it folds away behind "Read the full reasoning".
+  const wide = matchMedia('(min-width: 861px)');
+  const unfoldReasoning = () => $$('.csb-more--reasoning').forEach((d) => (d.open = wide.matches));
+  wide.addEventListener('change', unfoldReasoning);
+
   // reading time from the words of each story, like a blog post (worked out once)
   const READ = Object.fromEntries(
     Object.entries(STORIES).map(([id, story]) => {
@@ -284,7 +290,7 @@ function initReveal(el) {
           </dl>`
               : ''
           }
-          ${more.trim() ? `<details class="csb-more"><summary>Read the full reasoning</summary>${more}</details>` : ''}
+          ${more.trim() ? `<details class="csb-more csb-more--reasoning"><summary>Read the full reasoning</summary>${more}</details>` : ''}
         </div>
       </li>`;
     };
@@ -396,6 +402,7 @@ function initReveal(el) {
     cleanups.forEach((stop) => stop());
     $$('#case-page .cs-carousel').forEach(initCarousel);
     renderTestimonials($('#testimonials'));
+    unfoldReasoning();
     cleanups = $$('#case-page .reveal').map(initReveal);
 
     // highlight the section being read in the left-hand menu

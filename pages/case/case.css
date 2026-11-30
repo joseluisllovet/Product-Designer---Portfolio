@@ -877,6 +877,18 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
 .csb-more[open] > :not(summary) {
   margin-top: 16px;
 }
+/* key decisions on larger screens: the full reasoning is always shown, no toggle (case.js opens it) */
+@media (min-width: 861px) {
+  .csb-more--reasoning {
+    margin-top: 24px;
+  }
+  .csb-more--reasoning > summary {
+    display: none;
+  }
+  .csb-more--reasoning[open] > summary + * {
+    margin-top: 0;
+  }
+}
 /* decisions as numbered steps */
 .csb-steps {
   margin: 56px 0 0;
