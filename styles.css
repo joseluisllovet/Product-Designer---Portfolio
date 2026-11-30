@@ -440,8 +440,8 @@ html[data-theme='dark'] .nav__sun {
 /* small round photo above the eyebrow: black and white, colour comes back on hover */
 .hero__avatar {
   display: block;
-  width: 120px;
-  height: 120px;
+  width: 144px;
+  height: 144px;
   margin-bottom: 24px;
   border-radius: 50%;
   object-fit: cover;
@@ -1528,8 +1528,8 @@ dialog.closing::backdrop {
     display: none;
   }
   .hero__avatar {
-    width: 96px;
-    height: 96px;
+    width: 112px;
+    height: 112px;
   }
   .stats {
     grid-auto-flow: row;

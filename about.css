@@ -47,7 +47,11 @@
   margin: 0;
 }
 .ab-photo__img {
+  display: block;
+  width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
+  object-fit: cover;
   border-radius: var(--radius-sm);
   background: var(--tint);
   border: 1px solid var(--tint-2);
@@ -376,6 +380,17 @@ html[data-theme='dark'] .stack__logo img {
 }
 .contact .label {
   margin-bottom: 20px;
+}
+/* a small round photo of José next to "Say hello", like the sender of a message */
+.contact__hi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.contact__hi img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
 }
 .contact__mail {
   display: inline-block;
