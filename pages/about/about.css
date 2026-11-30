@@ -1,0 +1,296 @@
+/* About page. Loads after shared/styles.css and shared/inner.css. */
+/* Experience (About): the See CV button under the list */
+.exp__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+}
+.ab-beyond em {
+  font-style: italic;
+  color: var(--brand);
+}
+.ab-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.ab-hero__photo {
+  margin-top: 8px;
+  transform: rotate(2deg);
+}
+/* Photo frames: blank until the real photos arrive */
+.ab-photo {
+  margin: 0;
+}
+.ab-photo__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--tint);
+  border: 1px solid var(--tint-2);
+}
+.ab-photo figcaption {
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ab-hero__photo figcaption {
+  text-align: right;
+}
+.ab-list {
+  border-top: 1px solid var(--line);
+}
+.ab-meta {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.5;
+}
+/* Experience */
+.ab-exp {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 32px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ab-exp__more {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.ab-exp__date {
+  margin-top: 4px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+.ab-exp__co {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.016em;
+}
+.ab-now {
+  height: 22px;
+  padding: 0 9px;
+  border: 1px solid var(--brand);
+  border-radius: 9999px;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  line-height: 20px;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+.ab-exp__d {
+  margin-top: 8px;
+  max-width: 62ch;
+}
+/* Education */
+.ab-edu {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 32px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ab-edu__t {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 17px;
+}
+.ab-edu__d {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.ab-edu .ab-meta {
+  flex: none;
+  text-align: right;
+  max-width: 220px;
+}
+/* Approach + languages + toolbox, in two columns */
+.ab-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 72px;
+  padding-top: var(--space);
+}
+.ab-approach {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 32px;
+}
+.ab-approach li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+}
+.ab-approach__n {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--brand);
+  padding-top: 6px;
+}
+.ab-approach h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.016em;
+}
+.ab-approach p {
+  margin-top: 6px;
+  color: var(--muted);
+  max-width: 46ch;
+}
+.ab-tags {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ab-tags li {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 9999px;
+  background: var(--bg);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.ab-toolbox {
+  margin-top: 56px;
+}
+/* Beyond work */
+.ab-beyond {
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--body);
+  max-width: 56ch;
+}
+.ab-beyond em {
+  font-family: var(--font-display);
+}
+.ab-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+.ab-gallery .ab-photo:nth-child(1) {
+  transform: rotate(-1.5deg);
+}
+.ab-gallery .ab-photo:nth-child(2) {
+  transform: rotate(1deg) translateY(14px);
+}
+.ab-gallery .ab-photo:nth-child(3) {
+  transform: rotate(-0.5deg);
+}
+.ab-gallery .ab-photo:nth-child(4) {
+  transform: rotate(1.5deg) translateY(10px);
+}
+/* AI */
+.ab-ai__intro {
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--body);
+  max-width: 56ch;
+}
+.ab-ai {
+  margin: 40px 0 0;
+  border-top: 1px solid var(--line);
+}
+.ab-ai div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 32px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ab-ai dt {
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--ink);
+}
+.ab-ai dd {
+  margin: 0;
+  color: var(--muted);
+  max-width: 56ch;
+}
+/* a pending note right under the photos needs a little more room */
+.ab-gallery + .pending {
+  margin-top: 40px;
+}
+@media (max-width: 860px) {
+  .ab-hero__photo {
+    width: min(180px, 55%);
+    order: -1;
+  }
+  .ab-hero__photo figcaption {
+    text-align: left;
+  }
+  .ab-duo {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .ab-exp {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .ab-edu {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ab-edu .ab-meta {
+    text-align: left;
+    max-width: none;
+  }
+  .ab-duo {
+    gap: 72px;
+  }
+  .ab-approach,
+  .ab-tags {
+    margin-top: 20px;
+  }
+  .ab-toolbox {
+    margin-top: 72px;
+  }
+  .ab-beyond,
+  .ab-ai__intro {
+    font-size: 18px;
+  }
+  .ab-ai div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .ab-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+    margin-top: 32px;
+  }
+}

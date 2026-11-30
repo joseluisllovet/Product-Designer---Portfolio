@@ -1,10 +1,9 @@
-// Work page: every case as a large card (image side alternating) with its facts.
+// Work page: every case as a large card (image side alternating) with its facts, then the testimonials.
 $('#work-page').innerHTML = CASES.map(
   (c, i) => `
   <article class="case case--feature case--big${i % 2 ? ' case--flip' : ''}">${caseText(c, {
     heading: 'h2',
     link: 'View case study',
-    image: c.workImage || c.cardImage || c.image,
     extra: `
       <p class="case__more">${c.product}</p>
       <dl class="case__facts">
@@ -15,3 +14,5 @@ $('#work-page').innerHTML = CASES.map(
   })}
   </article>`,
 ).join('');
+
+renderTestimonials($('#testimonials'));

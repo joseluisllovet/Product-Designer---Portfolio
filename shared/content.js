@@ -8,12 +8,10 @@
 //   role, industry, timeline   the facts on the Work page cards
 //   product   what the product is, on the Work page cards
 //   slides    screens carousel in the case study: [title, caption]
-//   image     optional main image: [file, alt text, width if not 2000]; the case header shows it, and the cards on
-//             Home and Work too unless cardImage is set (until then, the grey mockup)
-//   cardImage optional image for the Home and Work cards, if it should differ: [file, alt text, width]
-//   workImage optional image for the Work page card only: [file, alt text, width]
-//             An image can end with where its device screen is, [left, top, width, height] in % of the
-//             image (tools/cutout.py --hole prints it); then `screen` plays inside it.
+//   image     optional main image: [file, alt text, width if not 2000], shown in the case header and on
+//             the Home and Work cards (until then, the grey mockup). It can end with where its device
+//             screen is, [left, top, width, height] in % of the image (tools/cutout.py --hole prints
+//             it); then `screen` plays inside it.
 //   screen    optional looping video for the device screens: [mp4 file, still image]
 const CASES = [
   {
@@ -25,18 +23,15 @@ const CASES = [
     industry: 'Hospitality, B2B2C SaaS',
     timeline: '6 months, 2025',
     image: [
-      'images/cases/ds-hero.webp',
+      '../../images/cases/ds-hero.webp',
       'A laptop showing the Reservations screen in AeroGuest Flow, rebuilt on the new design system',
       1600,
       [9.875, 5.623, 80.812, 78.444],
     ],
-    workImage: [
-      'images/cases/ds-laptop.webp',
-      'A laptop showing the Reservations screen in AeroGuest Flow, rebuilt on the new design system',
-      1600,
-      [12.787, 3.34, 74.508, 57.957],
+    screen: [
+      '../../images/cases/ds-reservations-demo.mp4',
+      '../../images/cases/ds-reservations-poster.webp',
     ],
-    screen: ['images/cases/ds-reservations-demo.mp4', 'images/cases/ds-reservations-poster.webp'],
     product:
       'AeroGuest runs on three products: Zest, the internal software for hotel teams; Flow, where hotels manage guests, reservations and orders; and the Web & App guests use to check in, open doors, order and check out.',
     slides: [
@@ -112,11 +107,15 @@ const CASES = [
 // and an optional photo (a square black-and-white file in images/).
 // Those without text show placeholder copy until the real recommendation arrives.
 const QUOTES = [
-  { name: 'Kasper Tikær', role: 'Head of Design, AeroGuest', photo: 'images/kasper-tikaer.jpg' },
+  {
+    name: 'Kasper Tikær',
+    role: 'Head of Design, AeroGuest',
+    photo: '../../images/kasper-tikaer.jpg',
+  },
   {
     name: 'Mikkel Køster',
     role: 'Head of Product Design, Formalize',
-    photo: 'images/mikkel-koster.jpg',
+    photo: '../../images/mikkel-koster.jpg',
     short:
       'José is an invaluable product designer within our Product Team at Formalize. He built our design system from scratch and owned its ongoing maintenance.',
     full: [
@@ -127,12 +126,12 @@ const QUOTES = [
   {
     name: 'Morten Becker Grønning',
     role: 'Chief Product Officer, AeroGuest',
-    photo: 'images/morten-becker-gronning.jpg',
+    photo: '../../images/morten-becker-gronning.jpg',
   },
   {
     name: 'Toni Borras',
     role: 'Founder & CEO, Borrads',
-    photo: 'images/toni-borras.jpg',
+    photo: '../../images/toni-borras.jpg',
     short:
       'He faces challenges with enthusiasm and finds sensible and practical solutions. The results of his work always maintained a high standard of quality, even under changing requirements and adverse conditions.',
     full: [
@@ -158,7 +157,7 @@ const EXPERIENCE = [
     'Sep 2025 – Now',
     'Product Designer & UX Specialist',
     'I own UX across AeroGuest’s products, from problem framing to shipped feature: I built the design system from the ground up, apply Shape Up to complex user problems, design connected experiences like digital keys, where the app and the door locks have to work as one, and run usability tests that keep improving the product.',
-    ['See the case studies', 'work.html'],
+    ['See the case studies', '../work/index.html'],
   ],
   [
     'Formalize',

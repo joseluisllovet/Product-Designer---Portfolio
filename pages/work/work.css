@@ -1,0 +1,130 @@
+/* Work page: every case large with its facts, and the side project.
+   Loads after shared/styles.css and shared/inner.css. */
+/* GitHub link with its icon (side project on Work) */
+.card__gh {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.card__gh svg {
+  width: 16px;
+  height: 16px;
+}
+/* Work page: every case large, image side alternating */
+.work-page {
+  display: grid;
+  gap: 40px;
+  padding-top: 72px;
+}
+.case--big {
+  padding: 48px 56px 48px 48px;
+}
+.case--big .case__title {
+  font-size: clamp(32px, 3.6vw, 48px);
+}
+.case--flip {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  padding: 48px 48px 48px 56px;
+}
+.case--flip .case__media {
+  order: 1;
+}
+.case__more {
+  margin-top: 12px;
+  max-width: 48ch;
+  color: var(--muted);
+}
+.case__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--tint-2);
+}
+.case__facts dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.case__facts dd {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--ink);
+}
+@media (max-width: 860px) {
+  /* one column, like every large case card (.case--feature in shared/styles.css): repeated here
+     because this file loads after it and the desktop padding above would win */
+  .case--big {
+    grid-template-columns: 1fr;
+    padding: 20px 20px 28px;
+  }
+  .case--flip .case__media {
+    order: -1;
+  }
+  .work-page {
+    padding-top: 48px;
+  }
+  .case__facts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* Work page: the side project at the end. Outlined instead of the cream case cards,
+   text on the left and a small fact sheet on the right (José asked for a different layout). */
+.side {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 32px 56px;
+  padding: 40px;
+  border: 1px solid var(--btn-line);
+  border-radius: var(--radius-lg);
+}
+.side__t {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.side__d {
+  margin-top: 16px;
+  max-width: 44ch;
+}
+.side__link {
+  margin-top: 28px;
+  font-size: 14px;
+}
+.side__facts {
+  margin: 0;
+}
+.side__facts div {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.side__facts div:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.side__facts dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.side__facts dd {
+  margin: 4px 0 0;
+  color: var(--ink);
+}
+@media (max-width: 860px) {
+  .side {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+  .side__facts {
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+}

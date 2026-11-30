@@ -1,4 +1,4 @@
-// Case study page (case.html#id=…): header, short version, a sticky menu on the
+// Case study page (/case/#id=…): header, short version, a sticky menu on the
 // left and the story on the right, written as a decision log (STORIES in
 // case-content.js). Uses browser, arrows and initCarousel from components.js.
 
@@ -126,7 +126,7 @@ function initReveal(el) {
 }
 
 {
-  // The case lives in the hash (case.html#id=formalize), which survives every
+  // The case lives in the hash (/case/#id=formalize), which survives every
   // host; ?id= in the query still works too.
   const state = () => {
     const hash = new URLSearchParams(location.hash.slice(1));
@@ -207,7 +207,7 @@ function initReveal(el) {
       )
       .join('')}</ol>${note ? `<p class="cs-note">${note}</p>` : ''}`;
     const screensHTML = () => `
-    <div data-carousel class="cs-carousel">
+    <div class="cs-carousel">
       <div class="track">${c.slides
         .map(
           ([t, d]) => `
@@ -244,7 +244,7 @@ function initReveal(el) {
     /* The story, in the same order as Ben's case studies: the problem, the key decisions,
        then results and impact. Each part is short, with the full detail folded away. */
     const short = Object.fromEntries(data.short);
-    const caseLink = (id) => `case.html#id=${id}`;
+    const caseLink = (id) => `../case/index.html#id=${id}`;
     // a section as a short card: title, its first paragraph, the rest folded away
     const condensed = (s) => {
       const [first, ...rest] = s.p || [];
@@ -312,7 +312,7 @@ function initReveal(el) {
     ].join('');
     const storyHTML = `
     <section class="wrap csb-head">
-      <a class="cs-back" href="work.html"><span aria-hidden="true">←</span> All work</a>
+      <a class="cs-back" href="../work/index.html"><span aria-hidden="true">←</span> All work</a>
       <p class="label csb-kicker">${c.kicker[0]} · ${c.kicker[1]}</p>
       <h1 class="cs-title csb-title">${c.title}</h1>
       <p class="cs-lede">${data.lede}</p>
@@ -373,6 +373,8 @@ function initReveal(el) {
     $('#case-page').innerHTML =
       storyHTML +
       `
+    <section class="section" id="testimonials"></section>
+
     <section class="wrap cs-more">
       <p class="label">More case studies</p>
       <div class="cs-more__grid">${[...CASES.slice(index + 1), ...CASES.slice(0, index)]
@@ -392,7 +394,8 @@ function initReveal(el) {
     </section>`;
 
     cleanups.forEach((stop) => stop());
-    $$('#case-page [data-carousel]').forEach(initCarousel);
+    $$('#case-page .cs-carousel').forEach(initCarousel);
+    renderTestimonials($('#testimonials'));
     cleanups = $$('#case-page .reveal').map(initReveal);
 
     // highlight the section being read in the left-hand menu

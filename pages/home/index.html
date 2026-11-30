@@ -22,7 +22,7 @@
 <!-- How the page looks when shared (LinkedIn, WhatsApp, Slack…) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="José Llovet">
-<meta property="og:url" content="https://josellovet.com/home">
+<meta property="og:url" content="https://josellovet.com/home/">
 <meta property="og:title" content="José Luis Llovet · Product Designer & UX Specialist">
 <meta property="og:description" content="I’m José Llovet, a Product Designer in Aarhus, Denmark. I turn complex workflows into clear products, on design systems built from scratch.">
 <meta property="og:image" content="https://josellovet.com/images/og-image.jpg">
@@ -30,10 +30,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="José Llovet, Product Designer in Aarhus: complex workflows, made clear.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="images/favicon.ico" sizes="any">
-<link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="icon" href="images/favicon-96.png" type="image/png" sizes="96x96">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="icon" href="../../images/favicon.ico" sizes="any">
+<link rel="icon" href="../../images/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../images/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
 <meta name="theme-color" content="#fffcf7">
 <script>
   // Colour theme: the visitor's choice, or their system setting the first time.
@@ -45,7 +45,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500;1,9..40,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../../shared/styles.css">
+<link rel="stylesheet" href="home.css">
 <script>
   // Loading intro: full on the first page view of a visit, short when the page is reloaded,
   // none when coming back to Home from another page.
@@ -72,11 +73,11 @@
 <header class="nav" id="nav">
   <a class="nav__name" href="#top" aria-label="José Llovet, back to top"><span aria-hidden="true">Jos<span class="nav__e">e</span> Llovet</span></a>
   <nav class="nav__anchors" aria-label="Pages">
-    <a class="active" href="home.html" aria-current="page">Home</a>
-    <a href="work.html">Work</a>
-    <a href="about.html">About</a>
-    <a href="stack.html">Stack</a>
-    <a href="contact.html">Contact</a>
+    <a class="active" href="../home/index.html" aria-current="page">Home</a>
+    <a href="../work/index.html">Work</a>
+    <a href="../about/index.html">About</a>
+    <a href="../stack/index.html">Stack</a>
+    <a href="../contact/index.html">Contact</a>
   </nav>
   <nav class="nav__links" aria-label="Actions">
     <button class="nav__theme" id="theme-toggle" type="button" aria-label="Switch to dark mode"><svg class="nav__moon" viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M15 10.6A6.2 6.2 0 1 1 7.4 3a5 5 0 0 0 7.6 7.6Z"/></svg><svg class="nav__sun" viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.5v1.8M9 14.7v1.8M1.5 9h1.8M14.7 9h1.8M3.7 3.7l1.3 1.3M13 13l1.3 1.3M3.7 14.3 5 13M13 5l1.3-1.3"/></svg></button>
@@ -87,13 +88,13 @@
   </nav>
 </header>
 <div class="nav__sheet" id="nav-sheet" inert>
-  <a href="home.html" aria-current="page">Home</a>
-  <a href="work.html">Work</a>
-  <a href="about.html">About</a>
-  <a href="stack.html">Stack</a>
-  <a href="contact.html">Contact</a>
+  <a href="../home/index.html" aria-current="page">Home</a>
+  <a href="../work/index.html">Work</a>
+  <a href="../about/index.html">About</a>
+  <a href="../stack/index.html">Stack</a>
+  <a href="../contact/index.html">Contact</a>
   <div class="nav__sheet-row">
-    <a class="btn btn--ghost btn--sm" href="cv-jose-luis-llovet.pdf" target="_blank" rel="noopener">See CV</a>
+    <a class="btn btn--ghost btn--sm" href="../../cv-jose-luis-llovet.pdf" target="_blank" rel="noopener">See CV</a>
     <a class="btn btn--primary btn--sm" href="mailto:hello@josellovet.com">Get in touch</a>
   </div>
 </div>
@@ -106,7 +107,7 @@
       <p class="hero__avail"><span class="hero__dot"></span>Open to new opportunities · Aarhus, Denmark</p>
       -->
       <div>
-        <img class="hero__avatar" src="images/photo-avatar.jpg" alt="José Llovet" width="144" height="144">
+        <img class="hero__avatar" src="../../images/photo-avatar.jpg" alt="José Llovet" width="144" height="144">
         <p class="hero__eyebrow">Product Designer &amp; UX&nbsp;Specialist, Aarhus&nbsp;DK</p>
         <h1 class="display" aria-label="Hi, I’m José Llovet"><span aria-hidden="true"><em class="hero__hello">Hi</em>, I’m<br>José Llovet</span></h1>
       </div>
@@ -114,7 +115,7 @@
         <p class="lede">I design products across B2B and B2C, from compliance tools to hotel operations used by millions of guests at&nbsp;AeroGuest. My throughline: complex workflows made clear, on design systems built from scratch and shipped hand in hand with engineering. <span class="hero__now">Currently</span> a Product Designer &amp; UX&nbsp;Specialist at AeroGuest, from&nbsp;Aarhus.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="mailto:hello@josellovet.com">Get in touch</a>
-          <a class="btn btn--ghost" href="work.html">See my work</a>
+          <a class="btn btn--ghost" href="../work/index.html">See my work</a>
         </div>
       </div>
     </div>
@@ -143,7 +144,7 @@
           <div><dt>Currently</dt><dd>AeroGuest</dd></div>
           <div><dt>Previously</dt><dd>Formalize</dd></div>
         </dl>
-        <a class="link-u about__more" href="about.html">More about me <span aria-hidden="true">→</span></a>
+        <a class="link-u about__more" href="../about/index.html">More about me <span aria-hidden="true">→</span></a>
       </div>
       <div>
         <p class="label">Disciplines</p>
@@ -158,16 +159,7 @@
     </div>
   </section>
 
-  <section class="section" id="testimonials" data-carousel>
-    <div class="wrap">
-      <p class="label">What people say</p>
-      <h2 class="h2">In their words.</h2>
-    </div>
-    <div class="track" id="quotes"><!-- rendered from QUOTES --></div>
-    <div class="wrap carousel__ctrl">
-      <div class="dots"></div>
-    </div>
-  </section>
+  <section class="section" id="testimonials"><!-- rendered from QUOTES, in components.js --></section>
 
 </main>
 
@@ -176,7 +168,7 @@
     <p class="label">Liked this? Want to hear the whole story?</p>
     <h2 class="foot__cta"><a class="foot__talk" href="mailto:hello@josellovet.com">Let’s <em>talk</em> <span aria-hidden="true">→</span></a></h2>
     <div class="foot__actions">
-      <a class="btn btn--ghost" href="cv-jose-luis-llovet.pdf" target="_blank" rel="noopener">See CV <span aria-hidden="true">↗</span></a>
+      <a class="btn btn--ghost" href="../../cv-jose-luis-llovet.pdf" target="_blank" rel="noopener">See CV <span aria-hidden="true">↗</span></a>
       <a class="btn btn--ghost" href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
     </div>
     <div class="foot__bar">
@@ -186,23 +178,18 @@
       </div>
       <div class="foot__row">
         <span>© <span id="year"></span> José Llovet. Designed and built in Denmark <svg class="foot__flag" viewBox="0 0 37 28" role="img" aria-label="Danish flag"><path fill="#c8102e" d="M0 0h37v28H0z"/><path fill="#fff" d="M12 0h4v28h-4zM0 12h37v4H0z"/></svg></span>
-        <nav><a href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/joseluisllovet" target="_blank" rel="noopener">GitHub</a><a href="cv-jose-luis-llovet.pdf" target="_blank" rel="noopener">CV</a><a href="#top">Back to top ↑</a></nav>
+        <nav><a href="https://www.linkedin.com/in/joseluisllr25" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/joseluisllovet" target="_blank" rel="noopener">GitHub</a><a href="../../cv-jose-luis-llovet.pdf" target="_blank" rel="noopener">CV</a><a href="#top">Back to top ↑</a></nav>
       </div>
     </div>
   </div>
 </footer>
 
-<dialog class="modal" id="modal" aria-labelledby="modal-title">
-  <button class="icon-btn modal__close" data-close aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
-  <div id="modal-body"></div>
-</dialog>
-
-<script src="track.js"></script>
-<script src="theme.js"></script>
-<script src="scroll.js"></script>
-<script src="site.js"></script>
-<script src="content.js"></script>
-<script src="components.js"></script>
+<script src="../../shared/track.js"></script>
+<script src="../../shared/theme.js"></script>
+<script src="../../shared/scroll.js"></script>
+<script src="../../shared/site.js"></script>
+<script src="../../shared/content.js"></script>
+<script src="../../shared/components.js"></script>
 <script src="home.js"></script>
 </body>
 </html>

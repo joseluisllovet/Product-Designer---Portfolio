@@ -1,43 +1,32 @@
 """Cut a device mockup out of its grey studio background, for the case images.
 
 The site's mockup style (see CLAUDE.md, "Case image style"): the device has NO background (transparent
-WebP), so it merges with whatever sits behind it in light and dark mode. Two framings:
-
-  whole  the whole device cropped tight, with only the soft contact shadow under its base
-         (Work card: images/cases/ds-laptop.webp)
-  close  close on the screen, no shadow, the bottom (keyboard) fading out over the last pixels
-         (case header and Home card: images/cases/ds-hero.webp)
-
---hole makes the screen transparent for a looping video placed behind the image (it prints the
-video's position in % of the image, for the `screen` field in CASES).
+WebP), so it merges with whatever sits behind it in light and dark mode; the framing is close on the
+screen, with no shadow and the bottom (keyboard) fading out over the last pixels. The same image goes
+in the case header and on the Home and Work cards.
 
 --screen puts a sharp screenshot inside the device's screen first (found automatically: the bright
-rectangle inside the dark bezel; the camera notch stays on top). The screenshot should have the
-screen's proportions (the MacBook renders are ~1.546:1, e.g. a 1728×1117 capture).
+rectangle inside the dark bezel; the rounded screen corners and the camera notch stay). The screenshot
+should have the screen's proportions (the MacBook renders are ~1.546:1, e.g. a 1728×1117 capture).
+
+--hole makes the screen transparent for a looping video placed behind the image (it prints the
+video's position in % of the image, for the 4th element of `image` in CASES).
 
 Needs Python 3 with Pillow and NumPy. Writes <out>.webp and <out>-1200.webp.
 
-  python3 tools/cutout.py tools/sources/ds-laptop-closeup.webp images/cases/ds-hero --mode close \
+  python3 tools/cutout.py tools/sources/ds-laptop-closeup.webp images/cases/ds-hero \
     --box 200 150 1800 1217 --screen tools/sources/ds-reservations-screen.webp --hole
-  python3 tools/cutout.py tools/sources/ds-laptop-studio.webp images/cases/ds-laptop --mode whole \
-    --box 390 218 1610 1236 --zoom 1.3115 --shadow-from 1110 --screen tools/sources/ds-reservations-screen.webp \
-    --hole
 
-José's original photos live in tools/sources/ (the two lines above rebuild the Design System images).
+José's original photos live in tools/sources/ (the line above rebuilds the Design System image).
 
---box is the crop (left top right bottom) in the source photo's pixels. Use the sharpest, closest
-photo available: --zoom only enlarges (default 1 = keep the source pixels; avoid going above ~1.3).
+--box is the crop (left top right bottom) in the source photo's pixels, kept at 1:1: use the
+sharpest, closest photo available rather than enlarging a small crop.
 """
 
 import argparse
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-
-
-def smooth(t):
-    t = np.clip(t, 0, 1)
-    return t * t * (3 - 2 * t)
 
 
 def find_screen(lum):
@@ -96,7 +85,7 @@ def put_screen(im, shot_path):
 
 
 def cut_out(im):
-    """RGBA of the photo: device opaque, edges unmixed from the grey, background as a black shadow."""
+    """RGBA of the photo: device opaque, its edges unmixed from the grey, the background transparent."""
     H, W, _ = im.shape
     lum = im.mean(2)
 
@@ -126,22 +115,16 @@ def cut_out(im):
     a[band] = np.clip((B - lum) / np.maximum(B - 70, 1), 0, 1)[band]
     rgb = (im - (1 - a[..., None]) * B[..., None]) / np.maximum(a[..., None], 0.05)
     rgb[core] = im[core]
-    shadow = (a == 0) & ~band
-    rgb[shadow] = 0
-    a[shadow] = np.clip(1 - lum / B, 0, 1)[shadow]  # how much darker than the floor
-    return np.dstack([np.clip(rgb, 0, 255), a * 255]), shadow
+    rgb[a == 0] = 0
+    return np.dstack([np.clip(rgb, 0, 255), a * 255])
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('src')
     p.add_argument('out', help='output path without .webp')
-    p.add_argument('--mode', choices=['whole', 'close'], required=True)
     p.add_argument('--box', type=int, nargs=4, required=True, metavar=('L', 'T', 'R', 'B'))
-    p.add_argument('--zoom', type=float, default=1.0, help='scale of the output (default 1)')
-    p.add_argument('--shadow-from', type=int, default=None,
-                   help='whole: keep the shadow only below this source row (the base); default: 92%% of the box')
-    p.add_argument('--fade', type=int, default=170, help='close: height of the bottom fade, in source px')
+    p.add_argument('--fade', type=int, default=170, help='height of the bottom fade, in px')
     p.add_argument('--screen', help='a screenshot to put inside the device screen first')
     p.add_argument('--hole', action='store_true',
                    help='make the screen transparent (corners and notch kept), for a video playing behind it; '
@@ -152,8 +135,8 @@ def main():
     rect = weight = None
     if args.screen:
         im, rect, weight = put_screen(im, args.screen)
-    rgba, shadow = cut_out(im)
-    L, T, R, Bm = args.box
+    rgba = cut_out(im)
+    L, T, R, B = args.box
     if args.hole:
         if rect is None:
             rect = find_screen(im.mean(2))
@@ -162,31 +145,20 @@ def main():
         inner = np.zeros(weight.shape)
         inner[rect[1] + 2:rect[3] - 1, rect[0] + 2:rect[2] - 1] = 1
         rgba[..., 3] *= 1 - weight * inner
-        ow, oh = (R - L) * args.zoom, (Bm - T) * args.zoom
-        pos = [(rect[0] - L) * args.zoom / ow, (rect[1] - T) * args.zoom / oh,
-               (rect[2] + 1 - rect[0]) * args.zoom / ow, (rect[3] + 1 - rect[1]) * args.zoom / oh]
+        pos = [(rect[0] - L) / (R - L), (rect[1] - T) / (B - T),
+               (rect[2] + 1 - rect[0]) / (R - L), (rect[3] + 1 - rect[1]) / (B - T)]
         print('video at left/top/width/height %: ' + ' '.join(f'{v * 100:.3f}' for v in pos))
-    rgba, shadow = rgba[T:Bm, L:R].copy(), shadow[T:Bm, L:R]
-    h, w = shadow.shape
-    rows = np.arange(T, Bm, dtype=float)
+    rgba = rgba[T:B, L:R].copy()
+    h, w = rgba.shape[:2]
 
-    if args.mode == 'whole':
-        start = args.shadow_from or T + 0.92 * (Bm - T) - 50
-        keep = smooth((rows - start) / 50)[:, None]
-        # and fade it out towards the crop edges, so no rectangle shows
-        x = np.arange(w)
-        keep = keep * smooth(np.minimum(x, w - 1 - x) / 80)[None, :] * smooth((h - 1 - np.arange(h)) / 50)[:, None]
-        rgba[..., 3] = np.where(shadow, rgba[..., 3] * keep, rgba[..., 3])
-    else:
-        rgba[..., 3] = np.where(shadow, 0, rgba[..., 3])
-        rgba[..., 3] *= smooth((h - 1 - np.arange(h)) / args.fade)[:, None]
+    # the bottom of the device melts away
+    t = np.clip((h - 1 - np.arange(h)) / args.fade, 0, 1)
+    rgba[..., 3] *= (t * t * (3 - 2 * t))[:, None]
 
     out = Image.fromarray(rgba.round().astype(np.uint8), 'RGBA')
-    size = (round(w * args.zoom), round(h * args.zoom))
-    out = out.resize(size, Image.LANCZOS) if args.zoom != 1 else out
     out.save(args.out + '.webp', quality=90, method=6)
     out.resize((1200, round(1200 * h / w)), Image.LANCZOS).save(args.out + '-1200.webp', quality=90, method=6)
-    print(f'{args.out}.webp {out.size[0]}x{out.size[1]}, {args.out}-1200.webp')
+    print(f'{args.out}.webp {w}x{h}, {args.out}-1200.webp')
 
 
 if __name__ == '__main__':

@@ -1,4 +1,30 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/favicon.ico", "destination": "/images/favicon.ico" }]
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/:page(home|work|case|about|stack|contact).html",
+      "destination": "/:page/",
+      "permanent": true
+    },
+    {
+      "source": "/:page(home|work|case|about|stack|contact)/index.html",
+      "destination": "/:page/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/favicon.ico",
+      "destination": "/images/favicon.ico"
+    },
+    {
+      "source": "/:page(home|work|case|about|stack|contact)/",
+      "destination": "/pages/:page/"
+    },
+    {
+      "source": "/:page(home|work|case|about|stack|contact)/:file",
+      "destination": "/pages/:page/:file"
+    }
+  ]
 }

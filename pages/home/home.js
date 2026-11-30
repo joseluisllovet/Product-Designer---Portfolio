@@ -1,4 +1,4 @@
-// Home page: selected work, testimonials and their popup, the rotating greeting,
+// Home page: selected work, testimonials, the rotating greeting,
 // the loading intro and the hero photo on touch screens.
 const html = document.documentElement;
 
@@ -9,60 +9,8 @@ $('#work-list').innerHTML = CASES.map(
   </article>`,
 ).join('');
 
-/* Testimonials: a carousel of short quotes; the full text opens in a popup */
-const who = (q) =>
-  (q.photo
-    ? `<img src="${q.photo}" alt="" width="38" height="38" loading="lazy" decoding="async">`
-    : '<i></i>') + `<div><b>${q.name}</b><span>${q.role}</span></div>`;
-
-$('#quotes').innerHTML = QUOTES.map(
-  (q, i) => `
-  <figure class="quote">
-    <p>${q.short}</p>
-    <button class="link-u" data-quote="${i}">Read the full recommendation</button>
-    <figcaption class="who">${who(q)}</figcaption>
-  </figure>`,
-).join('');
-$('#testimonials .carousel__ctrl').insertAdjacentHTML('beforeend', arrows);
-initCarousel($('#testimonials'));
-
-const modal = $('#modal');
-function openModal(content) {
-  $('#modal-body').innerHTML = content;
-  if (modal.open) return;
-  modal.showModal();
-  html.classList.add('locked');
-}
-function closeModal() {
-  if (!modal.open || modal.classList.contains('closing')) return;
-  const finish = () => {
-    modal.classList.remove('closing');
-    modal.close();
-  };
-  modal.classList.add('closing');
-  if (getComputedStyle(modal).animationName === 'none') finish();
-  else modal.addEventListener('animationend', finish, { once: true });
-}
-modal.addEventListener('close', () => html.classList.remove('locked'));
-modal.addEventListener('cancel', (e) => {
-  e.preventDefault();
-  closeModal();
-});
-modal.addEventListener('click', (e) => {
-  const r = modal.getBoundingClientRect();
-  const onBackdrop =
-    e.target === modal &&
-    (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
-  if (onBackdrop || e.target.closest('[data-close]')) closeModal();
-});
-document.addEventListener('click', (e) => {
-  const quoteEl = e.target.closest('[data-quote]');
-  if (!quoteEl) return;
-  const q = QUOTES[+quoteEl.dataset.quote];
-  openModal(
-    `<p class="label" id="modal-title">Recommendation</p>${q.full.map((p) => `<p>${p}</p>`).join('')}<div class="who">${who(q)}</div>`,
-  );
-});
+/* Testimonials (shared with Work and the case studies, in components.js) */
+renderTestimonials($('#testimonials'));
 
 /* Hero greeting: Hi, Hey, Hej, Hola, Hallo, Grüezi, one every 5 s (paused while the tab is hidden) */
 const hello = $('.hero__hello');
@@ -84,7 +32,7 @@ setInterval(() => {
 }, 5000);
 
 /* Intro: count to 100 while the line fills, then the name flies into the menu
-   and becomes the logo, the screen fades and the hero comes in (see .intro in styles.css) */
+   and becomes the logo, the screen fades and the hero comes in (see .intro in home.css) */
 if (html.classList.contains('intro-on')) {
   const intro = $('.intro');
   const name = $('.intro__name');

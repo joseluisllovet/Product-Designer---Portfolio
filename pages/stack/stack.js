@@ -8,7 +8,7 @@ $('#stack').innerHTML = STACK.map(
         .map(
           ([name, logo, text, url]) => `
       <div>
-        <dt><span class="stack__logo" aria-hidden="true">${logo.endsWith('.svg') ? `<img src="images/stack/${logo}" alt="" width="18" height="18" loading="lazy">` : logo}</span>${url ? `<a href="${url}" target="_blank" rel="noopener">${name} <span aria-hidden="true">↗</span></a>` : name}</dt>
+        <dt><span class="stack__logo" aria-hidden="true">${logo.endsWith('.svg') ? `<img src="../../images/stack/${logo}" alt="" width="18" height="18" loading="lazy">` : logo}</span>${url ? `<a href="${url}" target="_blank" rel="noopener">${name} <span aria-hidden="true">↗</span></a>` : name}</dt>
         <dd>${text}</dd>
       </div>`,
         )

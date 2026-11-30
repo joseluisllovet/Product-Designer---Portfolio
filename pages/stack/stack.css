@@ -1,0 +1,49 @@
+/* Stack page: the tool list. Loads after shared/styles.css and shared/inner.css. */
+@media (pointer: coarse) {
+  .stack dt a {
+    position: relative;
+  }
+  .stack dt a::before {
+    content: '';
+    position: absolute;
+    inset: -12px -6px;
+  }
+}
+.stack__logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--ink);
+}
+.stack__logo img {
+  width: 18px;
+  height: 18px;
+}
+html[data-theme='dark'] .stack__logo img {
+  filter: invert(1);
+}
+.stack dt a span {
+  font-size: 13px;
+  color: var(--muted);
+  transition: color 0.16s var(--ease-standard);
+}
+@media (hover: hover) {
+  .stack dt a:hover,
+  .stack dt a:hover span {
+    color: var(--brand);
+  }
+}
+@media (hover: none) {
+  .stack dt a:active,
+  .stack dt a:active span {
+    color: var(--brand);
+  }
+}

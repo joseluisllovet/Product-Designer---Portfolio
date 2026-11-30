@@ -1,0 +1,61 @@
+/* Contact page: the big email. Loads after shared/styles.css and shared/inner.css. */
+@media (hover: none) {
+  .contact__mail:active {
+    color: var(--brand);
+  }
+}
+/* Contact: the email, big and without a box (José, from a reference he liked).
+   The form was removed: FormSubmit never got activated. */
+.contact {
+  padding-top: 96px;
+}
+.contact .label {
+  margin-bottom: 20px;
+}
+/* a small round photo of José next to "Say hello", like the sender of a message */
+.contact__hi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.contact__hi img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+.contact__mail {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(30px, 9.2vw, 104px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  transition: color 0.16s var(--ease-standard);
+}
+.contact__mail em {
+  font-style: italic;
+  color: var(--brand);
+}
+.contact__note {
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+@media (hover: hover) {
+  .contact__mail:hover {
+    color: var(--brand);
+  }
+}
+@media (max-width: 860px) {
+  .contact {
+    padding-top: 56px;
+  }
+}

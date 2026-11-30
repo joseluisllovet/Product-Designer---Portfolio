@@ -1,5 +1,5 @@
 // Pieces shared by Home, Work and the case study pages: placeholder screens,
-// carousel arrows and behaviour, and the text block of a case card.
+// carousel arrows and behaviour, the text block of a case card and the testimonials.
 
 // Grey browser mock-up, a stand-in until the real screenshots arrive
 const browser =
@@ -24,16 +24,15 @@ const caseImage = (
     ? `<div class="ph ph--img ${cls}">${c.screen && c.image[3] ? screenVideo(c, c.image[3]) : ''}<img src="${c.image[0]}" srcset="${c.image[0].replace('.webp', '-1200.webp')} 1200w, ${c.image[0]} ${c.image[2] || 2000}w" sizes="${sizes}" alt="${c.image[1]}"${lazy ? ' loading="lazy"' : ''} decoding="async"></div>`
     : `<div class="ph ${cls}" data-ph="${label}">${browser}</div>`;
 
-// Kicker, title and line under it, as on every case card. `extra` goes before the link;
-// the card shows `cardImage` when the case has one, otherwise its main image.
-const caseText = (c, { heading, link, extra = '', image = c.cardImage || c.image }) => `
+// Kicker, title and line under it, as on every case card, then its image. `extra` goes before the link.
+const caseText = (c, { heading, link, extra = '' }) => `
     <div class="case__text">
       <p class="case__kicker">${c.kicker[0]}<span>${c.kicker[1]}</span></p>
       <${heading} class="case__title">${c.title}</${heading}>
       <p class="case__sub">${c.sub}</p>${extra}
-      <a class="case__link" href="case.html#id=${c.id}" aria-label="${link}: ${c.title}">${link} <span aria-hidden="true">→</span></a>
+      <a class="case__link" href="../case/index.html#id=${c.id}" aria-label="${link}: ${c.title}">${link} <span aria-hidden="true">→</span></a>
     </div>
-    ${caseImage({ ...c, image }, 'case__media', 'Case image · 16:10')}`;
+    ${caseImage(c, 'case__media', 'Case image · 16:10')}`;
 
 // Horizontal carousel: a .track of slides, .dots and the arrows above
 function initCarousel(root) {
@@ -81,4 +80,82 @@ function initCarousel(root) {
     { passive: true },
   );
   paint();
+}
+
+// Testimonials ("What people say"), on Home, Work and at the end of every case study:
+// a carousel of short quotes; the full text opens in a popup.
+const who = (q) =>
+  (q.photo
+    ? `<img src="${q.photo}" alt="" width="38" height="38" loading="lazy" decoding="async">`
+    : '<i></i>') + `<div><b>${q.name}</b><span>${q.role}</span></div>`;
+
+const testimonialsHTML = () => `
+    <div class="wrap">
+      <p class="label">What people say</p>
+      <h2 class="h2">In their words.</h2>
+    </div>
+    <div class="track">${QUOTES.map(
+      (q, i) => `
+      <figure class="quote">
+        <p>${q.short}</p>
+        <button class="link-u" data-quote="${i}">Read the full recommendation</button>
+        <figcaption class="who">${who(q)}</figcaption>
+      </figure>`,
+    ).join('')}
+    </div>
+    <div class="wrap carousel__ctrl">
+      <div class="dots"></div>${arrows}
+    </div>`;
+
+// Fills an empty <section id="testimonials"> and starts its carousel
+function renderTestimonials(section) {
+  section.innerHTML = testimonialsHTML();
+  initCarousel(section);
+  initQuotePopup();
+}
+
+// The popup with a full recommendation (added to the page once)
+function initQuotePopup() {
+  if ($('#modal')) return;
+  document.body.insertAdjacentHTML(
+    'beforeend',
+    `<dialog class="modal" id="modal" aria-labelledby="modal-title">
+  <button class="icon-btn modal__close" data-close aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+  <div id="modal-body"></div>
+</dialog>`,
+  );
+  const modal = $('#modal');
+  const page = document.documentElement;
+  const close = () => {
+    if (!modal.open || modal.classList.contains('closing')) return;
+    const finish = () => {
+      modal.classList.remove('closing');
+      modal.close();
+    };
+    modal.classList.add('closing');
+    if (getComputedStyle(modal).animationName === 'none') finish();
+    else modal.addEventListener('animationend', finish, { once: true });
+  };
+  modal.addEventListener('close', () => page.classList.remove('locked'));
+  modal.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    close();
+  });
+  modal.addEventListener('click', (e) => {
+    const r = modal.getBoundingClientRect();
+    const onBackdrop =
+      e.target === modal &&
+      (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+    if (onBackdrop || e.target.closest('[data-close]')) close();
+  });
+  document.addEventListener('click', (e) => {
+    const quoteEl = e.target.closest('[data-quote]');
+    if (!quoteEl) return;
+    const q = QUOTES[+quoteEl.dataset.quote];
+    $('#modal-body').innerHTML =
+      `<p class="label" id="modal-title">Recommendation</p>${q.full.map((p) => `<p>${p}</p>`).join('')}<div class="who">${who(q)}</div>`;
+    if (modal.open) return;
+    modal.showModal();
+    page.classList.add('locked');
+  });
 }
