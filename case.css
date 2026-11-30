@@ -799,7 +799,9 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
   }
 }
 
-/* the case header keeps the main image's own shape (2000×1256), on every screen */
+/* the case header keeps the main image's own shape (1600×1067, 3:2), on every screen; the image
+   has no background of its own, so it sits straight on the page */
 .cs-hero.ph--img {
-  aspect-ratio: 2000 / 1256;
+  aspect-ratio: 3 / 2;
+  background: transparent;
 }

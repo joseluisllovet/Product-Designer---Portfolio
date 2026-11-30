@@ -4,6 +4,7 @@ $('#work-page').innerHTML = CASES.map(
   <article class="case case--feature case--big${i % 2 ? ' case--flip' : ''}">${caseText(c, {
     heading: 'h2',
     link: 'View case study',
+    image: c.workImage || c.cardImage || c.image,
     extra: `
       <p class="case__more">${c.product}</p>
       <dl class="case__facts">

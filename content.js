@@ -10,7 +10,8 @@
 //   slides    screens carousel in the case study: [title, caption]
 //   image     optional main image: [file, alt text, width if not 2000]; the case header shows it, and the cards on
 //             Home and Work too unless cardImage is set (until then, the grey mockup)
-//   cardImage optional image for the Home and Work cards, if it should differ: [file, alt text]
+//   cardImage optional image for the Home and Work cards, if it should differ: [file, alt text, width]
+//   workImage optional image for the Work page card only: [file, alt text, width]
 const CASES = [
   {
     id: 'aeroguest-ds',
@@ -21,13 +22,14 @@ const CASES = [
     industry: 'Hospitality, B2B2C SaaS',
     timeline: '6 months, 2025',
     image: [
-      'images/cases/ds-cover.webp',
-      'The new Reservations screen in AeroGuest Flow, built on the design system',
+      'images/cases/ds-hero.webp',
+      'A laptop showing the Reservations screen in AeroGuest Flow, rebuilt on the new design system',
+      1600,
     ],
-    cardImage: [
-      'images/cases/ds-card.webp',
-      'The Reservations screen in AeroGuest Flow, rebuilt on the new design system',
-      1620,
+    workImage: [
+      'images/cases/ds-laptop.webp',
+      'A laptop showing the Reservations screen in AeroGuest Flow, rebuilt on the new design system',
+      1600,
     ],
     product:
       'AeroGuest runs on three products: Zest, the internal software for hotel teams; Flow, where hotels manage guests, reservations and orders; and the Web & App guests use to check in, open doors, order and check out.',
