@@ -24,13 +24,18 @@ const caseImage = (
     ? `<div class="ph ph--img ${cls}">${c.screen && c.image[3] ? screenVideo(c, c.image[3]) : ''}<img src="${c.image[0]}" srcset="${c.image[0].replace('.webp', '-1200.webp')} 1200w, ${c.image[0]} ${c.image[2] || 2000}w" sizes="${sizes}" alt="${c.image[1]}"${lazy ? ' loading="lazy"' : ''} decoding="async"></div>`
     : `<div class="ph ${cls}" data-ph="${label}">${browser}</div>`;
 
+// A case's address: its own clean URL on the published site (/design-system/); where the files are
+// served as they are (locally, Claude's preview: paths with /pages/) the case page with #id=.
+const cleanUrls = !location.pathname.includes('/pages/');
+const caseHref = (c) => (cleanUrls ? `../${c.slug}/` : `../case/index.html#id=${c.id}`);
+
 // Kicker, title and line under it, as on every case card, then its image. `extra` goes before the link.
 const caseText = (c, { heading, link, extra = '' }) => `
     <div class="case__text">
       <p class="case__kicker">${c.kicker[0]}<span>${c.kicker[1]}</span></p>
       <${heading} class="case__title">${c.title}</${heading}>
       <p class="case__sub">${c.sub}</p>${extra}
-      <a class="case__link" href="../case/index.html#id=${c.id}" aria-label="${link}: ${c.title}">${link} <span aria-hidden="true">→</span></a>
+      <a class="case__link" href="${caseHref(c)}" aria-label="${link}: ${c.title}">${link} <span aria-hidden="true">→</span></a>
     </div>
     ${caseImage(c, 'case__media', 'Case image · 16:10')}`;
 

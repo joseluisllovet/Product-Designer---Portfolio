@@ -3,7 +3,8 @@
 // presentation; anything missing is marked with a `pending` note.
 //
 // Each story: lede, meta (label/value), stats [number, label], short (the short
-// version cards) and groups of sections for the left-hand menu.
+// version cards) and groups of sections for the left-hand menu. Optional read: the reading
+// time shown in the facts and the "More case studies" cards (worked out from the words if missing).
 // Section blocks: p (paragraphs, <b> = highlighted), quote, rows [title, text],
 // table {head, rows}, cards [title, tag, text, note], duel {left, right},
 // steps [title, text, figure], reveals [title, text, before image, after image]
@@ -11,6 +12,7 @@
 // image [file, alt text] (a screenshot under the text).
 const STORIES = {
   'aeroguest-ds': {
+    read: '9 min',
     lede: 'Three products were built from screenshots and copy-paste. I built one design system for all of them, from scratch, while they kept shipping.',
     meta: [
       ['Company', 'AeroGuest · Hospitality SaaS'],

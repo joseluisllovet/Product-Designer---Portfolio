@@ -126,12 +126,13 @@ function initReveal(el) {
 }
 
 {
-  // The case lives in the hash (/case/#id=formalize), which survives every
-  // host; ?id= in the query still works too.
+  // Which case: its own address on the published site (/formalize/), or the hash where the files
+  // are served as they are (/pages/case/index.html#id=formalize); ?id= still works too.
   const state = () => {
     const hash = new URLSearchParams(location.hash.slice(1));
     const query = new URLSearchParams(location.search);
-    const id = hash.get('id') || query.get('id');
+    const slug = location.pathname.split('/').filter(Boolean)[0];
+    const id = hash.get('id') || query.get('id') || CASES.find((x) => x.slug === slug)?.id;
     return Math.max(
       0,
       CASES.findIndex((x) => x.id === id),
@@ -145,13 +146,13 @@ function initReveal(el) {
   const unfoldReasoning = () => $$('.csb-more--reasoning').forEach((d) => (d.open = wide.matches));
   wide.addEventListener('change', unfoldReasoning);
 
-  // reading time from the words of each story, like a blog post (worked out once)
+  // reading time: the story's own `read`, or worked out from its words like a blog post (once)
   const READ = Object.fromEntries(
     Object.entries(STORIES).map(([id, story]) => {
       const words = JSON.stringify(story)
         .replace(/<[^>]+>/g, ' ')
         .split(/\s+/).length;
-      return [id, `${Math.max(2, Math.round(words / 220))} min`];
+      return [id, story.read || `${Math.max(2, Math.round(words / 220))} min`];
     }),
   );
   // company name for the "More case studies" cards, from the first fact of each story
@@ -248,10 +249,9 @@ function initReveal(el) {
     };
 
     /* The story, in the same order as Ben's case studies: the problem, the key decisions,
-       then results and impact. Each part is short, with the full detail folded away. */
+       then results and impact. On phones each decision's full reasoning folds away. */
     const short = Object.fromEntries(data.short);
-    const caseLink = (id) => `../case/index.html#id=${id}`;
-    // a section as a short card: title, its first paragraph, the rest folded away
+    // a section as a card with all its detail shown (no "Read more", as José asked)
     const condensed = (s) => {
       const [first, ...rest] = s.p || [];
       const more = [
@@ -266,7 +266,7 @@ function initReveal(el) {
         <h3 class="csb-card__t">${s.title}</h3>
         ${s.pending ? `<p class="pending">${s.pending}</p>` : ''}
         ${first ? `<p>${first}</p>` : ''}
-        ${more.trim() ? `<details class="csb-more"><summary>Read more</summary>${more}</details>` : ''}
+        ${more.trim() ? `<div class="csb-card__more">${more}</div>` : ''}
       </article>`;
     };
     const decisionStep = (s) => {
@@ -386,7 +386,7 @@ function initReveal(el) {
       <div class="cs-more__grid">${[...CASES.slice(index + 1), ...CASES.slice(0, index)]
         .map(
           (o) => `
-        <a class="cs-more__card" href="${caseLink(o.id)}">
+        <a class="cs-more__card" href="${caseHref(o)}">
           <span class="cs-more__top">
             ${logoHTML(company(o.id))}
             <span class="cs-more__co">${company(o.id)}</span>
@@ -439,7 +439,10 @@ function initReveal(el) {
   }
 
   render(state());
-  // the "More case studies" cards only change the hash, so render again and start at the top
+  // old links (/case/#id=…) take the case's own address, which sits at the same depth
+  if (cleanUrls && /^\/case\/?$/.test(location.pathname))
+    history.replaceState(null, '', `/${CASES[state()].slug}/`);
+  // locally the "More case studies" cards only change the hash, so render again and start at the top
   addEventListener('hashchange', () => {
     if (!/id=/.test(location.hash)) return;
     render(state());

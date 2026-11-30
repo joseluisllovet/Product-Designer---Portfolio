@@ -3,6 +3,7 @@
 
 // Case studies. Each case is a card on Home and Work, and a full case study page
 // (the story itself lives in STORIES, in case-content.js).
+//   slug      the case's own address on the site: josellovet.com/<slug>/ (add it to vercel.json too)
 //   kicker    small line above the title: [company · role, year]
 //   sub       one line under the title
 //   role, industry, timeline   the facts on the Work page cards
@@ -16,6 +17,7 @@
 const CASES = [
   {
     id: 'aeroguest-ds',
+    slug: 'design-system',
     title: 'How I turned three inconsistent products into one design system',
     kicker: ['AeroGuest · Product Designer & UX Specialist', '2025'],
     sub: 'One system for three products, built from scratch to replace screenshots and copy-paste.',
@@ -52,6 +54,7 @@ const CASES = [
   },
   {
     id: 'aeroguest-analytics',
+    slug: 'dashboards',
     title: 'From raw data to dashboards hotel teams act on',
     kicker: ['AeroGuest · Product Designer & UX Specialist', '2026'],
     sub: 'From raw numbers to clear decisions. Analytics dashboards designed from scratch for a hospitality platform.',
@@ -69,6 +72,7 @@ const CASES = [
   },
   {
     id: 'aeroguest-gij',
+    slug: 'guest-check-in',
     title: 'Guests the hotel couldn’t reach, now checking in on their own',
     kicker: ['AeroGuest · Product Designer & UX Research', '2026'],
     sub: 'One QR code, no booking number. Guests scan it in the lobby or their room and find their booking with details they already know.',
@@ -86,6 +90,7 @@ const CASES = [
   },
   {
     id: 'formalize',
+    slug: 'formalize',
     title: 'How I made dense compliance tools feel simple',
     kicker: ['Formalize · Product Designer', '2024'],
     sub: 'The company’s first design system, and clear workflows for a compliance SaaS platform.',

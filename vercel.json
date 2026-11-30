@@ -25,6 +25,14 @@
     {
       "source": "/:page(home|work|case|about|stack|contact)/:file",
       "destination": "/pages/:page/:file"
+    },
+    {
+      "source": "/:slug(design-system|dashboards|guest-check-in|formalize)/",
+      "destination": "/pages/case/"
+    },
+    {
+      "source": "/:slug(design-system|dashboards|guest-check-in|formalize)/:file",
+      "destination": "/pages/case/:file"
     }
   ]
 }

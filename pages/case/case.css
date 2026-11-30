@@ -851,6 +851,10 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
   margin-top: 12px;
   color: var(--body);
 }
+/* problem and context cards: all their detail shown, on every screen (José) */
+.csb-card__more > * {
+  margin-top: 16px;
+}
 /* folded detail: the full reasoning stays one click away */
 .csb-more {
   margin-top: 16px;
