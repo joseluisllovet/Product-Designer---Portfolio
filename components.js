@@ -8,6 +8,11 @@ const browser =
 const arrows =
   '<div class="arrows"><button class="icon-btn" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg></button><button class="icon-btn" data-dir="1" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5"/></svg></button></div>';
 
+// The case's screen video, behind a device image whose screen is see-through (image[3] says where
+// the screen is). It loops silently; with reduced motion it stays on its still image.
+const screenVideo = (c, [left, top, width, height]) =>
+  `<video class="ph__screen" style="left: ${left}%; top: ${top}%; width: ${width}%; height: ${height}%" src="${c.screen[0]}" poster="${c.screen[1]}" muted loop playsinline${matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : ' autoplay'} preload="metadata" aria-hidden="true" tabindex="-1"></video>`;
+
 // A case's main image (full-size file and a 1200 px one for small screens) or the grey mockup
 const caseImage = (
   c,
@@ -16,7 +21,7 @@ const caseImage = (
   { lazy = true, sizes = '(max-width: 860px) 100vw, 600px' } = {},
 ) =>
   c.image
-    ? `<div class="ph ph--img ${cls}"><img src="${c.image[0]}" srcset="${c.image[0].replace('.webp', '-1200.webp')} 1200w, ${c.image[0]} ${c.image[2] || 2000}w" sizes="${sizes}" alt="${c.image[1]}"${lazy ? ' loading="lazy"' : ''} decoding="async"></div>`
+    ? `<div class="ph ph--img ${cls}">${c.screen && c.image[3] ? screenVideo(c, c.image[3]) : ''}<img src="${c.image[0]}" srcset="${c.image[0].replace('.webp', '-1200.webp')} 1200w, ${c.image[0]} ${c.image[2] || 2000}w" sizes="${sizes}" alt="${c.image[1]}"${lazy ? ' loading="lazy"' : ''} decoding="async"></div>`
     : `<div class="ph ${cls}" data-ph="${label}">${browser}</div>`;
 
 // Kicker, title and line under it, as on every case card. `extra` goes before the link;

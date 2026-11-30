@@ -12,6 +12,9 @@
 //             Home and Work too unless cardImage is set (until then, the grey mockup)
 //   cardImage optional image for the Home and Work cards, if it should differ: [file, alt text, width]
 //   workImage optional image for the Work page card only: [file, alt text, width]
+//             An image can end with where its device screen is, [left, top, width, height] in % of the
+//             image (tools/cutout.py --hole prints it); then `screen` plays inside it.
+//   screen    optional looping video for the device screens: [mp4 file, still image]
 const CASES = [
   {
     id: 'aeroguest-ds',
@@ -25,12 +28,15 @@ const CASES = [
       'images/cases/ds-hero.webp',
       'A laptop showing the Reservations screen in AeroGuest Flow, rebuilt on the new design system',
       1600,
+      [9.875, 5.623, 80.812, 78.444],
     ],
     workImage: [
       'images/cases/ds-laptop.webp',
       'A laptop showing the Reservations screen in AeroGuest Flow, rebuilt on the new design system',
       1600,
+      [12.787, 3.34, 74.508, 57.957],
     ],
+    screen: ['images/cases/ds-reservations-demo.mp4', 'images/cases/ds-reservations-poster.webp'],
     product:
       'AeroGuest runs on three products: Zest, the internal software for hotel teams; Flow, where hotels manage guests, reservations and orders; and the Web & App guests use to check in, open doors, order and check out.',
     slides: [

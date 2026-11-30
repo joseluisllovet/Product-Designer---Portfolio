@@ -8,11 +8,20 @@ WebP), so it merges with whatever sits behind it in light and dark mode. Two fra
   close  close on the screen, no shadow, the bottom (keyboard) fading out over the last pixels
          (case header and Home card: images/cases/ds-hero.webp)
 
+--hole makes the screen transparent for a looping video placed behind the image (it prints the
+video's position in % of the image, for the `screen` field in CASES).
+
+--screen puts a sharp screenshot inside the device's screen first (found automatically: the bright
+rectangle inside the dark bezel; the camera notch stays on top). The screenshot should have the
+screen's proportions (the MacBook renders are ~1.546:1, e.g. a 1728×1117 capture).
+
 Needs Python 3 with Pillow and NumPy. Writes <out>.webp and <out>-1200.webp.
 
-  python3 tools/cutout.py tools/sources/ds-laptop-closeup.webp images/cases/ds-hero --mode close --box 200 150 1800 1217
+  python3 tools/cutout.py tools/sources/ds-laptop-closeup.webp images/cases/ds-hero --mode close \
+    --box 200 150 1800 1217 --screen tools/sources/ds-reservations-screen.webp --hole
   python3 tools/cutout.py tools/sources/ds-laptop-studio.webp images/cases/ds-laptop --mode whole \
-    --box 390 218 1610 1236 --zoom 1.3115 --shadow-from 1110
+    --box 390 218 1610 1236 --zoom 1.3115 --shadow-from 1110 --screen tools/sources/ds-reservations-screen.webp \
+    --hole
 
 José's original photos live in tools/sources/ (the two lines above rebuild the Design System images).
 
@@ -31,9 +40,63 @@ def smooth(t):
     return t * t * (3 - 2 * t)
 
 
-def cut_out(path):
+def find_screen(lum):
+    """The screen: the bright rectangle inside the dark bezel, as (left, top, right, bottom), inclusive."""
+    H, W = lum.shape
+    lefts, rights = [], []
+    for y in range(int(0.4 * H), int(0.6 * H), 10):
+        dark = np.where(lum[y] < 60)[0]
+        bright = np.where(lum[y] > 140)[0]
+        inside = bright[(bright > dark.min()) & (bright < dark.max())]
+        lefts.append(inside.min())
+        rights.append(inside.max())
+    left, right = int(np.median(lefts)), int(np.median(rights))
+    tops, bottoms = [], []
+    for x in np.linspace(left + 0.15 * (right - left), left + 0.35 * (right - left), 5).astype(int):
+        col = lum[:, x]
+        top = int(np.where((col > 140) & (np.arange(H) > np.where(col < 60)[0].min()))[0].min())
+        tops.append(top)
+        bottoms.append(top + int(np.where(col[top:] < 60)[0].min()) - 1)
+    return left, int(np.median(tops)), right, int(np.median(bottoms))
+
+
+def screen_weight(lum, rect):
+    """1 where the screen shows, 0 on the bezel: the rectangle, minus what the photo keeps dark in
+    its corners (the screen's rounded corners) and under the camera notch."""
+    left, top, right, bottom = rect
+    w, h = right - left + 1, bottom - top + 1
+    weight = np.zeros(lum.shape)
+    weight[top:bottom + 1, left:right + 1] = 1
+    soft = np.clip((lum - 20) / 130, 0, 1)
+    c = max(12, int(0.012 * w))
+    zones = [
+        (slice(top, top + c), slice(left, left + c)),
+        (slice(top, top + c), slice(right + 1 - c, right + 1)),
+        (slice(bottom + 1 - c, bottom + 1), slice(left, left + c)),
+        (slice(bottom + 1 - c, bottom + 1), slice(right + 1 - c, right + 1)),
+        (slice(top, top + int(0.06 * h)), slice(left + int(0.38 * w), left + int(0.62 * w))),  # notch
+    ]
+    for z in zones:
+        weight[z] = soft[z]
+    return weight
+
+
+def put_screen(im, shot_path):
+    """Paste a screenshot over the device's screen, keeping the photo's screen corners and notch."""
+    lum = im.mean(2)
+    rect = find_screen(lum)
+    left, top, right, bottom = rect
+    w, h = right - left + 1, bottom - top + 1
+    shot = Image.open(shot_path).convert('RGB')
+    print(f'screen {w}x{h} at {left},{top} (ratio {w / h:.3f}; screenshot {shot.width / shot.height:.3f})')
+    weight = screen_weight(lum, rect)[..., None]
+    pasted = im.copy()
+    pasted[top:bottom + 1, left:right + 1] = np.asarray(shot.resize((w, h), Image.LANCZOS)).astype(float)
+    return weight * pasted + (1 - weight) * im, rect, weight[..., 0]
+
+
+def cut_out(im):
     """RGBA of the photo: device opaque, edges unmixed from the grey, background as a black shadow."""
-    im = np.asarray(Image.open(path).convert('RGB')).astype(float)
     H, W, _ = im.shape
     lum = im.mean(2)
 
@@ -79,10 +142,30 @@ def main():
     p.add_argument('--shadow-from', type=int, default=None,
                    help='whole: keep the shadow only below this source row (the base); default: 92%% of the box')
     p.add_argument('--fade', type=int, default=170, help='close: height of the bottom fade, in source px')
+    p.add_argument('--screen', help='a screenshot to put inside the device screen first')
+    p.add_argument('--hole', action='store_true',
+                   help='make the screen transparent (corners and notch kept), for a video playing behind it; '
+                   'prints where the video goes, in % of the image')
     args = p.parse_args()
 
-    rgba, shadow = cut_out(args.src)
+    im = np.asarray(Image.open(args.src).convert('RGB')).astype(float)
+    rect = weight = None
+    if args.screen:
+        im, rect, weight = put_screen(im, args.screen)
+    rgba, shadow = cut_out(im)
     L, T, R, Bm = args.box
+    if args.hole:
+        if rect is None:
+            rect = find_screen(im.mean(2))
+            weight = screen_weight(im.mean(2), rect)
+        # keep a 2 px rim of the screenshot so the video, sized to the whole screen, never shows a gap
+        inner = np.zeros(weight.shape)
+        inner[rect[1] + 2:rect[3] - 1, rect[0] + 2:rect[2] - 1] = 1
+        rgba[..., 3] *= 1 - weight * inner
+        ow, oh = (R - L) * args.zoom, (Bm - T) * args.zoom
+        pos = [(rect[0] - L) * args.zoom / ow, (rect[1] - T) * args.zoom / oh,
+               (rect[2] + 1 - rect[0]) * args.zoom / ow, (rect[3] + 1 - rect[1]) * args.zoom / oh]
+        print('video at left/top/width/height %: ' + ' '.join(f'{v * 100:.3f}' for v in pos))
     rgba, shadow = rgba[T:Bm, L:R].copy(), shadow[T:Bm, L:R]
     h, w = shadow.shape
     rows = np.arange(T, Bm, dtype=float)

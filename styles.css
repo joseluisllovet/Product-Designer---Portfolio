@@ -475,6 +475,15 @@ html[data-theme='dark'] .nav__sun {
   height: 100%;
   object-fit: cover;
 }
+/* a screen video plays behind the device image, through its see-through screen */
+.ph__screen {
+  position: absolute;
+  object-fit: fill;
+  background: #fff; /* a screen, so it stays light in dark mode */
+}
+.ph--img img {
+  position: relative;
+}
 /* on the case cards a real screenshot keeps its own shape, nothing cropped */
 .case__media.ph--img {
   aspect-ratio: auto;
