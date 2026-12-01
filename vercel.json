@@ -18,7 +18,12 @@
       "permanent": true
     },
     {
-      "source": "/dashboards/:path*",
+      "source": "/dashboards/",
+      "destination": "/work/",
+      "permanent": false
+    },
+    {
+      "source": "/dashboards/:path+",
       "destination": "/work/",
       "permanent": false
     }
@@ -37,11 +42,11 @@
       "destination": "/pages/:page/:file"
     },
     {
-      "source": "/:slug(design-system|dashboards|guest-check-in|formalize)/",
+      "source": "/:slug(design-system|guest-check-in|formalize)/",
       "destination": "/pages/case/"
     },
     {
-      "source": "/:slug(design-system|dashboards|guest-check-in|formalize)/:file",
+      "source": "/:slug(design-system|guest-check-in|formalize)/:file",
       "destination": "/pages/case/:file"
     }
   ]
