@@ -79,6 +79,11 @@ const CASES = [
     role: 'Product Designer & UX Researcher',
     industry: 'Hospitality, B2B2C SaaS',
     timeline: '3 weeks',
+    image: [
+      '../../images/cases/gij-hero.webp',
+      'Three phones with the guest check-in flow in a hotel’s brand: Let’s find your reservation, last name and room number, and Welcome, Mr. Llovet',
+      1722,
+    ],
     product:
       'Two groups, two problems. For some guests the hotel had no email or phone, so the invitation never reached them. Others got it and skipped it, and I had to find out why.',
     slides: [

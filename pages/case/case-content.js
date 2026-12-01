@@ -365,7 +365,7 @@ const STORIES = {
     short: [
       [
         'Context',
-        'Hotels invite guests to <b>pre-check-in</b> before they arrive, by email or SMS. Many guests still arrived without doing it.',
+        'Hotels need every guest to <b>pre-check-in</b> before they arrive, and invite them by email or SMS. When a booking has <b>no email or phone</b>, there is no way to reach the guest. This feature was built for them.',
       ],
       [
         'Problem',
