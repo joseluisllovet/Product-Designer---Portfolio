@@ -10,7 +10,8 @@
 // steps [title, text, figure], reveals [title, text, before image, after image]
 // (images are optional: without them the grey mockup shows), screens, pending,
 // image [file, alt text] (a screenshot under the text), shots [[file, alt text, title, caption]]
-// (several screenshots, one under the other, each with a caption), tags [[name, line]] (standout
+// (several screenshots, one under the other, each with a caption), phones [[file, alt text, title,
+// caption]] (phone screens side by side, numbered), tags [[name, line]] (standout
 // names in big type, like the regulations a product covers).
 const STORIES = {
   'aeroguest-ds': {
@@ -347,35 +348,36 @@ const STORIES = {
   },
 
   'aeroguest-gij': {
-    lede: 'Guests were arriving without pre-checking in, and the hotel couldn’t reach many of them. I helped them start check-in on their own, from a QR code in the lobby or their room.',
+    lede: 'Many guests arrived without pre-checking in, and the hotel couldn’t reach a lot of them. I designed a check-in flow guests start themselves, by scanning a QR code in the lobby or in their room.',
     meta: [
       ['Company', 'AeroGuest · Guest experience'],
-      ['Role', 'Product Designer & UX Research'],
-      ['Team', 'A Shape Up cycle with product and engineering'],
+      ['Role', 'Product Designer & UX Researcher'],
+      ['Method', 'Shape Up'],
       ['Timeline', '3 weeks, 2026'],
+      ['Deliverable', 'Concept brief and annotated flows'],
     ],
     stats: [
       ['12', 'guest interviews before any design'],
       ['0 of 12', 'guests knew their booking reference'],
       ['~90%', 'estimated to find their booking at the first step'],
-      ['3 weeks', 'from research to concept brief'],
+      ['3 weeks', 'from research to a tested flow'],
     ],
     short: [
       [
         'Context',
-        'Hotels invite guests to <b>pre-check-in</b> before they arrive, by email or SMS.',
+        'Hotels invite guests to <b>pre-check-in</b> before they arrive, by email or SMS. Many guests still arrived without doing it.',
       ],
       [
         'Problem',
-        'Some guests <b>never got the invitation</b>, because the hotel had no contact details. Others got it and <b>skipped it</b>.',
+        'Some guests <b>never got the invitation</b>, because the hotel had no email or phone. Others got it and <b>skipped it</b>.',
       ],
       [
         'What I did',
-        'I ran <b>12 guest interviews</b> in a 3-week Shape Up cycle and designed a flow that finds a booking with <b>details guests already know</b>.',
+        'I interviewed <b>12 guests</b> and hotel staff, then designed a flow that finds a booking with <b>details guests already know</b>, in a 3-week Shape Up cycle.',
       ],
       [
         'Impact',
-        'A concept brief and annotated flows, <b>on time</b>, plus a side fix: <b>SMS over Wi-Fi</b> for guests from outside Europe.',
+        'Guests find their booking with <b>two details they already know</b>. Delivered on time, plus a side fix: <b>SMS over Wi-Fi</b> for guests from outside Europe.',
       ],
     ],
     groups: [
@@ -394,6 +396,14 @@ const STORIES = {
               'The reframe: let guests start the journey themselves, from the lobby or the room, through the same link.',
           },
           {
+            id: 'goal',
+            eyebrow: 'Goal',
+            title: 'A way in for every guest',
+            p: [
+              'Give every guest a way into check-in, <b>without asking for details they don’t have</b>, or wouldn’t share in a shared lobby.',
+            ],
+          },
+          {
             id: 'research',
             eyebrow: 'Research',
             title: 'Research came first',
@@ -407,36 +417,46 @@ const STORIES = {
               ],
               ['Guests', '<b>12 interviews</b> about arriving and what they had to hand.'],
               ['Hotel staff', 'Interviews about check-in at the desk.'],
-              ['Competitive audit', 'How other companies try to solve the same problem.'],
+              ['Competitive audit', 'How other companies solve the same problem.'],
             ],
           },
           {
             id: 'assumptions',
             eyebrow: 'Assumptions & risks',
             title: 'What I assumed, and what guests said',
+            p: ['The interviews <b>disproved every one of my starting assumptions</b>.'],
             table: {
-              head: ['I assumed', 'Interviews showed'],
+              head: ['Detail', 'I assumed', 'Interviews showed'],
               rows: [
                 [
-                  'Guests could know their booking reference.',
-                  '<b>0 of 12</b> knew it without digging through email.',
+                  '<b>Booking reference</b>',
+                  'Guests would know it.',
+                  '<b>0 of 12</b> knew it without searching their email.',
                 ],
                 [
-                  'Last name is enough to find a booking.',
-                  'Not alone: <b>two Nielsens</b> can arrive the same night.',
+                  '<b>Last name alone</b>',
+                  'It’s enough to find a booking.',
+                  '<b>Two Nielsens</b> can arrive the same night.',
                 ],
                 [
-                  'A phone number works for everyone.',
+                  '<b>Phone number</b>',
+                  'It works for everyone.',
                   '<b>SMS is blocked</b> for many non-EU numbers.',
                 ],
                 [
+                  '<b>Personal documents</b>',
                   'Guests will share whatever it takes.',
                   'Passport or card scans <b>felt unsafe</b> in a shared lobby.',
                 ],
               ],
             },
+          },
+          {
+            id: 'risk',
+            eyebrow: 'Biggest risk',
+            title: 'The wrong booking',
             p: [
-              'The biggest risk: <b>matching the wrong booking</b>, and showing one guest another guest’s details.',
+              'Matching the wrong booking would mean <b>showing one guest another guest’s details</b>. Every decision had to keep that from happening.',
             ],
           },
         ],
@@ -447,26 +467,26 @@ const STORIES = {
           {
             id: 'details',
             decision: true,
-            title: 'Pick the details guests already know',
+            title: 'Ask for what guests already have',
             quote: 'Easy details match too many bookings. Unique ones are hard to find.',
             p: [
-              'Friction is the effort it takes a guest to give a detail. I placed every detail <b>using what the interviews showed</b>.',
+              'I mapped every detail by <b>friction</b>, the effort it takes a guest to give it, and by <b>match chance</b>, using what the interviews showed.',
             ],
             cards: [
               [
                 'Last name',
                 'Too loose',
-                'Every guest knows it, but two Garcías can mean two matches.',
+                'Every guest knows it, but two Nielsens can mean two matches.',
                 'Effort low · Match chance low',
               ],
               [
-                'Last name + arrival date',
+                'Last name + check-out date',
                 'Sweet spot',
                 'Easy to remember, and <b>almost always one booking</b>.',
                 'Effort low · Match chance high',
               ],
               [
-                'Reservation number',
+                'Booking reference',
                 'Too strict',
                 'Always unique, but 0 of 12 guests knew it.',
                 'Effort high · Match chance high',
@@ -479,13 +499,14 @@ const STORIES = {
             title: 'Ask for more only when needed',
             quote: 'Low friction for most guests, and a safe way out when the match isn’t certain.',
             p: [
-              'I compared three strategies against four constraints: friction, confidence, agency bookings and privacy in the lobby. Passport and card details stayed off-limits: <b>that was the privacy line</b>.',
+              'I compared three strategies for finding a booking. Passport and card details stayed off-limits: <b>that was the privacy line</b>.',
+              'Guests type their last name and check-out date, and the flow matches them to the booking <b>in the PMS, behind the scenes</b>. They are asked for more only when the match isn’t unique.',
             ],
             duel: {
               left: [
                 'The temptation',
-                'Soft match: last name and date, then pick your booking from a list.',
-                'Good enough on paper, but a list risks showing one guest another guest’s booking.',
+                'Soft match: last name and check-out date, then pick from a list.',
+                'Good enough on paper, but a list risks showing one guest other guests’ bookings.',
               ],
               right: [
                 'My call',
@@ -493,14 +514,42 @@ const STORIES = {
                 'Low friction for most guests, and a safe way out when it matters.',
               ],
             },
+            table: {
+              head: ['Strategy', 'How it works', 'Verdict'],
+              rows: [
+                [
+                  'A · Soft match',
+                  'Last name and check-out date, then pick from a list.',
+                  'Risk of showing other guests’ bookings.',
+                ],
+                [
+                  'B · Reference first',
+                  'Booking reference and name.',
+                  'Too strict: most guests don’t know it.',
+                ],
+                [
+                  '<b>C · Progressive</b>',
+                  'One field to start, more only if the match is ambiguous.',
+                  '<b>Chosen.</b>',
+                ],
+              ],
+            },
+            image: [
+              '../../images/cases/gij-strategies.webp',
+              'A chart of match confidence against friction: soft match with high confidence and low friction, reference first with high confidence and high friction, progressive with low friction that grows only when needed, and passport or card details off-limits as the privacy line',
+            ],
             steps: [
-              ['Last name and arrival date', 'A unique match? Done.', '~90%'],
+              ['Type last name and check-out date', 'A unique match? Done.', '~90%'],
               [
-                'Pick from a short list: nights and room type',
+                'Pick from a short list, using nights and room type',
                 'Still ambiguous? One step deeper.',
                 '~9%',
               ],
-              ['Booking reference, or the desk', 'A hard fallback, with a staff handoff.', '~1%'],
+              [
+                'Enter the booking reference, or go to the desk',
+                'A hard fallback, with a staff handoff.',
+                '~1%',
+              ],
             ],
             note: 'Estimated reach at each step, based on the interviewed sample.',
           },
@@ -510,7 +559,7 @@ const STORIES = {
             title: 'Always a way out',
             quote: 'Every dead end leads to the desk, with a code.',
             p: [
-              'Lobby and room QR codes open <b>the same link</b>. In the lobby, guests type their last name and check-out date; in the room, their last name and room number. One more detail only if there’s no match.',
+              'Lobby and room QR codes open <b>the same link</b>. In the lobby, guests type their last name and check-out date, with the reservation number as the fallback. In the room, their last name and room number, with the check-out date as the fallback.',
               'If there’s still no match, the screen sends them to the desk and <b>staff pick up from a handoff code</b>. Agency guests see a hint first, because they may not have a reservation number.',
             ],
           },
@@ -523,27 +572,42 @@ const STORIES = {
             id: 'flow',
             eyebrow: 'Final product',
             title: 'The finished flow',
-            p: ['Each hotel puts its brand on the <b>same four screens</b>.'],
-            screens: true,
-          },
-          {
-            id: 'result',
-            eyebrow: 'Result',
-            title: 'Guests find their booking with what they already know',
-            p: [
-              '<b>Guests type two details they already know</b>, and the flow finds their booking in the PMS. The reservation number is only a last resort.',
-              'Delivered <b>on time</b>: a concept brief and annotated flows, in 3 weeks.',
-              'A side finding, fixed: guests from outside Europe couldn’t get SMS, so <b>we enabled SMS over Wi-Fi</b>.',
+            p: ['Each hotel applies its brand to the <b>same four screens</b>.'],
+            phones: [
+              [
+                '../../images/cases/gij-screen-find.webp',
+                'Let’s find your reservation, with two buttons: Find my reservation and Are you in the room?',
+                'Find your reservation',
+                'Lobby or room: one link, two buttons.',
+              ],
+              [
+                '../../images/cases/gij-screen-last-name.webp',
+                'Let’s find your reservation, with one field for the last name',
+                'Last name',
+                'One field to start.',
+              ],
+              [
+                '../../images/cases/gij-screen-welcome.webp',
+                'Welcome, Mr. Llovet, room 304, check-out Thursday, with what the guest can do right now and a Not me link',
+                'Welcome',
+                'Room and check-out confirm the match. “Not me” undoes a wrong one.',
+              ],
+              [
+                '../../images/cases/gij-screen-checked-in.webp',
+                'You’re all checked in. We’ll text you at 15:00, with the digital key, local recommendations, extras and Wi-Fi',
+                'Checked in',
+                'Key, tips, extras and Wi-Fi.',
+              ],
             ],
           },
           {
-            id: 'before-after',
-            eyebrow: 'Where it starts',
-            title: 'From an invitation they skipped to a QR code they scan',
+            id: 'paths',
+            eyebrow: 'Prototype',
+            title: 'Both paths, prototyped',
             p: [
-              'Guests scan a QR code on a <b>door hanger</b> or a <b>framed poster</b>, and the journey begins.',
+              'Guests scan a QR code at reception, in the room, on a <b>door hanger</b> or a <b>framed poster</b>, and the journey begins.',
             ],
-            reveals: [
+            rows: [
               [
                 'Lobby path',
                 'Last name and check-out date, then the reservation number only if needed.',
@@ -551,6 +615,39 @@ const STORIES = {
               [
                 'Room path',
                 'Last name and room number, then the check-out date if there’s no match.',
+              ],
+            ],
+            shots: [
+              [
+                '../../images/cases/gij-flow.webp',
+                'The prototype map: the lobby path at the top and the room path at the bottom, from the first screen through match, no match and checked in',
+                'Prototype',
+                'Lobby path at the top, room path at the bottom.',
+              ],
+            ],
+          },
+          {
+            id: 'result',
+            eyebrow: 'Result',
+            title: 'Guests find their booking with what they already know',
+            p: [
+              '<b>Guests type two details they already know</b>, and the flow finds their booking in the PMS. The reservation number is rarely needed.',
+              'Delivered <b>within the 3-week cycle</b>: a concept brief and annotated flows.',
+              'A side finding, fixed: guests from outside Europe couldn’t get SMS, so <b>we enabled SMS over Wi-Fi</b>.',
+            ],
+          },
+          {
+            id: 'learned',
+            eyebrow: 'What I learned',
+            title: 'Two lessons I keep',
+            rows: [
+              [
+                'Test assumptions before designing',
+                'None of my starting assumptions held. Talking to guests first kept me from designing around a booking reference nobody had.',
+              ],
+              [
+                'Ask for what guests already have',
+                'A detail guests remember, plus a safe fallback, worked better than the most unique one.',
               ],
             ],
           },

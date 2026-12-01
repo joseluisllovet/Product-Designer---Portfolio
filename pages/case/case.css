@@ -1041,7 +1041,45 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
+.csb-step .cs-shot {
+  max-width: 760px;
+  margin-top: 32px;
+}
+/* phone screens side by side, numbered, with a caption under each (two per row on phones) */
+.cs-phones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-phones img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.cs-phones p {
+  margin: 16px 0 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.cs-phones b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .cs-phones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 16px;
+  }
+}
 @media (min-width: 1101px) {
+  .cs-section .cs-phones,
   .cs-section .cs-shot,
   .cs-section .ba__list {
     width: max(100%, calc(50vw + 176px));

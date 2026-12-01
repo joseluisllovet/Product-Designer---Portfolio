@@ -219,6 +219,16 @@ function initReveal(el) {
     // a screenshot with a caption: [file, alt text, title, text]
     const shotHTML = ([src, alt, t, d]) => `
     <figure class="cs-shot"><img src="${src}" alt="${alt}" loading="lazy" decoding="async"><figcaption><b>${t}</b>${d}</figcaption></figure>`;
+    // phone screens side by side (two per row on phones): [file, alt text, title, text]
+    const phonesHTML = (list) => `
+    <ol class="cs-phones">${list
+      .map(
+        ([src, alt, t, d], i) => `
+      <li><img src="${src}" alt="${alt}" width="750" height="1624" loading="lazy" decoding="async"><p><b>${i + 1} · ${t}</b>${d}</p></li>`,
+      )
+      .join('')}</ol>`;
+    const imageHTML = ([src, alt]) =>
+      `<figure class="cs-shot"><img src="${src}" alt="${alt}" loading="lazy" decoding="async"></figure>`;
     const screensHTML = () => `
     <div class="cs-carousel">
       <div class="track">${c.slides
@@ -249,7 +259,8 @@ function initReveal(el) {
         ${s.table ? tableHTML(s.table) : ''}
         ${s.cards ? cardsHTML(s.cards) : ''}
         ${s.steps ? stepsHTML(s.steps, s.note) : ''}
-        ${s.image ? `<figure class="cs-shot"><img src="${s.image[0]}" alt="${s.image[1]}" loading="lazy" decoding="async"></figure>` : ''}
+        ${s.image ? imageHTML(s.image) : ''}
+        ${s.phones ? phonesHTML(s.phones) : ''}
         ${s.shots ? s.shots.map(shotHTML).join('') : ''}
         ${s.reveals ? `<div class="ba__list">${s.reveals.map((r) => revealHTML(...r)).join('')}</div>` : ''}
         ${s.screens ? screensHTML() : ''}
@@ -283,6 +294,7 @@ function initReveal(el) {
         s.p ? `<div class="cs-text">${paras(s.p)}</div>` : '',
         s.table ? tableHTML(s.table) : '',
         s.cards ? cardsHTML(s.cards) : '',
+        s.image ? imageHTML(s.image) : '',
         s.steps ? stepsHTML(s.steps, s.note) : '',
       ].join('');
       return `

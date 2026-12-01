@@ -74,9 +74,9 @@ const CASES = [
     id: 'aeroguest-gij',
     slug: 'guest-check-in',
     title: 'Guests the hotel couldn’t reach, now checking in on their own',
-    kicker: ['AeroGuest · Product Designer & UX Research', '2026'],
+    kicker: ['AeroGuest · Product Designer & UX Researcher', '2026'],
     sub: 'One QR code, no booking number. Guests scan it in the lobby or their room and find their booking with details they already know.',
-    role: 'Product Designer & UX Research',
+    role: 'Product Designer & UX Researcher',
     industry: 'Hospitality, B2B2C SaaS',
     timeline: '3 weeks',
     product:
