@@ -831,9 +831,10 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
   max-width: 880px;
 }
 /* problem and context sections as short cards */
+/* one card under the other, each as wide as the story (José: vertical, so tables fit) */
 .csb-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   margin-top: 48px;
 }
@@ -850,6 +851,38 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
 .csb-card > p {
   margin-top: 12px;
   color: var(--body);
+}
+/* standout names, like the regulations a product covers: big name, one line under it */
+.cs-tags {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-tags li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: clamp(14px, 4vw, 20px);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.cs-tags b {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 5.6vw, 28px);
+  white-space: nowrap;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.cs-tags span {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
 }
 /* problem and context cards: all their detail shown, on every screen (José) */
 .csb-card__more > * {
@@ -987,6 +1020,19 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
 /* a single screenshot under a section's text (e.g. Invoices) */
 .cs-shot {
   margin: 40px 0 0;
+}
+.cs-shot figcaption {
+  margin-top: 16px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.cs-shot figcaption b {
+  color: var(--ink);
+  font-weight: 600;
+  margin-right: 8px;
+}
+.cs-shot + .cs-shot {
+  margin-top: 56px;
 }
 .cs-shot img {
   display: block;

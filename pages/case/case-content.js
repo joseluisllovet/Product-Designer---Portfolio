@@ -9,7 +9,9 @@
 // table {head, rows}, cards [title, tag, text, note], duel {left, right},
 // steps [title, text, figure], reveals [title, text, before image, after image]
 // (images are optional: without them the grey mockup shows), screens, pending,
-// image [file, alt text] (a screenshot under the text).
+// image [file, alt text] (a screenshot under the text), shots [[file, alt text, title, caption]]
+// (several screenshots, one under the other, each with a caption), tags [[name, line]] (standout
+// names in big type, like the regulations a product covers).
 const STORIES = {
   'aeroguest-ds': {
     read: '9 min',
@@ -18,7 +20,7 @@ const STORIES = {
       ['Company', 'AeroGuest · Hospitality SaaS'],
       ['Role', 'Product Designer, sole owner of the system'],
       ['Team', 'Product and engineering'],
-      ['Timeline', '6 months, 2025'],
+      ['Timeline', '6 months, 2025–2026'],
     ],
     stats: [
       ['3', 'products on one system: Zest, Flow and Web & App'],
@@ -558,34 +560,38 @@ const STORIES = {
   },
 
   formalize: {
-    lede: 'Formalize turns complex compliance requirements into automated workflows. As one of its first product designers, I built the company’s first design system and redesigned its workflows.',
+    lede: 'Formalize brings DORA, NIS2, GDPR, ISO 27001 and risk management into one platform. Its interface had grown screen by screen, so I built and owned a design system from the ground up, and the platform was rebuilt on top of it.',
     meta: [
       ['Company', 'Formalize · Compliance SaaS'],
-      ['Role', 'Product Designer, one of the first'],
-      ['Team', 'Hand in hand with the founders'],
-      ['Timeline', '2024'],
+      ['Role', 'Product Designer, sole owner of the design system'],
+      [
+        'Team',
+        '2 product designers, Head of Product Design, Director of Legal & Compliance, CTO, engineering',
+      ],
+      ['Timeline', '2024–2025'],
     ],
     stats: [
+      ['20', 'components in the library'],
+      ['3', 'token layers, from raw value to component'],
+      ['1', 'platform for DORA, NIS2, GDPR and ISO 27001'],
       ['5M+', 'employees on the platform'],
-      ['1st', 'design system in the company’s history'],
-      ['0 → 1', 'built from scratch in Figma'],
     ],
     short: [
       [
         'Context',
-        'Formalize is a <b>hyper-growth compliance startup</b> that turns complex requirements into manageable, automated workflows.',
+        'Formalize helps companies manage <b>regulatory compliance and risk</b>: <b>DORA, NIS2, GDPR and ISO 27001</b>, plus risk management, in one platform.',
       ],
       [
         'Problem',
-        '<b>Dense interfaces</b> for an already demanding job, and no shared design foundation.',
+        'The interface had <b>drifted screen by screen</b>, and senior designers spent their time <b>rebuilding components</b> instead of solving problems.',
       ],
       [
         'What I did',
-        'I built the <b>company’s first design system</b> from scratch in Figma, and designed and prototyped <b>full pages and user flows</b>.',
+        'As the <b>sole owner of the system</b>, I set up the token architecture, built a <b>library of 20 components</b> and wrote the guidelines the team designs with.',
       ],
       [
         'Impact',
-        '<b>Every workflow redesigned</b>, on one consistent and reusable component library.',
+        'A <b>clearer, more consistent and more professional</b> platform, with senior designers back on <b>strategic work</b>.',
       ],
     ],
     groups: [
@@ -593,15 +599,81 @@ const STORIES = {
         label: 'The problem',
         sections: [
           {
+            id: 'regulations',
+            eyebrow: 'The regulations',
+            title: 'Four regulations, one platform',
+            p: [
+              'Formalize helps companies stay compliant with <b>four regulations</b>, and manage their risk, in one place:',
+            ],
+            tags: [
+              ['DORA', 'Digital operational resilience for financial entities.'],
+              ['NIS2', 'Cybersecurity for essential and important entities in the EU.'],
+              ['GDPR', 'The protection of personal data.'],
+              ['ISO 27001', 'Information security management.'],
+            ],
+          },
+          {
             id: 'problem',
             eyebrow: 'Business problem',
-            title: 'Compliance is complex. The product shouldn’t feel that way.',
-            pending:
-              'Missing: details for this case (decisions, research, results). Send the Formalize material and it will be expanded like the AeroGuest cases.',
+            title: 'One platform, many ways to do the same thing',
+            p: [
+              'Formalize grew fast, and its interface grew <b>screen by screen</b>. The same action looked and behaved differently from one module to the next, which <b>fragmented the experience</b> and made the product <b>harder to scale and maintain</b>.',
+              'Customers noticed it too: features worked differently across the platform, and <b>it came across as unprofessional</b>. For a compliance product, that is a problem of trust.',
+              'Behind the screens, the cost was people: <b>senior designers spent much of their time creating and maintaining components</b>, not solving strategic problems.',
+            ],
+          },
+          {
+            id: 'challenge',
+            eyebrow: 'The challenge',
+            title: 'Why it was hard',
+            p: ['Six things made this more than a clean-up:'],
+            // context José confirmed (December 2026), written in our own words
+            cards: [
+              [
+                'History',
+                'A failed first attempt',
+                'One design system effort had <b>already failed</b>. This one had to stick.',
+              ],
+              [
+                'Speed',
+                'Built fast to win',
+                'The product was built for speed, and <b>consistency paid the price</b>.',
+              ],
+              [
+                'Domain',
+                'Dense and regulatory',
+                'DORA, NIS2, GDPR, ISO 27001 and risk management, <b>each with its own rules</b>, in one product.',
+              ],
+              [
+                'Products',
+                'Two products, one bar',
+                'Formalize and Whistleblower Software had to meet <b>the same standard of craft</b>.',
+              ],
+              [
+                'Team',
+                'Seniors on routine work',
+                'Creating and fixing components took time <b>away from strategic problems</b>.',
+              ],
+              [
+                'Trust',
+                'Professional by default',
+                'A compliance tool has to look as <b>clear and reliable</b> as the work it supports.',
+              ],
+            ],
+          },
+          {
+            id: 'goals',
+            eyebrow: 'Goals',
+            title: 'What success looked like',
             rows: [
-              ['Complex requirements', 'Regulations turned into long, manual processes.'],
-              ['Dense interfaces', 'Screens that asked too much of an already demanding job.'],
-              ['Inconsistent UI', 'No shared foundation for a product growing fast.'],
+              [
+                'A consistent, scalable base',
+                'A system built from scratch that keeps the interface consistent, the work efficient and <b>maintenance simple</b> as the product evolves.',
+              ],
+              [
+                'Free up senior designers',
+                'Central components and clear guidelines, so senior designers can <b>focus on strategic problems</b>.',
+              ],
             ],
           },
         ],
@@ -610,22 +682,118 @@ const STORIES = {
         label: 'Key decisions',
         sections: [
           {
-            id: 'design-system',
-            decision: true,
-            title: 'A design system from 0',
-            quote: 'A consistent, scalable foundation for a product growing this fast.',
+            id: 'approach',
+            eyebrow: 'The approach',
+            title: 'Real flows first, then the system',
             p: [
-              'I created the company’s <b>first design system from scratch in Figma</b>, as one of its first product designers.',
+              'I owned the system end to end, and agreed every key decision with <b>Mikkel Køster, Head of Product Design</b>. Three principles behind them:',
+            ],
+            rows: [
+              [
+                'From real flows to a system',
+                'I designed product flows and interfaces first, then <b>turned what repeated into the system</b>, so every component solves a real screen.',
+              ],
+              [
+                'Write it down',
+                'Every component comes with guidelines, so the system <b>works without someone explaining it</b>.',
+              ],
+              [
+                'Build it with engineering',
+                'Front-end constraints shaped the components from the start, so <b>the coded version matches the design</b>.',
+              ],
             ],
           },
           {
-            id: 'workflows',
+            id: 'token-layers',
             decision: true,
-            title: 'Redesign every workflow',
-            quote: 'Turn complex compliance requirements into clear, manageable steps.',
+            title: 'Three layers of tokens',
+            quote: 'Change a value once, and every component that uses it follows.',
             p: [
-              'I designed and prototyped <b>full pages and user flows</b>, simplified dense interfaces and realigned key flows to <b>match user needs and business goals</b>.',
+              'Tokens work in <b>three layers</b>: raw values, <b>global tokens</b> for system-wide choices, and <b>component tokens</b> for how each element applies them.',
+              'The raw value #2563EB becomes the global token <b>blue-600</b>, which maps to the component token <b>Button-primary-default</b>. A colour decision now lives in one place, not in every screen.',
             ],
+            duel: {
+              left: [
+                'The temptation',
+                'Hard-code the values in each component.',
+                'Quick at first, but every change means hunting the value down screen by screen.',
+              ],
+              right: [
+                'My call',
+                'Raw values, global tokens, component tokens.',
+                'Each layer has one job, so a change happens in one place.',
+              ],
+            },
+            steps: [
+              ['Raw value', 'The colour itself: #2563EB.', '1'],
+              ['Global token', 'blue-600, a system-wide choice.', '2'],
+              ['Component token', 'Button-primary-default, how the button uses it.', '3'],
+            ],
+          },
+          {
+            id: 'library',
+            decision: true,
+            title: 'A library of 20 components',
+            quote:
+              'Every component with its variants and states, so nobody redraws a button again.',
+            p: [
+              'On top of the tokens, I built a library of <b>20 components</b>, from buttons and inputs to <b>drawers, modals and navigation</b>, each with its variants and states.',
+            ],
+            duel: {
+              left: [
+                'The temptation',
+                'Design each screen as it comes.',
+                'Fast for one screen, but the same pieces drift apart again.',
+              ],
+              right: [
+                'My call',
+                'One shared library, variants and states included.',
+                'Designers assemble screens instead of redrawing components.',
+              ],
+            },
+          },
+          {
+            id: 'guidelines',
+            decision: true,
+            title: 'Document every component',
+            quote: 'Guidelines do the explaining, so senior designers don’t have to.',
+            p: [
+              'I documented every component with <b>usage guidelines</b>, so the team applied them <b>correctly and consistently</b>.',
+              'That took routine design tasks off senior designers and gave them time for <b>complex, strategic work</b>.',
+            ],
+            duel: {
+              left: [
+                'The temptation',
+                'Let the Figma files speak for themselves.',
+                'Everyone reads a component differently, and the same questions keep coming back.',
+              ],
+              right: [
+                'My call',
+                'Usage guidelines for every component.',
+                'The team uses each one the same way, without asking.',
+              ],
+            },
+          },
+          {
+            id: 'engineering',
+            decision: true,
+            title: 'Shape it with engineering',
+            quote: 'A system only counts once it is built as designed.',
+            p: [
+              'I worked closely with the engineering team to <b>fit the system to front-end constraints</b> and make sure it was <b>implemented as designed</b>.',
+            ],
+            duel: {
+              left: [
+                'The temptation',
+                'Hand over the design files.',
+                'Front-end limits show up late, and the coded version drifts from the design.',
+              ],
+              right: [
+                'My call',
+                'Design it with engineering.',
+                'Constraints shape the components early, so code and design match.',
+              ],
+            },
           },
         ],
       },
@@ -633,15 +801,70 @@ const STORIES = {
         label: 'Results',
         sections: [
           {
-            id: 'before-after',
-            eyebrow: 'Result',
-            title: 'Simpler screens, same depth',
-            reveals: [
-              ['List view', 'A dense table before, a scannable list after.'],
-              ['Detail view', 'The same record, reorganised around the task.'],
+            id: 'component-library',
+            eyebrow: 'The library',
+            title: 'All 20 components, in one place',
+            p: [
+              'Every screen in the platform is built from these <b>20 components</b>, each with its sizes, variants and states. The button alone covers primary, secondary, tertiary, destructive and disabled, in three sizes and every interaction state.',
+            ],
+            rows: [
+              ['Actions', 'Button, Action bar.'],
+              [
+                'Inputs',
+                'Input, Search input, Checkbox, Radio button, Switch, Segment control, Calendar, File upload, Filter.',
+              ],
+              ['Navigation', 'Navigation, Tabs, Page header.'],
+              ['Containers', 'Cards, Drawer, Modal.'],
+              ['Feedback', 'Banner, Badge, Avatar.'],
+            ],
+            image: [
+              '../../images/cases/fz-components.webp',
+              'The Formalize component library: 20 components with their variants and states, from buttons and inputs to drawers, modals and navigation',
             ],
           },
-          { id: 'screens', eyebrow: 'Final product', title: 'Pages and flows', screens: true },
+          {
+            id: 'redesign',
+            eyebrow: 'Result',
+            title: 'The platform, rebuilt on the system',
+            p: [
+              'With the system in place, the platform was rebuilt on top of it. <b>Tasks come in three views of the same data</b>, and every module, from risks to automations, is built from the same components. This time, the system stuck.',
+            ],
+            shots: [
+              [
+                '../../images/cases/fz-tasks-board.webp',
+                'Formalize Tasks as a kanban board, with cards grouped into planned, in progress, under review and completed',
+                'Tasks · Board',
+                'Every task grouped by status, with its deadline, priority, people and progress on one card.',
+              ],
+              [
+                '../../images/cases/fz-tasks-wheel.webp',
+                'Formalize Tasks as an annual wheel, a timeline from January to June with today marked in red',
+                'Tasks · Annual wheel',
+                'The same tasks across the year, so recurring compliance work is planned, not remembered.',
+              ],
+              [
+                '../../images/cases/fz-content-library.webp',
+                'The Formalize content library for DORA: cards for tasks, controls, risks, data reports and policies',
+                'Content library',
+                'Ready-made tasks, controls, risks and policies for each framework: DORA, NIS 2, ISO 27001 and GDPR.',
+              ],
+              [
+                '../../images/cases/fz-automations.webp',
+                'The Formalize automation builder: a start event for a new customer, then an action that creates a questionnaire response',
+                'Automations',
+                'A workflow builder: a start event, then the actions that follow, like a questionnaire for every new customer.',
+              ],
+            ],
+          },
+          {
+            id: 'impact',
+            eyebrow: 'Impact',
+            title: 'Clearer, more consistent, more professional',
+            p: [
+              'Formalize’s interface is now <b>clearer, more consistent and more professional</b>, and the system keeps it that way as the product evolves.',
+              'Senior designers spend their time on <b>strategic problems</b> instead of routine component work.',
+            ],
+          },
         ],
       },
     ],

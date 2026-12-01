@@ -174,6 +174,9 @@ function initReveal(el) {
     const paras = (list) => list.map((t) => `<p>${t}</p>`).join('');
     const pairs = (rows) => rows.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
     const rowsHTML = (rows) => `<dl class="cs-rows">${pairs(rows)}</dl>`;
+    // standout names (e.g. the regulations a product covers): [name, one line]
+    const tagsHTML = (tags) =>
+      `<ul class="cs-tags">${tags.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join('')}</ul>`;
     const tableHTML = ({ head, rows }) => `
     <div class="cs-table" role="region" tabindex="0" aria-label="Table">
       <table>
@@ -213,6 +216,9 @@ function initReveal(el) {
       <li><span class="cs-steps__n">${pad2(i + 1)}</span><div><b>${t}</b><span>${d}</span></div><span class="cs-steps__fig">${fig.length > 2 ? fig : ''}</span></li>`,
       )
       .join('')}</ol>${note ? `<p class="cs-note">${note}</p>` : ''}`;
+    // a screenshot with a caption: [file, alt text, title, text]
+    const shotHTML = ([src, alt, t, d]) => `
+    <figure class="cs-shot"><img src="${src}" alt="${alt}" loading="lazy" decoding="async"><figcaption><b>${t}</b>${d}</figcaption></figure>`;
     const screensHTML = () => `
     <div class="cs-carousel">
       <div class="track">${c.slides
@@ -237,12 +243,14 @@ function initReveal(el) {
         ${s.decision && s.quote ? `<p class="cs-quote">${s.quote}</p>` : ''}
         ${s.p ? `<div class="cs-text">${paras(s.p)}</div>` : ''}
         ${!s.decision && s.quote ? `<p class="cs-quote">${s.quote}</p>` : ''}
+        ${s.tags ? tagsHTML(s.tags) : ''}
         ${s.rows ? rowsHTML(s.rows) : ''}
         ${s.duel ? duelHTML(s.duel) : ''}
         ${s.table ? tableHTML(s.table) : ''}
         ${s.cards ? cardsHTML(s.cards) : ''}
         ${s.steps ? stepsHTML(s.steps, s.note) : ''}
         ${s.image ? `<figure class="cs-shot"><img src="${s.image[0]}" alt="${s.image[1]}" loading="lazy" decoding="async"></figure>` : ''}
+        ${s.shots ? s.shots.map(shotHTML).join('') : ''}
         ${s.reveals ? `<div class="ba__list">${s.reveals.map((r) => revealHTML(...r)).join('')}</div>` : ''}
         ${s.screens ? screensHTML() : ''}
       </section>`;
@@ -255,6 +263,7 @@ function initReveal(el) {
     const condensed = (s) => {
       const [first, ...rest] = s.p || [];
       const more = [
+        s.tags ? tagsHTML(s.tags) : '',
         rest.length ? `<div class="cs-text">${paras(rest)}</div>` : '',
         s.quote ? `<p class="cs-quote">${s.quote}</p>` : '',
         s.rows ? rowsHTML(s.rows) : '',

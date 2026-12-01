@@ -17,7 +17,11 @@ Needs Python 3 with Pillow and NumPy. Writes <out>.webp and <out>-1200.webp.
   python3 tools/cutout.py tools/sources/ds-laptop-closeup.webp images/cases/ds-hero \
     --box 200 150 1800 1217 --screen tools/sources/ds-reservations-screen.webp --hole
 
-José's original photos live in tools/sources/ (the line above rebuilds the Design System image).
+  python3 tools/cutout.py tools/sources/ds-laptop-closeup.webp images/cases/fz-hero \
+    --box 200 150 1800 1217 --screen tools/sources/fz-tasks-board-screen.webp
+
+José's original photos live in tools/sources/ (the lines above rebuild the Design System and
+Formalize images).
 
 --box is the crop (left top right bottom) in the source photo's pixels, kept at 1:1: use the
 sharpest, closest photo available rather than enlarging a small crop.
