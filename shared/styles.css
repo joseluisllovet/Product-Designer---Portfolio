@@ -237,6 +237,22 @@ section[id] {
 .nav.scrolled {
   border-color: var(--line);
 }
+/* scroll progress along the top of the bar (site.js) */
+.nav__progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+}
+.nav__progress i {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
 .nav__name {
   display: inline-block;
   font-weight: 500;

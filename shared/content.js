@@ -14,6 +14,7 @@
 //             screen is, [left, top, width, height] in % of the image (tools/cutout.py --hole prints
 //             it); then `screen` plays inside it.
 //   screen    optional looping video for the device screens: [mp4 file, still image]
+//   hidden    true keeps a case off the site (cards, case pages, More case studies) until it's ready
 const CASES = [
   {
     id: 'aeroguest-ds',
@@ -35,7 +36,7 @@ const CASES = [
       '../../images/cases/ds-reservations-poster.webp',
     ],
     product:
-      'AeroGuest runs on three products: Zest, the internal software for hotel teams; Flow, where hotels manage guests, reservations and orders; and the Web & App guests use to check in, open doors, order and check out.',
+      'AeroGuest runs on three products: Zest, our internal software to manage the hotels; Flow, where hotels manage reservations, guests and property settings; and the Web & App guests use to check in, check out and more, in each hotel’s own brand.',
     slides: [
       [
         'Foundations',
@@ -55,6 +56,7 @@ const CASES = [
   {
     id: 'aeroguest-analytics',
     slug: 'dashboards',
+    hidden: true, // waiting for José's content: not listed anywhere, /dashboards/ goes to Work
     title: 'From raw data to dashboards hotel teams act on',
     kicker: ['AeroGuest · Product Designer & UX Specialist', '2026'],
     sub: 'From raw numbers to clear decisions. Analytics dashboards designed from scratch for a hospitality platform.',
@@ -81,7 +83,7 @@ const CASES = [
     timeline: '3 weeks',
     image: [
       '../../images/cases/gij-hero.webp',
-      'Three phones with the guest check-in flow in a hotel’s brand: Let’s find your reservation, last name and room number, and Welcome, Mr. Llovet',
+      'Three phones with the guest check-in flow in a hotel’s brand: Let’s find your reservation, the last name field, and Welcome, Mr. Llovet',
       1722,
     ],
     product:
@@ -116,7 +118,7 @@ const CASES = [
       ['Automations', 'The workflow builder.'],
     ],
   },
-];
+].filter((c) => !c.hidden);
 
 // Testimonials: name, role, the short text on the card, the full text in the popup,
 // and an optional photo (a square black-and-white file in images/).
@@ -171,20 +173,21 @@ const EXPERIENCE = [
     'AeroGuest',
     'Sep 2025 – Now',
     'Product Designer & UX Specialist',
-    'I own UX across AeroGuest’s products, from problem framing to shipped feature: I built the design system from the ground up, apply Shape Up to complex user problems, design connected experiences like digital keys, where the app and the door locks have to work as one, and run usability tests that keep improving the product.',
+    'I own UX across AeroGuest’s products, from problem framing to shipped feature: I built the design system from the ground up, turn heavy data and stats into dashboards hotel teams can act on, solve complex UX problems with Shape Up, like letting guests the hotel couldn’t reach check in on their own, and run usability tests that keep improving the product.',
     ['See the case studies', '../work/index.html'],
   ],
   [
     'Formalize',
     'Oct 2024 – Sep 2025',
     'Product Designer',
-    'Created the company’s first design system from scratch in Figma, designed and prototyped full pages and user flows, and simplified dense interfaces to better match user needs and business goals.',
+    'I designed Formalize’s first design system from scratch for its compliance platform: three token layers, 20 components and the guidelines engineers build from. Beyond the system, I designed and prototyped end-to-end pages and flows, from tasks and risk registers to automations, and simplified dense compliance interfaces to match user needs and business goals.',
+    ['See the case study', '../case/index.html#id=formalize'],
   ],
   [
     'NDB Technology',
     'Jan 2023 – May 2023',
     'Product Designer Intern',
-    'In Tallinn, Estonia. Supported a full website redesign, improving information architecture and user flow, and created digital assets for marketing and social media in an international, cross-functional team.',
+    'In Tallinn, Estonia. Supported a full website & platform redesign, improving information architecture and user flow, and created digital assets for marketing and social media in an international, cross-functional team.',
   ],
   [
     'Borrads',

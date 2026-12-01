@@ -24,7 +24,10 @@ const STORIES = {
       ['Timeline', '6 months, 2025–2026'],
     ],
     stats: [
-      ['3', 'products on one system: Zest, Flow and Web & App'],
+      [
+        '3',
+        'products on one system: our internal software, the hotels’ software and the guest app',
+      ],
       ['6 mo', 'from the first token to a complete library'],
       ['Faster', 'implementation: engineering builds from shared tokens and components'],
       ['3 → 1', 'updates per fix: one change now reaches all three products'],
@@ -32,7 +35,7 @@ const STORIES = {
     short: [
       [
         'Context',
-        'AeroGuest runs on <b>three products</b>: Zest for hotel teams, Flow for guests and reservations, and the Web & App guests use in each <b>hotel’s own brand</b>.',
+        'AeroGuest runs on <b>three products</b>: <b>Zest</b>, our internal software to manage the hotels; <b>Flow</b>, where hotels manage reservations, guests and property settings; and the <b>Web & App</b> guests use to check in, check out and more, in each <b>hotel’s own brand</b>.',
       ],
       [
         'Problem',
@@ -44,7 +47,7 @@ const STORIES = {
       ],
       [
         'Impact',
-        '<b>One system</b> across Zest, Flow and Web & App, and new features like <b>Invoices</b> built straight from it.',
+        '<b>One system</b> across our internal software, the software hotels use to manage reservations, and the guest Web & App, with new features like <b>Invoices</b> built straight from it.',
       ],
     ],
     groups: [
@@ -100,7 +103,7 @@ const STORIES = {
               [
                 'Users',
                 'Hotel staff and guests',
-                'Hotel staff in Flow need <b>dense, scannable tables</b>. Guests need a <b>short mobile flow</b> in their hotel’s brand.',
+                'Hotel staff managing reservations in Flow need <b>dense, scannable tables</b>. Guests need a <b>short mobile flow</b> in their hotel’s brand.',
                 'If I only focused here: two systems to maintain.',
               ],
               [
@@ -206,12 +209,13 @@ const STORIES = {
             eyebrow: 'Result',
             title: 'Before and after',
             p: [
-              'Bookings in the old Flow, rebuilt as Reservations. <b>Details move into tabs and every action sits in one column.</b> The inbox shows the room number and a link to the reservation in its header, and settings move from two rows of tabs to one side menu.',
+              'Flow is the software hotels use to manage reservations, guests and property settings. I rebuilt its pages on the new system, and went further than the visuals: I <b>researched again how hotel teams use it</b>, and from that we <b>renamed Bookings to Reservations</b>.',
+              '<b>Details move into tabs and every action sits in one column.</b> The inbox shows the room number and a link to the reservation in its header. In Settings, I <b>redesigned the UX</b>: the horizontal sub-menu is gone, replaced by a new navigation.',
             ],
             reveals: [
               [
                 'Reservations',
-                'Bookings in the old Flow, then rebuilt with the AeroGuest Design System.',
+                'Bookings in the old Flow, renamed Reservations after new research into how hotel teams use it, then rebuilt with the AeroGuest Design System.',
                 '../../images/cases/ds-reservations-before.webp',
                 '../../images/cases/ds-reservations-after.webp',
               ],
@@ -229,7 +233,7 @@ const STORIES = {
               ],
               [
                 'Settings',
-                'Two rows of tabs became one grouped side menu.',
+                'A UX redesign: the horizontal sub-menu is gone, replaced by a new navigation.',
                 '../../images/cases/ds-settings-before.webp',
                 '../../images/cases/ds-settings-after.webp',
               ],

@@ -9,6 +9,30 @@ const nav = $('#nav');
 const navSheet = $('#nav-sheet');
 const menu = $('#nav-menu');
 addEventListener('scroll', () => nav?.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+/* Scroll progress: a thin terracotta line along the top of the menu bar shows how far
+   down the page you are (José). Pages that render their content later (cases) change
+   height, so it is re-measured when the page resizes too. */
+if (nav) {
+  nav.insertAdjacentHTML(
+    'afterbegin',
+    '<div class="nav__progress" aria-hidden="true"><i></i></div>',
+  );
+  const bar = $('.nav__progress i', nav);
+  let ticking = false;
+  const paint = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0})`;
+  };
+  const queue = () => {
+    if (!ticking) requestAnimationFrame(paint);
+    ticking = true;
+  };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  new ResizeObserver(queue).observe(document.body);
+}
 if (menu) {
   const menuOpen = () => navSheet.classList.contains('open');
   const setMenu = (open) => {

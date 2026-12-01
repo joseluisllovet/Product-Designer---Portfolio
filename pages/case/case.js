@@ -369,7 +369,6 @@ function initReveal(el) {
 
     <div class="wrap cs-body csb-body">
       <nav class="cs-toc csb-toc" aria-label="On this page">
-        <div class="csb-toc__bar" aria-hidden="true"><i></i></div>
         ${toc}
       </nav>
       <div class="csb-main">
@@ -444,20 +443,6 @@ function initReveal(el) {
       .filter(Boolean)
       .forEach((target) => spy.observe(target));
     cleanups.push(() => spy.disconnect());
-
-    // the line above the menu fills as the story is read
-    const bar = $('.csb-toc__bar');
-    {
-      const story = $('.csb-main');
-      const progress = () => {
-        const r = story.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
-        bar.style.setProperty('--p', p);
-      };
-      progress();
-      addEventListener('scroll', progress, { passive: true });
-      cleanups.push(() => removeEventListener('scroll', progress));
-    }
   }
 
   render(state());

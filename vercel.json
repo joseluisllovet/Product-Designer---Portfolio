@@ -3,6 +3,11 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/",
+      "destination": "/home/",
+      "permanent": false
+    },
+    {
       "source": "/:page(home|work|case|about|stack|contact).html",
       "destination": "/:page/",
       "permanent": true
@@ -11,6 +16,11 @@
       "source": "/:page(home|work|case|about|stack|contact)/index.html",
       "destination": "/:page/",
       "permanent": true
+    },
+    {
+      "source": "/dashboards/:path*",
+      "destination": "/work/",
+      "permanent": false
     }
   ],
   "rewrites": [
