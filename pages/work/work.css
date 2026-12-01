@@ -29,11 +29,6 @@
 .case--flip .case__media {
   order: 1;
 }
-.case__more {
-  margin-top: 12px;
-  max-width: 48ch;
-  color: var(--muted);
-}
 .case__facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

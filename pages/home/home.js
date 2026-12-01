@@ -10,6 +10,7 @@ $('#work-list').innerHTML = CASES.map(
 ).join('');
 
 /* Testimonials (shared with Work and the case studies, in components.js) */
+fitKickers();
 renderTestimonials($('#testimonials'));
 
 /* Hero greeting: Hi, Hey, Hej, Hola, Hallo, Grüezi, one every 5 s (paused while the tab is hidden) */
