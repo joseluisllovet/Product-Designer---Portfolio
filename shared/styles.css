@@ -491,9 +491,21 @@ html[data-theme='dark'] .nav__sun {
   text-transform: uppercase;
   color: var(--muted);
 }
-.case__kicker span {
+.case__kicker .kicker__year {
   margin-left: 12px;
   color: var(--ink);
+}
+/* a case's kicker: the full text on one line, a little smaller when needed (fitKickers) */
+.kicker {
+  white-space: nowrap;
+}
+.kicker--wrap {
+  white-space: normal;
+}
+/* …so a card and its text may be narrower than the kicker's full line */
+.case,
+.case__text {
+  min-width: 0;
 }
 .case__title {
   margin-top: 12px;

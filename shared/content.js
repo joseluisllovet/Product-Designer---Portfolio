@@ -7,7 +7,7 @@
 //   kicker    small line above the title: [company · role, year]
 //   sub       one line under the title
 //   role, industry, timeline   the facts on the Work page cards
-//   product   what the product is, on the Work page cards
+//   product   what the product is (not shown since José made the Work cards 15% shorter; kept for later)
 //   slides    screens carousel in the case study: [title, caption]
 //   image     optional main image: [file, alt text, width if not 2000], shown in the case header and on
 //             the Home and Work cards (until then, the grey mockup). It can end with where its device

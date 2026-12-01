@@ -29,10 +29,31 @@ const caseImage = (
 const cleanUrls = !location.pathname.includes('/pages/');
 const caseHref = (c) => (cleanUrls ? `../${c.slug}/` : `../case/index.html#id=${c.id}`);
 
+// A case's kicker: company · role, then the year, always the FULL text (José). It stays on one
+// line by getting a little smaller, down to 10 px; only if that isn't enough does it wrap
+// (fitKickers, after every render and resize).
+const kickerHTML = ([who, year], cls, sep = '') =>
+  `<p class="${cls} kicker">${who}<span class="kicker__year">${sep}${year}</span></p>`;
+function fitKickers() {
+  $$('.kicker').forEach((k) => {
+    k.style.fontSize = k.style.letterSpacing = '';
+    k.classList.remove('kicker--wrap');
+    if (k.scrollWidth <= k.clientWidth + 1) return;
+    const css = getComputedStyle(k);
+    const scale = k.clientWidth / k.scrollWidth;
+    const size = parseFloat(css.fontSize) * scale;
+    if (size < 10) return k.classList.add('kicker--wrap');
+    k.style.fontSize = `${size}px`;
+    k.style.letterSpacing = `${parseFloat(css.letterSpacing) * scale}px`;
+  });
+}
+addEventListener('resize', () => requestAnimationFrame(fitKickers));
+document.fonts?.ready.then(fitKickers);
+
 // Kicker, title and line under it, as on every case card, then its image. `extra` goes before the link.
 const caseText = (c, { heading, link, extra = '' }) => `
     <div class="case__text">
-      <p class="case__kicker">${c.kicker[0]}<span>${c.kicker[1]}</span></p>
+      ${kickerHTML(c.kicker, 'case__kicker')}
       <${heading} class="case__title">${c.title}</${heading}>
       <p class="case__sub">${c.sub}</p>${extra}
       <a class="case__link" href="${caseHref(c)}" aria-label="${link}: ${c.title}">${link} <span aria-hidden="true">→</span></a>

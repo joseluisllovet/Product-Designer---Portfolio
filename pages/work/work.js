@@ -5,7 +5,6 @@ $('#work-page').innerHTML = CASES.map(
     heading: 'h2',
     link: 'View case study',
     extra: `
-      <p class="case__more">${c.product}</p>
       <dl class="case__facts">
         <div><dt>Role</dt><dd>${c.role}</dd></div>
         <div><dt>Industry</dt><dd>${c.industry}</dd></div>
@@ -15,4 +14,5 @@ $('#work-page').innerHTML = CASES.map(
   </article>`,
 ).join('');
 
+fitKickers();
 renderTestimonials($('#testimonials'));

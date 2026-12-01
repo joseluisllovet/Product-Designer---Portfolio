@@ -340,7 +340,7 @@ function initReveal(el) {
     const storyHTML = `
     <section class="wrap csb-head">
       <a class="cs-back" href="../work/index.html"><span aria-hidden="true">←</span> All work</a>
-      <p class="label csb-kicker">${c.kicker[0]} · ${c.kicker[1]}</p>
+      ${kickerHTML(c.kicker, 'label csb-kicker', ' · ')}
       <h1 class="cs-title csb-title">${c.title}</h1>
       <p class="cs-lede">${data.lede}</p>
       <dl class="csb-facts">
@@ -423,6 +423,7 @@ function initReveal(el) {
     cleanups.forEach((stop) => stop());
     $$('#case-page .cs-carousel').forEach(initCarousel);
     renderTestimonials($('#testimonials'));
+    fitKickers();
     unfoldReasoning();
     cleanups = $$('#case-page .reveal').map(initReveal);
 
