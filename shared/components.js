@@ -123,8 +123,12 @@ const testimonialsHTML = () => `
     <div class="track">${QUOTES.map(
       (q, i) => `
       <figure class="quote">
-        <p>${q.short}</p>
-        <button class="link-u" data-quote="${i}">Read the full recommendation</button>
+        ${
+          q.short
+            ? `<p>${q.short}</p>
+        <button class="link-u" data-quote="${i}">Read the full recommendation</button>`
+            : '<p class="quote__soon">Recommendation coming soon.</p>'
+        }
         <figcaption class="who">${who(q)}</figcaption>
       </figure>`,
     ).join('')}
@@ -185,3 +189,9 @@ function initQuotePopup() {
     page.classList.add('locked');
   });
 }
+
+// Cases still being written (SOON in content.js): one small line under the case list, no link
+const soonHTML = () =>
+  SOON.map((c) => `<p class="soon"><span class="soon__tag">Coming soon</span>${c.title}</p>`).join(
+    '',
+  );

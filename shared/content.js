@@ -118,11 +118,14 @@ const CASES = [
       ['Automations', 'The workflow builder.'],
     ],
   },
-].filter((c) => !c.hidden);
+];
+// cases still being written: listed as "Coming soon" on Home and Work (see soonHTML in components.js)
+const SOON = CASES.filter((c) => c.hidden);
+CASES.splice(0, CASES.length, ...CASES.filter((c) => !c.hidden));
 
 // Testimonials: name, role, the short text on the card, the full text in the popup,
 // and an optional photo (a square black-and-white file in images/).
-// Those without text show placeholder copy until the real recommendation arrives.
+// Those without text show "Recommendation coming soon" until the real one arrives.
 const QUOTES = [
   {
     name: 'Kasper Tikær',
@@ -157,14 +160,7 @@ const QUOTES = [
       'We would like to thank José for his consistently excellent performance. We are convinced that he will continue to achieve extraordinary successes in the future.',
     ],
   },
-].map((q) => ({
-  short:
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.',
-  full: [
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
-  ],
-  ...q,
-}));
+];
 
 // Experience on the About page, newest first: [company, dates, role, description,
 // optional link shown under it: [text, href]].

@@ -569,6 +569,30 @@ html[data-theme='dark'] .nav__sun {
 .case__media .mock-browser {
   width: 84%;
 }
+/* a case still being written, under the case list (Home, Work) */
+.soon {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 16px 20px;
+  border: 1px dashed var(--btn-line);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  color: var(--muted);
+}
+.soon__tag {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+.quote .quote__soon {
+  color: var(--muted);
+  font-style: italic;
+}
 /* Carousel (testimonials on Home, screens in a case study) */
 .track {
   --edge: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));

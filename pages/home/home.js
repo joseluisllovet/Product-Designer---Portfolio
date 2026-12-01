@@ -3,11 +3,12 @@
 const html = document.documentElement;
 
 /* Selected work: the first case large, the rest as small cards */
-$('#work-list').innerHTML = CASES.map(
-  (c, i) => `
+$('#work-list').innerHTML =
+  CASES.map(
+    (c, i) => `
   <article class="case${i === 0 ? ' case--feature' : ''}">${caseText(c, { heading: 'h3', link: 'View case' })}
   </article>`,
-).join('');
+  ).join('') + soonHTML();
 
 /* Testimonials (shared with Work and the case studies, in components.js) */
 fitKickers();

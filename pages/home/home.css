@@ -181,7 +181,7 @@
 }
 /* with only two small cards (a case is hidden), they share the row in two columns */
 @media (min-width: 861px) {
-  .work:has(> .case:nth-child(3):last-child) {
+  .work:not(:has(> .case:nth-child(4))) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

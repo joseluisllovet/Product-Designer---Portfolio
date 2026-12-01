@@ -1,6 +1,7 @@
 // Work page: every case as a large card (image side alternating) with its facts, then the testimonials.
-$('#work-page').innerHTML = CASES.map(
-  (c, i) => `
+$('#work-page').innerHTML =
+  CASES.map(
+    (c, i) => `
   <article class="case case--feature case--big${i % 2 ? ' case--flip' : ''}">${caseText(c, {
     heading: 'h2',
     link: 'View case study',
@@ -12,7 +13,7 @@ $('#work-page').innerHTML = CASES.map(
       </dl>`,
   })}
   </article>`,
-).join('');
+  ).join('') + soonHTML();
 
 fitKickers();
 renderTestimonials($('#testimonials'));
