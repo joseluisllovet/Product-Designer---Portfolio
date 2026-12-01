@@ -15,7 +15,7 @@
 .ab-hero__title {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(40px, 5.6vw, 76px);
+  font-size: clamp(35px, 4.9vw, 67px);
   line-height: 1.02;
   letter-spacing: -0.035em;
   max-width: 14ch;
@@ -99,7 +99,7 @@
 .uc__title {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(44px, 6.4vw, 88px);
+  font-size: clamp(39px, 5.6vw, 77px);
   line-height: 1;
   letter-spacing: -0.035em;
 }
@@ -129,7 +129,7 @@
 .uc__pct {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 40px;
+  font-size: 35px;
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--ink);
@@ -199,7 +199,7 @@
 .nf__title {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(40px, 6vw, 80px);
+  font-size: clamp(35px, 5.3vw, 70px);
   line-height: 1.02;
   letter-spacing: -0.035em;
   max-width: 14ch;

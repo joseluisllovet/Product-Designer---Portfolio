@@ -80,7 +80,7 @@
   gap: 10px;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 24px;
+  font-size: 21px;
   line-height: 1.2;
   letter-spacing: -0.016em;
 }
@@ -154,7 +154,7 @@
 .ab-approach h3 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 24px;
+  font-size: 21px;
   line-height: 1.2;
   letter-spacing: -0.016em;
 }
@@ -188,7 +188,7 @@
 }
 /* Beyond work */
 .ab-beyond {
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.6;
   color: var(--body);
   max-width: 56ch;
@@ -216,7 +216,7 @@
 }
 /* AI */
 .ab-ai__intro {
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.6;
   color: var(--body);
   max-width: 56ch;

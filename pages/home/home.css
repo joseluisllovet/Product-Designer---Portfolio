@@ -12,11 +12,11 @@
 }
 .hero .lede {
   max-width: 62ch;
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.55;
 }
 .hero .display {
-  font-size: clamp(40px, 6.2vw, 88px);
+  font-size: clamp(35px, 5.5vw, 77px);
 }
 .hero__now {
   color: var(--brand);
@@ -160,7 +160,7 @@
 .stat__n {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(26px, 2.6vw, 34px);
+  font-size: clamp(23px, 2.3vw, 30px);
   letter-spacing: -0.02em;
   line-height: 1.1;
   color: var(--ink);
@@ -189,7 +189,7 @@
   display: none;
 }
 .case:not(.case--feature) .case__title {
-  font-size: clamp(24px, 2.4vw, 32px);
+  font-size: clamp(21px, 2.1vw, 28px);
   max-width: 20ch;
 }
 @media (hover: hover) {
@@ -239,7 +239,7 @@
   position: relative;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(36px, 5vw, 56px);
+  font-size: clamp(32px, 4.4vw, 49px);
   letter-spacing: -0.02em;
   color: var(--ink);
   transform-origin: 0 0;

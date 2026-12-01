@@ -27,7 +27,7 @@
   display: inline-block;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(30px, 9.2vw, 104px);
+  font-size: clamp(26px, 8.1vw, 92px);
   line-height: 1.05;
   letter-spacing: -0.035em;
   color: var(--ink);
