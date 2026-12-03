@@ -131,6 +131,14 @@ const QUOTES = [
     name: 'Kasper Tikær',
     role: 'Head of Design, AeroGuest',
     photo: '../../images/kasper-tikaer.jpg',
+    short:
+      'José took full responsibility for bringing our design system to completion. […] On top of the UI work, he has shown a real interest in UX research. José wants to understand how people actually use what we build, and he brings that understanding back into his designs.',
+    full: [
+      'José took full responsibility for bringing our design system to completion. He drove the work, handled the input from the rest of the team, and made sure it ended up as something complete that the rest of us can actually use.',
+      'He then applied that same design system in the team’s redesign of our client-facing GMS, and played an important part in making sure it held up in practice.',
+      'On top of the UI work, he has shown a real interest in UX research. José wants to understand how people actually use what we build, and he brings that understanding back into his designs. It has made his design decisions better grounded, and it gives him a broader skill set than the visual side alone.',
+      'As a colleague, José is hard-working, dedicated and easy-going. I can warmly recommend José.',
+    ],
   },
   {
     name: 'Mikkel Køster',
