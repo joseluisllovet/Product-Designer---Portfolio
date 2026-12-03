@@ -828,6 +828,18 @@ dialog.closing::backdrop {
   padding: clamp(28px, 4vw, 44px);
   margin: auto;
 }
+/* Never taller than the screen: the text scrolls inside, the close button stays put */
+.modal[open] {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100svh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+#modal-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 .modal__close {
   position: absolute;
   top: 16px;
