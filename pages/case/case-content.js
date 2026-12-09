@@ -12,7 +12,18 @@
 // image [file, alt text] (a screenshot under the text), shots [[file, alt text, title, caption]]
 // (several screenshots, one under the other, each with a caption), phones [[file, alt text, title,
 // caption]] (phone screens side by side, numbered), tags [[name, line]] (standout
-// names in big type, like the regulations a product covers).
+// names in big type, like the regulations a product covers), skills [name] (pills next to the
+// section title, as in José's presentation: the skill that section shows; names from SKILLS).
+// The skills, with the line each one stands for (José's presentation, "What I want to show you").
+// The line shows as a tooltip on the pill.
+const SKILLS = {
+  Framing: 'How I frame and break down ambiguous problems',
+  'Assumptions & risks': 'How I spot assumptions and risks early',
+  'Competing needs': 'How I balance user, business and technical needs',
+  'Trade-offs': 'Why I chose one path over the others',
+  'Systems thinking': 'How I think in systems, not just screens',
+  Ambiguity: 'How I move forward without a clear right answer',
+};
 const STORIES = {
   'aeroguest-ds': {
     read: '9 min',
@@ -56,6 +67,7 @@ const STORIES = {
         sections: [
           {
             id: 'problem',
+            skills: ['Framing'],
             eyebrow: 'Business problem',
             title: 'Three products, no source of truth',
             p: [
@@ -70,6 +82,7 @@ const STORIES = {
           },
           {
             id: 'assumptions',
+            skills: ['Assumptions & risks'],
             eyebrow: 'Assumptions & risks',
             title: 'What had to be true',
             table: {
@@ -97,6 +110,7 @@ const STORIES = {
         sections: [
           {
             id: 'tensions',
+            skills: ['Competing needs'],
             eyebrow: 'Competing needs',
             title: 'Three sets of needs, pulling apart',
             cards: [
@@ -122,6 +136,7 @@ const STORIES = {
           },
           {
             id: 'build-our-own',
+            skills: ['Trade-offs', 'Ambiguity'],
             decision: true,
             title: 'Build our own, token-first',
             quote: 'The slowest start, because it stays cheap to maintain and fast to scale.',
@@ -163,6 +178,7 @@ const STORIES = {
           },
           {
             id: 'tokens',
+            skills: ['Systems thinking'],
             decision: true,
             title: 'Two layers of tokens',
             quote: 'Values can change without touching a single component.',
@@ -173,6 +189,7 @@ const STORIES = {
           },
           {
             id: 'states',
+            skills: ['Systems thinking'],
             decision: true,
             title: 'Every state, designed once',
             quote: 'Default, hover, focus, loading and disabled, for every component and size.',
@@ -190,6 +207,7 @@ const STORIES = {
           },
           {
             id: 'edge-cases',
+            skills: ['Systems thinking'],
             decision: true,
             title: 'Design for when things go wrong',
             quote:
@@ -206,6 +224,7 @@ const STORIES = {
         sections: [
           {
             id: 'before-after',
+            skills: ['Systems thinking'],
             eyebrow: 'Result',
             title: 'Before and after',
             p: [
@@ -241,6 +260,7 @@ const STORIES = {
           },
           {
             id: 'invoices',
+            skills: ['Systems thinking'],
             eyebrow: 'New feature',
             title: 'Invoices, built from the system',
             p: [
@@ -390,6 +410,7 @@ const STORIES = {
         sections: [
           {
             id: 'problem',
+            skills: ['Framing'],
             eyebrow: 'Business problem',
             title: 'Two groups, two problems',
             p: [
@@ -409,6 +430,7 @@ const STORIES = {
           },
           {
             id: 'research',
+            skills: ['Framing', 'Assumptions & risks'],
             eyebrow: 'Research',
             title: 'Research came first',
             p: [
@@ -426,6 +448,7 @@ const STORIES = {
           },
           {
             id: 'assumptions',
+            skills: ['Assumptions & risks'],
             eyebrow: 'Assumptions & risks',
             title: 'What I assumed, and what guests said',
             p: ['The interviews <b>disproved every one of my starting assumptions</b>.'],
@@ -457,6 +480,7 @@ const STORIES = {
           },
           {
             id: 'risk',
+            skills: ['Assumptions & risks'],
             eyebrow: 'Biggest risk',
             title: 'The wrong booking',
             p: [
@@ -470,6 +494,7 @@ const STORIES = {
         sections: [
           {
             id: 'details',
+            skills: ['Competing needs'],
             decision: true,
             title: 'Ask for what guests already have',
             quote: 'Easy details match too many bookings. Unique ones are hard to find.',
@@ -499,6 +524,7 @@ const STORIES = {
           },
           {
             id: 'progressive',
+            skills: ['Trade-offs', 'Ambiguity'],
             decision: true,
             title: 'Ask for more only when needed',
             quote: 'Low friction for most guests, and a safe way out when the match isn’t certain.',
@@ -559,6 +585,7 @@ const STORIES = {
           },
           {
             id: 'way-out',
+            skills: ['Systems thinking'],
             decision: true,
             title: 'Always a way out',
             quote: 'Every dead end leads to the desk, with a code.',
@@ -574,6 +601,7 @@ const STORIES = {
         sections: [
           {
             id: 'flow',
+            skills: ['Systems thinking'],
             eyebrow: 'Final product',
             title: 'The finished flow',
             p: ['Each hotel applies its brand to the <b>same four screens</b>.'],
@@ -606,6 +634,7 @@ const STORIES = {
           },
           {
             id: 'paths',
+            skills: ['Systems thinking'],
             eyebrow: 'Prototype',
             title: 'Both paths, prototyped',
             p: [
@@ -632,6 +661,7 @@ const STORIES = {
           },
           {
             id: 'result',
+            skills: ['Ambiguity'],
             eyebrow: 'Result',
             title: 'Guests find their booking with what they already know',
             p: [
@@ -715,6 +745,7 @@ const STORIES = {
           },
           {
             id: 'problem',
+            skills: ['Framing'],
             eyebrow: 'Business problem',
             title: 'One platform, many ways to do the same thing',
             p: [
@@ -725,6 +756,7 @@ const STORIES = {
           },
           {
             id: 'challenge',
+            skills: ['Competing needs'],
             eyebrow: 'The challenge',
             title: 'Why it was hard',
             p: ['Six things made this more than a clean-up:'],
@@ -784,6 +816,7 @@ const STORIES = {
         sections: [
           {
             id: 'approach',
+            skills: ['Systems thinking'],
             eyebrow: 'The approach',
             title: 'Real flows first, then the system',
             p: [
@@ -806,6 +839,7 @@ const STORIES = {
           },
           {
             id: 'token-layers',
+            skills: ['Systems thinking'],
             decision: true,
             title: 'Three layers of tokens',
             quote: 'Change a value once, and every component that uses it follows.',
@@ -833,6 +867,7 @@ const STORIES = {
           },
           {
             id: 'library',
+            skills: ['Systems thinking'],
             decision: true,
             title: 'A library of 20 components',
             quote:
@@ -877,6 +912,7 @@ const STORIES = {
           },
           {
             id: 'engineering',
+            skills: ['Competing needs'],
             decision: true,
             title: 'Shape it with engineering',
             quote: 'A system only counts once it is built as designed.',
@@ -925,6 +961,7 @@ const STORIES = {
           },
           {
             id: 'redesign',
+            skills: ['Systems thinking'],
             eyebrow: 'Result',
             title: 'The platform, rebuilt on the system',
             p: [

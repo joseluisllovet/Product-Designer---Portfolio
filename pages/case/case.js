@@ -175,6 +175,16 @@ function initReveal(el) {
     const pairs = (rows) => rows.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
     const rowsHTML = (rows) => `<dl class="cs-rows">${pairs(rows)}</dl>`;
     // standout names (e.g. the regulations a product covers): [name, one line]
+    // skill pills, as in José's presentation: each section is tagged with the skill it shows
+    const skillsHTML = (s) =>
+      s.skills
+        ? `<ul class="cs-skills" aria-label="Skills this shows">${s.skills
+            .map((k) => `<li title="${SKILLS[k] || ''}">${k}</li>`)
+            .join('')}</ul>`
+        : '';
+    // a heading with its skill pills on the right (they wrap under it on narrow screens)
+    const withSkills = (s, heading) =>
+      s.skills ? `<div class="cs-skillrow">${heading}${skillsHTML(s)}</div>` : heading;
     const tagsHTML = (tags) =>
       `<ul class="cs-tags">${tags.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join('')}</ul>`;
     const tableHTML = ({ head, rows }) => `
@@ -247,7 +257,7 @@ function initReveal(el) {
       const eyebrow = s.decision ? `Decision ${num(s)} of ${pad2(decisions.length)}` : s.eyebrow;
       return `
       <section class="cs-section" id="${s.id}">
-        <p class="label cs-section__eyebrow">${eyebrow}</p>
+        ${withSkills(s, `<p class="label cs-section__eyebrow">${eyebrow}</p>`)}
         <h2 class="cs-section__title">${s.title}</h2>
         ${s.pending ? `<p class="pending">${s.pending}</p>` : ''}
         ${s.decision && s.quote ? `<p class="cs-quote">${s.quote}</p>` : ''}
@@ -283,7 +293,7 @@ function initReveal(el) {
       ].join('');
       return `
       <article class="csb-card" id="${s.id}">
-        <h3 class="csb-card__t">${s.title}</h3>
+        ${withSkills(s, `<h3 class="csb-card__t">${s.title}</h3>`)}
         ${s.pending ? `<p class="pending">${s.pending}</p>` : ''}
         ${first ? `<p>${first}</p>` : ''}
         ${more.trim() ? `<div class="csb-card__more">${more}</div>` : ''}
@@ -301,7 +311,7 @@ function initReveal(el) {
       <li class="csb-step" id="${s.id}">
         <span class="csb-step__n">${num(s)}</span>
         <div>
-          <h3 class="csb-step__t">${s.title}</h3>
+          ${withSkills(s, `<h3 class="csb-step__t">${s.title}</h3>`)}
           ${s.quote ? `<p class="csb-step__q">${s.quote}</p>` : ''}
           ${
             s.duel
