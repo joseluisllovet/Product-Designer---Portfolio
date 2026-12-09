@@ -426,6 +426,7 @@ const STORIES = {
             title: 'A way in for every guest',
             p: [
               'Give every guest a way into check-in, <b>without asking for details they don’t have</b>, or wouldn’t share in a shared lobby.',
+              'The target: <b>a guest finds their reservation in under 30 seconds</b>.',
             ],
           },
           {
