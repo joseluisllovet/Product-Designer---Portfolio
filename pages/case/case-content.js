@@ -885,7 +885,8 @@ const STORIES = {
             title: 'Ask the right questions, then ask as many people as I could',
             p: [
               'First I planned the research: <b>which questions to ask, and how to open them</b>, to understand guests as well as I could, learn as much as possible from every conversation and find the solution that fit them best.',
-              'Then I wrote the questions, <b>for guests and for hotel staff</b>. None of them were closed questions. Alongside the research, a <b>competitive audit</b> of how other products let guests find their booking fed the strategies in week 2.',
+              'Then I wrote the questions, <b>for guests and for hotel staff</b>. None of them were closed questions.',
+              'In the same week I ran a <b>competitive audit</b>, to see <b>how other companies were trying to solve the same problem</b>: how their products let guests find their own booking. It fed the strategies in week 2.',
             ],
             steps: [
               ['Plan', 'What I needed to learn about guests, and the best way to find it out.', ''],
@@ -898,6 +899,11 @@ const STORIES = {
               [
                 'Ask',
                 'Then as many interviews as I could get: 12 guests, plus meetings with hotel staff.',
+                '',
+              ],
+              [
+                'Compare',
+                'A competitive audit: how other companies tried to solve the same problem.',
                 '',
               ],
             ],
