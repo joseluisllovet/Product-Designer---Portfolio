@@ -565,7 +565,7 @@ const STORIES = {
       ['Company', 'AeroGuest · Guest experience'],
       ['Role', 'Product Designer & UX Researcher'],
       ['Method', 'Shape Up'],
-      ['Timeline', '6 weeks, 2026: 3 design, 3 build'],
+      ['Timeline', '<span class="rn">6 weeks, 2026: 3 design, 3 build</span>'],
       ['Deliverable', 'Concept brief and annotated flows'],
     ],
     stats: [
@@ -585,7 +585,7 @@ const STORIES = {
       ],
       [
         'What I did',
-        'I interviewed <b>12 guests</b> and hotel staff, then designed a flow that finds a booking with <b>details guests already know</b>, in my 3 design weeks of a 6-week Shape Up project.',
+        'I interviewed <b>12 guests</b> and hotel staff, then designed a flow that finds a booking with <b>details guests already know</b>, <span class="rn">in my 3 design weeks of a 6-week Shape Up project</span>.',
       ],
       [
         'Impact',
@@ -623,7 +623,7 @@ const STORIES = {
             eyebrow: 'Research',
             title: 'Research came first',
             p: [
-              'Research was the <b>first of four phases</b> in my 3 weeks of design (more in The process). These were the questions, and where the answers came from:',
+              '<span class="rn">The research ran in week 1 of my 3 weeks of design (week by week in The process). These were the questions, and where the answers came from:</span>',
             ],
             rows: [
               [
@@ -788,36 +788,53 @@ const STORIES = {
       {
         label: 'The process',
         title: 'Three weeks to shape it, three weeks to build it.',
-        lede: 'The project ran for 6 weeks with Shape Up. The first 3 were mine, for research and design. In the last 3, the developers built what I handed over.',
+        lede: 'The project ran for 6 weeks with Shape Up. The first 3 were for research and design, with the developers involved from day one. In the last 3, the developers built it.',
         sections: [
           {
             id: 'at-a-glance',
             eyebrow: 'At a glance',
             title: 'Six weeks, in two halves',
             p: [
-              'Design and development <b>didn’t overlap</b>: the developers started once the flow was shaped and tested, so they built from a finished picture.',
+              'The developers were part of it <b>before the first interview</b>: they set the limits at the start, and checked the design while it was still being made. They started building in week 4.',
             ],
             table: {
-              head: ['Weeks', 'Who', 'What happened', 'What came out of it'],
+              head: ['When', 'Who', 'What happened', 'What came out of it'],
               rows: [
                 [
-                  '<b>1–3</b>',
-                  'Me, with guests and hotel staff',
-                  'Research, shaping, sketching the flow, building and testing a prototype',
+                  '<b>Before&nbsp;week&nbsp;1</b>',
+                  'Development and product teams',
+                  'Meetings on the back-end’s limits and how to approach the problem within them',
+                  'The no-gos: what we couldn’t do',
+                ],
+                [
+                  '<b>Week 1</b>',
+                  'Guests and hotel staff',
+                  'Planning the questions, testing them, then interviews and meetings',
+                  '12 guest interviews, staff meetings and a competitive audit',
+                ],
+                [
+                  '<b>Week 2</b>',
+                  'Us',
+                  'Processing everything we heard and building the strategies',
+                  'The strategy, and the idea of a link',
+                ],
+                [
+                  '<b>Week 3</b>',
+                  'Us, with the developers',
+                  'Designing and testing the flow, and checking it could be built in 3 weeks',
                   'A concept brief and annotated flows',
                 ],
                 [
-                  '<b>4–6</b>',
+                  '<b>Weeks&nbsp;4–6</b>',
                   'The developers',
                   'Building the flow from the brief and the annotated flows',
-                  'The working check-in flow',
+                  'The check-in flow',
                 ],
               ],
             },
           },
           {
             id: 'shape-up',
-            skills: ['Trade-offs'],
             eyebrow: 'The method',
             title: 'What Shape Up is',
             quote: 'Time is fixed. Scope is what gives.',
@@ -848,30 +865,61 @@ const STORIES = {
             ],
           },
           {
-            id: 'design-weeks',
-            skills: ['Framing'],
-            eyebrow: 'Weeks 1–3',
-            title: 'My three weeks: from research to a tested flow',
+            id: 'kickoff',
+            skills: ['Assumptions & risks'],
+            eyebrow: 'Before week 1',
+            title: 'Start with the limits',
             p: [
-              'My half followed four phases. Each one <b>narrowed the problem</b> before the next began, so nothing reached the developers as an open question.',
+              'Before writing a single question, we met the <b>development and product teams</b>. We needed to know what our <b>back-end</b> could and couldn’t do, and how to approach the problem within those limits.',
+              'Those meetings gave us the <b>no-gos</b>: the paths we couldn’t take. Every idea after that started inside them.',
+            ],
+          },
+          {
+            id: 'week-1',
+            skills: ['Framing'],
+            eyebrow: 'Week 1',
+            title: 'Ask the right questions, then ask as many people as we could',
+            p: [
+              'First we planned the research: <b>which questions to ask, and how to open them</b>, to understand guests as well as we could, learn as much as possible from every conversation and find the solution that fit them best.',
+              'Then we wrote the questions, <b>for guests and for hotel staff</b>. None of them were closed questions. Alongside the research, a <b>competitive audit</b> of how other products let guests find their booking fed the strategies in week 2.',
             ],
             steps: [
               [
-                'Research',
-                '12 guest interviews, hotel staff interviews and a competitive audit. Every starting assumption was disproved.',
+                'Plan',
+                'What we needed to learn about guests, and the best way to find it out.',
                 '',
               ],
               [
-                'Shaping',
-                'The rough solution and its boundaries: ask for details guests already have, never show one guest another guest’s booking, and no passport or card scans.',
+                'Write',
+                'Questions for guests, and open questions for hotel staff, who we met more than we interviewed.',
                 '',
               ],
+              ['Try', 'We tested the questions first, and saw that they worked.', ''],
               [
-                'Sketch the flow',
-                'Two paths from the same link, the lobby and the room, each with a fallback and a way to the desk.',
+                'Ask',
+                'Then as many interviews as we could get: 12 guests, plus meetings with hotel staff.',
                 '',
               ],
-              ['Build and test', 'A prototype of both paths, tested before the hand-off.', ''],
+            ],
+          },
+          {
+            id: 'week-2',
+            skills: ['Competing needs'],
+            eyebrow: 'Week 2',
+            title: 'From what we heard to a strategy',
+            p: [
+              'Week 2 went into <b>processing everything we heard</b> in the interviews: pulling out the most interesting findings, and <b>setting aside the points other studies didn’t back up</b>.',
+              'With that, we built the <b>different strategies</b> (see Key decisions), based on the competitive audit and on the back-end’s limits we already knew. That’s where the shape of the solution came from: <b>one link</b> guests open on their own, from the lobby or the room.',
+            ],
+          },
+          {
+            id: 'week-3',
+            skills: ['Trade-offs'],
+            eyebrow: 'Week 3',
+            title: 'Design, test, and check it fits in three weeks',
+            p: [
+              'In week 3 we <b>designed the flow, tested it</b> and kept talking to the developers.',
+              'While we were still designing, not at the end, we met the developers to check one thing: <b>could they build it in 3 weeks?</b> This time they could. If they couldn’t, we would have <b>simplified the flow further</b> to fit the time, not moved the deadline.',
             ],
           },
           {
@@ -897,7 +945,7 @@ const STORIES = {
               ],
               [
                 'Fixed time',
-                'Three weeks to build. In Shape Up, <b>scope fits the time</b>, never the other way round.',
+                'Three weeks to build, a size the developers had already confirmed in week 3.',
               ],
             ],
           },
@@ -973,7 +1021,7 @@ const STORIES = {
             title: 'Guests find their booking with what they already know',
             p: [
               '<b>Guests type two details they already know</b>, and the flow finds their booking in the PMS. The reservation number is rarely needed.',
-              'Delivered <b>within my 3 weeks</b>: a concept brief and annotated flows, which the developers built in the last 3.',
+              'Delivered <b>within my 3 weeks</b>: a concept brief and annotated flows<span class="rn">, which the developers built in the last 3</span>.',
               'A side finding, fixed: guests from outside Europe couldn’t get SMS, so <b>we enabled SMS over Wi-Fi</b>.',
             ],
           },

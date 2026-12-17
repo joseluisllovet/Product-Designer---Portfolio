@@ -1126,8 +1126,11 @@ html[data-theme='dark'] .cs-more__mark {
   aspect-ratio: 3 / 2;
   background: transparent;
 }
-/* REVIEW ONLY (remove before merging to main): new text, underlined in sky blue for José */
-.review-new :is(p, h2, h3, b, td, th, dt, dd, li, a) {
+/* REVIEW ONLY (remove before merging to main, with every .rn span in case-content.js): new text,
+   underlined in sky blue for José */
+.review-new :is(p, h2, h3, b, td, th, dt, dd, li, a),
+.rn,
+.rn b {
   text-decoration: underline;
   text-decoration-color: #5ec8f2;
   text-decoration-thickness: 2px;
