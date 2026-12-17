@@ -223,7 +223,7 @@ const STORIES = {
         label: 'The process',
         title:
           'Listen first, design the whole system, then build it page by page with engineering.',
-        lede: 'It was my first big project at AeroGuest, and it started in my first week, before I knew the product well. So I didn’t start in Figma. I started by asking what could change.',
+        lede: 'It was my first big project at AeroGuest. I spent my first month finding my feet and seeing how everything worked, so I didn’t start in Figma. I started by asking what could change.',
         sections: [
           {
             id: 'at-a-glance',
@@ -275,7 +275,7 @@ const STORIES = {
             title: 'Find the limits before drawing anything',
             quote: 'A design system engineering can’t build is just a Figma file.',
             p: [
-              'I joined and started on the system <b>the same week</b>. Before designing a single component, I needed to know <b>how far we could go</b>.',
+              'My <b>first month</b> went into understanding the product and how the team worked. Before designing a single component, I needed to know <b>how far we could go</b>.',
               'I met the designers and the product manager first, to understand the product. Once I did, I sat down with the <b>front-end and back-end developers</b>: they knew what the code, the data and the processes would allow.',
             ],
             rows: [
