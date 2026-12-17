@@ -565,7 +565,7 @@ const STORIES = {
       ['Company', 'AeroGuest · Guest experience'],
       ['Role', 'Product Designer & UX Researcher'],
       ['Method', 'Shape Up'],
-      ['Timeline', '3 weeks, 2026'],
+      ['Timeline', '6 weeks, 2026: 3 design, 3 build'],
       ['Deliverable', 'Concept brief and annotated flows'],
     ],
     stats: [
@@ -585,7 +585,7 @@ const STORIES = {
       ],
       [
         'What I did',
-        'I interviewed <b>12 guests</b> and hotel staff, then designed a flow that finds a booking with <b>details guests already know</b>, in a 3-week Shape Up cycle.',
+        'I interviewed <b>12 guests</b> and hotel staff, then designed a flow that finds a booking with <b>details guests already know</b>, in my 3 design weeks of a 6-week Shape Up project.',
       ],
       [
         'Impact',
@@ -623,7 +623,7 @@ const STORIES = {
             eyebrow: 'Research',
             title: 'Research came first',
             p: [
-              'Shape Up gave me <b>a fixed time, 3 weeks, and a flexible scope</b>, in four phases: research, shaping, sketching the flow, then building and testing.',
+              'Research was the <b>first of four phases</b> in my 3 weeks of design (more in The process). These were the questions, and where the answers came from:',
             ],
             rows: [
               [
@@ -786,6 +786,124 @@ const STORIES = {
         ],
       },
       {
+        label: 'The process',
+        title: 'Three weeks to shape it, three weeks to build it.',
+        lede: 'The project ran for 6 weeks with Shape Up. The first 3 were mine, for research and design. In the last 3, the developers built what I handed over.',
+        sections: [
+          {
+            id: 'at-a-glance',
+            eyebrow: 'At a glance',
+            title: 'Six weeks, in two halves',
+            p: [
+              'Design and development <b>didn’t overlap</b>: the developers started once the flow was shaped and tested, so they built from a finished picture.',
+            ],
+            table: {
+              head: ['Weeks', 'Who', 'What happened', 'What came out of it'],
+              rows: [
+                [
+                  '<b>1–3</b>',
+                  'Me, with guests and hotel staff',
+                  'Research, shaping, sketching the flow, building and testing a prototype',
+                  'A concept brief and annotated flows',
+                ],
+                [
+                  '<b>4–6</b>',
+                  'The developers',
+                  'Building the flow from the brief and the annotated flows',
+                  'The working check-in flow',
+                ],
+              ],
+            },
+          },
+          {
+            id: 'shape-up',
+            skills: ['Trade-offs'],
+            eyebrow: 'The method',
+            title: 'What Shape Up is',
+            quote: 'Time is fixed. Scope is what gives.',
+            p: [
+              'Shape Up is a way of building products that came out of Basecamp. Instead of estimating how long something will take, the team decides <b>how much time the problem is worth</b>, and works inside that.',
+            ],
+            rows: [
+              [
+                'Appetite',
+                'A <b>fixed amount of time</b> for a problem, set up front, instead of an estimate that keeps growing.',
+              ],
+              [
+                'Shaping',
+                'Before anything is built, the work is <b>shaped</b>: a rough solution, clear enough to build, loose enough to leave room for decisions.',
+              ],
+              [
+                'Boundaries',
+                'What the solution covers, and the <b>no-gos</b>: what it deliberately won’t do.',
+              ],
+              [
+                'Rabbit holes',
+                'The risky parts that could eat the time, <b>spotted and solved early</b>.',
+              ],
+              [
+                'Building',
+                'The team builds within the fixed time. If something has to give, <b>scope is cut, the deadline isn’t moved</b>.',
+              ],
+            ],
+          },
+          {
+            id: 'design-weeks',
+            skills: ['Framing'],
+            eyebrow: 'Weeks 1–3',
+            title: 'My three weeks: from research to a tested flow',
+            p: [
+              'My half followed four phases. Each one <b>narrowed the problem</b> before the next began, so nothing reached the developers as an open question.',
+            ],
+            steps: [
+              [
+                'Research',
+                '12 guest interviews, hotel staff interviews and a competitive audit. Every starting assumption was disproved.',
+                '',
+              ],
+              [
+                'Shaping',
+                'The rough solution and its boundaries: ask for details guests already have, never show one guest another guest’s booking, and no passport or card scans.',
+                '',
+              ],
+              [
+                'Sketch the flow',
+                'Two paths from the same link, the lobby and the room, each with a fallback and a way to the desk.',
+                '',
+              ],
+              ['Build and test', 'A prototype of both paths, tested before the hand-off.', ''],
+            ],
+          },
+          {
+            id: 'handoff',
+            eyebrow: 'Weeks 4–6',
+            title: 'Handed over to the developers',
+            p: [
+              'At the end of week 3, the developers got <b>a concept brief and annotated flows</b>, and built the flow in the last 3 weeks.',
+              'They started from a <b>shaped problem, not a blank page</b>:',
+            ],
+            rows: [
+              [
+                'Concept brief',
+                'The problem, the goal and the boundaries: <b>what to build, and what not to</b>.',
+              ],
+              [
+                'Annotated flows',
+                'Both paths, every screen, and <b>what happens when there’s no match</b>.',
+              ],
+              [
+                'Matching logic',
+                'Last name and check-out date first, <b>more only when the match is ambiguous</b>, and the desk handoff code as the last step.',
+              ],
+              [
+                'Fixed time',
+                'Three weeks to build. In Shape Up, <b>scope fits the time</b>, never the other way round.',
+              ],
+            ],
+          },
+        ],
+      },
+      {
         label: 'Results',
         sections: [
           {
@@ -855,7 +973,7 @@ const STORIES = {
             title: 'Guests find their booking with what they already know',
             p: [
               '<b>Guests type two details they already know</b>, and the flow finds their booking in the PMS. The reservation number is rarely needed.',
-              'Delivered <b>within the 3-week cycle</b>: a concept brief and annotated flows.',
+              'Delivered <b>within my 3 weeks</b>: a concept brief and annotated flows, which the developers built in the last 3.',
               'A side finding, fixed: guests from outside Europe couldn’t get SMS, so <b>we enabled SMS over Wi-Fi</b>.',
             ],
           },
