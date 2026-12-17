@@ -588,7 +588,7 @@ const STORIES = {
       ],
       [
         'What I did',
-        'I interviewed <b>12 guests</b> and hotel staff, then designed a flow that finds a booking with <b>details guests already know</b>, <span class="rn">in my 3 design weeks of a 6-week Shape Up project</span>.',
+        'I interviewed <b>12 guests</b> and hotel staff, then designed a flow that finds a booking with <b>details guests already know</b>, in my 3 design weeks of a 6-week Shape Up project.',
       ],
       [
         'Impact',
@@ -626,7 +626,7 @@ const STORIES = {
             eyebrow: 'Research',
             title: 'Research came first',
             p: [
-              '<span class="rn">The research ran in week 1 of my 3 weeks of design (week by week in The process). These were the questions, and where the answers came from:</span>',
+              'The research ran in week 1 of my 3 weeks of design (week by week in The process). These were the questions, and where the answers came from:',
             ],
             rows: [
               [
@@ -790,7 +790,6 @@ const STORIES = {
       },
       {
         label: 'The process',
-        review: true,
         title: 'Three weeks to shape it, three weeks to build it.',
         lede: 'The whole project ran for 6 weeks with Shape Up. My part was the first 3: research and design, with the developers involved from day one. In the last 3, the developers built it.',
         sections: [
@@ -1027,8 +1026,8 @@ const STORIES = {
             title: 'Guests find their booking with what they already know',
             p: [
               '<b>Guests type two details they already know</b>, and the flow finds their booking in the PMS. The reservation number is rarely needed.',
-              'Delivered <b>within my 3 weeks</b>: a concept brief and annotated flows<span class="rn">, which the developers built in the last 3</span>.',
-              'A side finding, fixed: guests from outside Europe couldn’t get SMS, <span class="rn">so <b>SMS over Wi-Fi was enabled</b></span>.',
+              'Delivered <b>within my 3 weeks</b>: a concept brief and annotated flows, which the developers built in the last 3.',
+              'A side finding, fixed: guests from outside Europe couldn’t get SMS, so <b>SMS over Wi-Fi was enabled</b>.',
             ],
           },
           {
