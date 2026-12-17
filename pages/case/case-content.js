@@ -37,7 +37,7 @@ const STORIES = {
     stats: [
       [
         '3',
-        'products on one system: our internal software, the hotels’ software and the guest app',
+        'products on one system: AeroGuest’s internal software, the hotels’ software and the guest app',
       ],
       ['6 mo', 'from the first token to a complete library'],
       ['Faster', 'implementation: engineering builds from shared tokens and components'],
@@ -46,7 +46,7 @@ const STORIES = {
     short: [
       [
         'Context',
-        'AeroGuest runs on <b>three products</b>: <b>Zest</b>, our internal software to manage the hotels; <b>Flow</b>, where hotels manage reservations, guests and property settings; and the <b>Web & App</b> guests use to check in, check out and more, in each <b>hotel’s own brand</b>.',
+        'AeroGuest runs on <b>three products</b>: <b>Zest</b>, AeroGuest’s internal software to manage the hotels; <b>Flow</b>, where hotels manage reservations, guests and property settings; and the <b>Web & App</b> guests use to check in, check out and more, in each <b>hotel’s own brand</b>.',
       ],
       [
         'Problem',
@@ -58,7 +58,7 @@ const STORIES = {
       ],
       [
         'Impact',
-        '<b>One system</b> across our internal software, the software hotels use to manage reservations, and the guest Web & App, with new features like <b>Invoices</b> built straight from it.',
+        '<b>One system</b> across AeroGuest’s internal software, the software hotels use to manage reservations, and the guest Web & App, with new features like <b>Invoices</b> built straight from it.',
       ],
     ],
     groups: [
@@ -138,20 +138,20 @@ const STORIES = {
             id: 'build-our-own',
             skills: ['Trade-offs', 'Ambiguity'],
             decision: true,
-            title: 'Build our own, token-first',
+            title: 'Build it from scratch, token-first',
             quote: 'The slowest start, because it stays cheap to maintain and fast to scale.',
             p: [
-              'I compared three paths. Cleaning up the screens we had was the fastest, but <b>only a short-term fix</b>. Theming an open-source kit was <b>a close call</b>: faster to start, but every product would have needed overrides.',
+              'I compared three paths. Cleaning up the existing screens was the fastest, but <b>only a short-term fix</b>. Theming an open-source kit was <b>a close call</b>: faster to start, but every product would have needed overrides.',
             ],
             duel: {
               left: [
                 'The temptation',
                 'Theme an open-source library.',
-                'Faster to start, but it fights our patterns, and every product needs overrides.',
+                'Faster to start, but it fights AeroGuest’s patterns, and every product needs overrides.',
               ],
               right: [
                 'My call',
-                'Our own system, token-first.',
+                'A new system from scratch, token-first.',
                 'Slowest to start, with hotel branding built in and low effort to maintain.',
               ],
             },
@@ -167,7 +167,7 @@ const STORIES = {
                 ['A · Clean up the screens', 'Fastest', 'Low', 'High', 'None'],
                 ['B · Theme a library', 'Fast', 'Medium', 'Medium', 'Limited'],
                 [
-                  '<b>C · Build our own</b>',
+                  '<b>C · Build from scratch</b>',
                   'Slowest',
                   '<b>High</b>',
                   '<b>Low</b>',
@@ -238,11 +238,11 @@ const STORIES = {
                 [
                   '<b>1 · Listen</b>',
                   'Designers, product manager, front-end and back-end developers',
-                  'The limits: what we could change, and what we couldn’t',
+                  'The limits: what could change, and what couldn’t',
                 ],
                 [
-                  '<b>2 · Agree the scope</b>',
-                  'Designers',
+                  '<b>2 · Set the scope</b>',
+                  'Me, then the designers',
                   'One design system for Zest, Flow and the guest Web & App',
                 ],
                 [
@@ -275,7 +275,7 @@ const STORIES = {
             title: 'Find the limits before drawing anything',
             quote: 'A design system engineering can’t build is just a Figma file.',
             p: [
-              'My <b>first month</b> went into understanding the product and how the team worked. Before designing a single component, I needed to know <b>how far we could go</b>.',
+              'My <b>first month</b> went into understanding the product and how the team worked. Before designing a single component, I needed to know <b>how far I could go</b>.',
               'I met the designers and the product manager first, to understand the product. Once I did, I sat down with the <b>front-end and back-end developers</b>: they knew what the code, the data and the processes would allow.',
             ],
             rows: [
@@ -297,15 +297,15 @@ const STORIES = {
           {
             id: 'scope',
             eyebrow: 'Alignment',
-            title: 'One system, agreed with the designers',
+            title: 'One system for three products',
             p: [
-              'With the designers, we agreed to build <b>one design system for all three products</b>, instead of one per product: <b>one set of tokens, one library, one place to fix things</b>.',
+              'I decided to build <b>one design system for all three products</b>, instead of one per product, and brought the designers on board: <b>one set of tokens, one library, one place to fix things</b>.',
               'That meant one system had to work for very different people:',
             ],
             rows: [
               [
                 'Zest',
-                'Our <b>internal software</b>: the AeroGuest team uses it to manage the hotels.',
+                'AeroGuest’s <b>internal software</b>: the AeroGuest team uses it to manage the hotels.',
               ],
               [
                 'Flow',
@@ -353,8 +353,8 @@ const STORIES = {
             eyebrow: 'Pages',
             title: 'Every page, checked with product and engineering',
             p: [
-              'Then I redesigned the platform on the new system, <b>starting with Zest</b>, our internal software, and then the other products.',
-              'I went through it <b>page by page with the product manager and the developers</b>. Each page had its own limits. When the ideal design wasn’t possible, we looked for <b>a solution we all agreed on</b>, instead of a design that would be cut later.',
+              'Then I redesigned the platform on the new system, <b>starting with Zest</b>, AeroGuest’s internal software, and then the other products.',
+              'I went through it <b>page by page with the product manager and the developers</b>. Each page had its own limits. When the ideal design wasn’t possible, I found <b>a solution that worked for users, the roadmap and the code</b>, instead of a design that would be cut later.',
             ],
             steps: [
               ['Design', 'The page, built only from library components.', ''],
@@ -363,7 +363,7 @@ const STORIES = {
                 'With the product manager and developers: what this page can and can’t change.',
                 '',
               ],
-              ['Agree', 'A solution that works for users, the roadmap and the code.', ''],
+              ['Decide', 'A solution that works for users, the roadmap and the code.', ''],
               [
                 'Final design',
                 'Ready for development, with its components already documented.',
@@ -377,7 +377,7 @@ const STORIES = {
             title: 'Built page by page, with a weekly check-in',
             p: [
               'Development started <b>once every page was designed</b>, so the team built from a finished picture, not a moving one.',
-              'We met <b>every week</b>. Developers brought their questions, mostly about <b>interactions</b> and how things should behave, and we answered them together. When an answer was missing from the documentation, <b>I added it</b>, so the next person didn’t have to ask.',
+              'I met the developers <b>every week</b>. They brought their questions, mostly about <b>interactions</b> and how things should behave, and I answered them. When an answer was missing from the documentation, <b>I added it</b>, so the next person didn’t have to ask.',
             ],
             rows: [
               ['Order', 'Page by page, flow by flow, feature by feature.'],
@@ -396,7 +396,7 @@ const STORIES = {
             quote: 'A page can only match the design if its components do.',
             p: [
               'When developers told me something was <b>ready for review</b>, I didn’t start with the page. I checked <b>every component against Figma</b> first.',
-              'Only when the components matched <b>one to one</b> did we move on to the pages, and we went through them <b>one by one until they looked exactly like the design</b>.',
+              'Only when the components matched <b>one to one</b> did I move on to the pages, and I went through them <b>one by one until they looked exactly like the design</b>.',
             ],
             steps: [
               ['Ready for review', 'The developers flag a page or feature as done.', ''],
@@ -416,7 +416,7 @@ const STORIES = {
             eyebrow: 'Result',
             title: 'Before and after',
             p: [
-              'Flow is the software hotels use to manage reservations, guests and property settings. I rebuilt its pages on the new system, and went further than the visuals: I <b>researched again how hotel teams use it</b>, and from that we <b>renamed Bookings to Reservations</b>.',
+              'Flow is the software hotels use to manage reservations, guests and property settings. I rebuilt its pages on the new system, and went further than the visuals: I <b>researched again how hotel teams use it</b>, and from that I <b>renamed Bookings to Reservations</b>.',
               '<b>Details move into tabs and every action sits in one column.</b> The inbox shows the room number and a link to the reservation in its header. In Settings, I <b>redesigned the UX</b>: the horizontal sub-menu is gone, replaced by a new navigation.',
             ],
             reveals: [
@@ -466,7 +466,10 @@ const STORIES = {
             title: 'Impact of the work',
             rows: [
               ['Problem', 'Three products built from screenshots and copy-paste.'],
-              ['Decision', 'Our own system, token-first, structured with Atomic Design.'],
+              [
+                'Decision',
+                'A new system from scratch, token-first, structured with Atomic Design.',
+              ],
               ['Result', 'A complete, scalable and easy-to-maintain system for three products.'],
             ],
           },
@@ -803,25 +806,25 @@ const STORIES = {
               rows: [
                 [
                   '<b>Before&nbsp;week&nbsp;1</b>',
-                  'Development and product teams',
+                  'Me, with the development and product teams',
                   'Meetings on the back-end’s limits and how to approach the problem within them',
-                  'The no-gos: what we couldn’t do',
+                  'The no-gos: what couldn’t be done',
                 ],
                 [
                   '<b>Week 1</b>',
-                  'Guests and hotel staff',
+                  'Me, with guests and hotel staff',
                   'Planning the questions, testing them, then interviews and meetings',
                   '12 guest interviews, staff meetings and a competitive audit',
                 ],
                 [
                   '<b>Week 2</b>',
-                  'Us',
-                  'An affinity map of everything we heard, then the strategies',
+                  'Me',
+                  'An affinity map of everything I heard, then the strategies',
                   'The strategy, and the idea of a link',
                 ],
                 [
                   '<b>Week 3</b>',
-                  'Us, with the developers',
+                  'Me, with the developers',
                   'Designing and testing the flow, and checking it could be built in 3 weeks',
                   'A concept brief and annotated flows',
                 ],
@@ -871,34 +874,30 @@ const STORIES = {
             eyebrow: 'Before week 1',
             title: 'Start with the limits',
             p: [
-              'Before writing a single question, we met the <b>development and product teams</b>. We needed to know what our <b>back-end</b> could and couldn’t do, and how to approach the problem within those limits.',
-              'Those meetings gave us the <b>no-gos</b>: the paths we couldn’t take. Every idea after that started inside them.',
+              'Before writing a single question, I met the <b>development and product teams</b>. I needed to know what the <b>back-end</b> could and couldn’t do, and how to approach the problem within those limits.',
+              'Those meetings gave me the <b>no-gos</b>: the paths I couldn’t take. Every idea after that started inside them.',
             ],
           },
           {
             id: 'week-1',
             skills: ['Framing'],
             eyebrow: 'Week 1',
-            title: 'Ask the right questions, then ask as many people as we could',
+            title: 'Ask the right questions, then ask as many people as I could',
             p: [
-              'First we planned the research: <b>which questions to ask, and how to open them</b>, to understand guests as well as we could, learn as much as possible from every conversation and find the solution that fit them best.',
-              'Then we wrote the questions, <b>for guests and for hotel staff</b>. None of them were closed questions. Alongside the research, a <b>competitive audit</b> of how other products let guests find their booking fed the strategies in week 2.',
+              'First I planned the research: <b>which questions to ask, and how to open them</b>, to understand guests as well as I could, learn as much as possible from every conversation and find the solution that fit them best.',
+              'Then I wrote the questions, <b>for guests and for hotel staff</b>. None of them were closed questions. Alongside the research, a <b>competitive audit</b> of how other products let guests find their booking fed the strategies in week 2.',
             ],
             steps: [
-              [
-                'Plan',
-                'What we needed to learn about guests, and the best way to find it out.',
-                '',
-              ],
+              ['Plan', 'What I needed to learn about guests, and the best way to find it out.', ''],
               [
                 'Write',
-                'Questions for guests, and open questions for hotel staff, who we met more than we interviewed.',
+                'Questions for guests, and open questions for hotel staff, who I met more than I interviewed.',
                 '',
               ],
-              ['Try', 'We tested the questions first, and saw that they worked.', ''],
+              ['Try', 'I tested the questions first, and saw that they worked.', ''],
               [
                 'Ask',
-                'Then as many interviews as we could get: 12 guests, plus meetings with hotel staff.',
+                'Then as many interviews as I could get: 12 guests, plus meetings with hotel staff.',
                 '',
               ],
             ],
@@ -907,10 +906,10 @@ const STORIES = {
             id: 'week-2',
             skills: ['Competing needs'],
             eyebrow: 'Week 2',
-            title: 'From what we heard to a strategy',
+            title: 'From what I heard to a strategy',
             p: [
-              'Week 2 went into <b>processing everything we heard</b> in the interviews with an <b>affinity map</b>: every finding on its own note, grouped with the ones like it until the patterns showed. We kept the most interesting findings, and <b>set aside the points other studies didn’t back up</b>.',
-              'With that, we built the <b>different strategies</b> (see Key decisions), based on the competitive audit and on the back-end’s limits we already knew. That’s where the shape of the solution came from: <b>one link</b> guests open on their own, from the lobby or the room.',
+              'Week 2 went into <b>processing everything I heard</b> in the interviews with an <b>affinity map</b>: every finding on its own note, grouped with the ones like it until the patterns showed. I kept the most interesting findings, and <b>set aside the points other studies didn’t back up</b>.',
+              'With that, I built the <b>different strategies</b> (see Key decisions), based on the competitive audit and on the back-end’s limits I already knew. That’s where the shape of the solution came from: <b>one link</b> guests open on their own, from the lobby or the room.',
             ],
           },
           {
@@ -919,8 +918,8 @@ const STORIES = {
             eyebrow: 'Week 3',
             title: 'Design, test, and check it fits in three weeks',
             p: [
-              'In week 3 we <b>designed the flow, tested it</b> and kept talking to the developers.',
-              'While we were still designing, not at the end, we met the developers to check one thing: <b>could they build it in 3 weeks?</b> This time they could. If they couldn’t, we would have <b>simplified the flow further</b> to fit the time, not moved the deadline.',
+              'In week 3 I <b>designed the flow, tested it</b> and kept talking to the developers.',
+              'While I was still designing, not at the end, I met the developers to check one thing: <b>could they build it in 3 weeks?</b> This time they could. If they couldn’t, I would have <b>simplified the flow further</b> to fit the time, not moved the deadline.',
             ],
           },
           {
@@ -1023,7 +1022,7 @@ const STORIES = {
             p: [
               '<b>Guests type two details they already know</b>, and the flow finds their booking in the PMS. The reservation number is rarely needed.',
               'Delivered <b>within my 3 weeks</b>: a concept brief and annotated flows<span class="rn">, which the developers built in the last 3</span>.',
-              'A side finding, fixed: guests from outside Europe couldn’t get SMS, so <b>we enabled SMS over Wi-Fi</b>.',
+              'A side finding, fixed: guests from outside Europe couldn’t get SMS, <span class="rn">so <b>SMS over Wi-Fi was enabled</b></span>.',
             ],
           },
           {
