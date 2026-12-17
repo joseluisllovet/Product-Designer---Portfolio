@@ -331,7 +331,8 @@ function initReveal(el) {
     };
     const group = (label) => data.groups.find((g) => g.label === label)?.sections || [];
     const results = group('Results');
-    // optional chapter between Key decisions and Results: how the work was done (Design System)
+    // optional chapter between Key decisions and Results: how the work was done. `review: true`
+    // underlines it in sky blue while José reviews it (remove before merging to main)
     const processGroup = data.groups.find((g) => g.label === 'The process');
     const processes = processGroup?.sections || [];
     const problem = group('The problem');
@@ -351,7 +352,7 @@ function initReveal(el) {
       ]),
       ...(processes.length
         ? [
-            `<div class="review-new">${tocGroup(
+            `<div class="${processGroup.review ? 'review-new' : ''}">${tocGroup(
               'The process',
               processes.map((x) => [x.id, x.title]),
             )}</div>`,
@@ -413,7 +414,7 @@ function initReveal(el) {
 
         ${
           processes.length
-            ? `<section class="csb-chapter review-new" id="process">
+            ? `<section class="csb-chapter${processGroup.review ? ' review-new' : ''}" id="process">
           <p class="label csb-chapter__n"><span>03</span> The process</p>
           ${processGroup.title ? `<h2 class="csb-chapter__title">${processGroup.title}</h2>` : ''}
           ${processGroup.lede ? `<p class="csb-chapter__lede">${processGroup.lede}</p>` : ''}

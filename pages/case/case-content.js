@@ -787,6 +787,7 @@ const STORIES = {
       },
       {
         label: 'The process',
+        review: true,
         title: 'Three weeks to shape it, three weeks to build it.',
         lede: 'The project ran for 6 weeks with Shape Up. The first 3 were for research and design, with the developers involved from day one. In the last 3, the developers built it.',
         sections: [
