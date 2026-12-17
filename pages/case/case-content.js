@@ -816,7 +816,7 @@ const STORIES = {
                 [
                   '<b>Week 2</b>',
                   'Us',
-                  'Processing everything we heard and building the strategies',
+                  'An affinity map of everything we heard, then the strategies',
                   'The strategy, and the idea of a link',
                 ],
                 [
@@ -909,7 +909,7 @@ const STORIES = {
             eyebrow: 'Week 2',
             title: 'From what we heard to a strategy',
             p: [
-              'Week 2 went into <b>processing everything we heard</b> in the interviews: pulling out the most interesting findings, and <b>setting aside the points other studies didn’t back up</b>.',
+              'Week 2 went into <b>processing everything we heard</b> in the interviews with an <b>affinity map</b>: every finding on its own note, grouped with the ones like it until the patterns showed. We kept the most interesting findings, and <b>set aside the points other studies didn’t back up</b>.',
               'With that, we built the <b>different strategies</b> (see Key decisions), based on the competitive audit and on the back-end’s limits we already knew. That’s where the shape of the solution came from: <b>one link</b> guests open on their own, from the lobby or the room.',
             ],
           },
