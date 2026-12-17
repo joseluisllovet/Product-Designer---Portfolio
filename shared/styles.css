@@ -232,10 +232,18 @@ section[id] {
   padding-right: max(var(--gutter), env(safe-area-inset-right));
   background: var(--bg);
   border-bottom: 1px solid transparent;
-  transition: border-color 0.3s;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
 }
+/* once the page scrolls: a hairline and a very soft shadow, so the content reads as passing
+   under the bar (an exception to the design system's "no shadows", asked for by José) */
 .nav.scrolled {
   border-color: var(--line);
+  box-shadow: 0 6px 18px -8px rgba(10, 10, 10, 0.1);
+}
+html[data-theme='dark'] .nav.scrolled {
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.55);
 }
 /* scroll progress along the top of the bar (site.js) */
 .nav__progress {

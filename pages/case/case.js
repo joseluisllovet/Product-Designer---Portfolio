@@ -157,13 +157,13 @@ function initReveal(el) {
   );
   // company name for the "More case studies" cards, from the first fact of each story
   const company = (id) => STORIES[id].meta[0][1].split(' · ')[0];
-  // company logos: add a file to images/logos/ and its path here; until then
-  // the card shows the company's initial in the same tile
-  const LOGOS = {};
+  // company logos, shown small and on their own (no tile): add a file to images/logos/ and its
+  // path here; until then the card shows the company's initial in a dark tile
+  const LOGOS = { Formalize: '../../images/logos/formalize.svg' };
   const logoHTML = (company) =>
-    `<span class="cs-more__logo" aria-hidden="true">${
-      LOGOS[company] ? `<img src="${LOGOS[company]}" alt="" width="22" height="22">` : company[0]
-    }</span>`;
+    LOGOS[company]
+      ? `<img class="cs-more__mark" src="${LOGOS[company]}" alt="" aria-hidden="true">`
+      : `<span class="cs-more__logo" aria-hidden="true">${company[0]}</span>`;
 
   function render(index) {
     const c = CASES[index];
@@ -278,7 +278,7 @@ function initReveal(el) {
     };
 
     /* The story, in the same order as Ben's case studies: the problem, the key decisions,
-       then results and impact. On phones each decision's full reasoning folds away. */
+       (optionally the process), then results and impact. On phones each decision's full reasoning folds away. */
     const short = Object.fromEntries(data.short);
     // a section as a card with all its detail shown (no "Read more", as José asked)
     const condensed = (s) => {
@@ -327,6 +327,9 @@ function initReveal(el) {
     };
     const group = (label) => data.groups.find((g) => g.label === label)?.sections || [];
     const results = group('Results');
+    // optional chapter between Key decisions and Results: how the work was done (Design System)
+    const processGroup = data.groups.find((g) => g.label === 'The process');
+    const processes = processGroup?.sections || [];
     const problem = group('The problem');
     const context = group('Key decisions').filter((s) => !s.decision);
     const tocGroup = (label, items) => `
@@ -342,6 +345,14 @@ function initReveal(el) {
         ...context.map((x) => [x.id, x.title]),
         ...decisions.map((x) => [x.id, x.title, num(x)]),
       ]),
+      ...(processes.length
+        ? [
+            `<div class="review-new">${tocGroup(
+              'The process',
+              processes.map((x) => [x.id, x.title]),
+            )}</div>`,
+          ]
+        : []),
       tocGroup(
         'Results and impact',
         results.map((x) => [x.id, x.title]),
@@ -396,8 +407,19 @@ function initReveal(el) {
           <ol class="csb-steps">${decisions.map(decisionStep).join('')}</ol>
         </section>
 
+        ${
+          processes.length
+            ? `<section class="csb-chapter review-new" id="process">
+          <p class="label csb-chapter__n"><span>03</span> The process</p>
+          ${processGroup.title ? `<h2 class="csb-chapter__title">${processGroup.title}</h2>` : ''}
+          ${processGroup.lede ? `<p class="csb-chapter__lede">${processGroup.lede}</p>` : ''}
+          <div class="csb-results">${processes.map(sectionHTML).join('')}</div>
+        </section>`
+            : ''
+        }
+
         <section class="csb-chapter" id="results">
-          <p class="label csb-chapter__n"><span>03</span> Results and impact</p>
+          <p class="label csb-chapter__n"><span>${processes.length ? '04' : '03'}</span> Results and impact</p>
           ${short.Impact ? `<h2 class="csb-chapter__title">${short.Impact}</h2>` : ''}
           <div class="csb-results">${results.map(sectionHTML).join('')}</div>
         </section>

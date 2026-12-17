@@ -26,7 +26,7 @@ const SKILLS = {
 };
 const STORIES = {
   'aeroguest-ds': {
-    read: '9 min',
+    read: '12 min',
     lede: 'Three products were built from screenshots and copy-paste. I built one design system for all of them, from scratch, while they kept shipping.',
     meta: [
       ['Company', 'AeroGuest · Hospitality SaaS'],
@@ -215,6 +215,180 @@ const STORIES = {
             p: [
               'Navigation is <b>one organism with four layouts</b>: profile tab, navigation item, navigation bar and mobile.',
               'It covers the edge cases too: a shadow when text overlaps the body, a warning <b>when the PMS connection is down</b>, and every property status in the hotel switcher: live, on hold, disabled, demo or onboarding.',
+            ],
+          },
+        ],
+      },
+      {
+        label: 'The process',
+        title:
+          'Listen first, design the whole system, then build it page by page with engineering.',
+        lede: 'It was my first big project at AeroGuest, and it started in my first week, before I knew the product well. So I didn’t start in Figma. I started by asking what could change.',
+        sections: [
+          {
+            id: 'at-a-glance',
+            eyebrow: 'At a glance',
+            title: 'Six steps, from kickoff to production',
+            p: [
+              'Every step had <b>the people who would use or build it</b> in the room. Design finished before development started, and nothing shipped until it <b>matched Figma one to one</b>.',
+            ],
+            table: {
+              head: ['Step', 'Who was involved', 'What came out of it'],
+              rows: [
+                [
+                  '<b>1 · Listen</b>',
+                  'Designers, product manager, front-end and back-end developers',
+                  'The limits: what we could change, and what we couldn’t',
+                ],
+                [
+                  '<b>2 · Agree the scope</b>',
+                  'Designers',
+                  'One design system for Zest, Flow and the guest Web & App',
+                ],
+                [
+                  '<b>3 · Components</b>',
+                  'Me, within the back-end’s limits',
+                  'Every component designed and documented',
+                ],
+                [
+                  '<b>4 · Pages</b>',
+                  'Product manager and developers',
+                  'Every page redesigned on the system, starting with Zest',
+                ],
+                [
+                  '<b>5 · Build</b>',
+                  'Developers, every week',
+                  'Pages built one by one, documentation kept up to date',
+                ],
+                [
+                  '<b>6 · Review</b>',
+                  'Developers',
+                  'Components, then pages, checked against Figma until they matched',
+                ],
+              ],
+            },
+          },
+          {
+            id: 'listen',
+            skills: ['Ambiguity'],
+            eyebrow: 'Discovery',
+            title: 'Find the limits before drawing anything',
+            quote: 'A design system engineering can’t build is just a Figma file.',
+            p: [
+              'I joined and started on the system <b>the same week</b>. Before designing a single component, I needed to know <b>how far we could go</b>.',
+              'I met the designers and the product manager first, to understand the product. Once I did, I sat down with the <b>front-end and back-end developers</b>: they knew what the code, the data and the processes would allow.',
+            ],
+            rows: [
+              ['Designers', 'How screens were made today, and where they had drifted apart.'],
+              [
+                'Product manager',
+                'What was on the roadmap, and what couldn’t stop for the system.',
+              ],
+              [
+                'Front-end developers',
+                'How the screens were built, and <b>how much of their structure could change</b>.',
+              ],
+              [
+                'Back-end developers',
+                'What the data and each hotel’s <b>PMS connection</b> allowed, and what had to stay as it was.',
+              ],
+            ],
+          },
+          {
+            id: 'scope',
+            eyebrow: 'Alignment',
+            title: 'One system, agreed with the designers',
+            p: [
+              'With the designers, we agreed to build <b>one design system for all three products</b>: Zest, Flow and the guest Web & App, instead of one per product.',
+              'That decision set the rules for everything after it: <b>one set of tokens, one library, one place to fix things</b>.',
+            ],
+          },
+          {
+            id: 'components',
+            skills: ['Competing needs'],
+            eyebrow: 'Components',
+            title: 'Designed one by one, documented as they were done',
+            p: [
+              'With the back-end’s limits clear, I designed the library <b>component by component</b>. Nothing asked for data or behaviour the back-end couldn’t give.',
+              'Each component was <b>documented as soon as it was finished</b>, before any page used it, so developers never had to guess from a screenshot.',
+            ],
+            cards: [
+              [
+                'Tokens, not values',
+                'Built on the semantic layer',
+                'Components point to semantic tokens like bg-page, <b>never to a hex code</b>. A colour change never touches the code of a component.',
+                'For developers: one token to read, not a value to copy.',
+              ],
+              [
+                'Every state',
+                'Designed once',
+                'Default, hover, focus, loading and disabled, for every size. <b>No state left to improvise</b> while building.',
+                'For developers: no missing states in review.',
+              ],
+              [
+                'Documentation',
+                'Written per component',
+                'Written when a component was finished, and <b>kept up to date</b> while the team built it.',
+                'For developers: one place to check before asking.',
+              ],
+            ],
+          },
+          {
+            id: 'pages',
+            skills: ['Competing needs'],
+            eyebrow: 'Pages',
+            title: 'Every page, checked with product and engineering',
+            p: [
+              'Then I redesigned the platform on the new system, <b>starting with Zest</b>, our internal software, and then the other products.',
+              'I went through it <b>page by page with the product manager and the developers</b>. Each page had its own limits. When the ideal design wasn’t possible, we looked for <b>a solution we all agreed on</b>, instead of a design that would be cut later.',
+            ],
+            steps: [
+              ['Design', 'The page, built only from library components.', ''],
+              [
+                'Check',
+                'With the product manager and developers: what this page can and can’t change.',
+                '',
+              ],
+              ['Agree', 'A solution that works for users, the roadmap and the code.', ''],
+              [
+                'Final design',
+                'Ready for development, with its components already documented.',
+                '',
+              ],
+            ],
+          },
+          {
+            id: 'build',
+            eyebrow: 'Development',
+            title: 'Built page by page, with a weekly check-in',
+            p: [
+              'Development started <b>once every page was designed</b>, so the team built from a finished picture, not a moving one.',
+              'We met <b>every week</b>. Developers brought their questions, mostly about <b>interactions</b> and how things should behave, and we answered them together. When an answer was missing from the documentation, <b>I added it</b>, so the next person didn’t have to ask.',
+            ],
+            rows: [
+              ['Order', 'Page by page, flow by flow, feature by feature.'],
+              [
+                'Questions',
+                'Answered in the weekly meeting, while the work was still in progress.',
+              ],
+              ['Documentation', 'Updated whenever the team needed more detail.'],
+            ],
+          },
+          {
+            id: 'review',
+            skills: ['Systems thinking'],
+            eyebrow: 'Review',
+            title: 'Components first, then pages, until they matched',
+            quote: 'A page can only match the design if its components do.',
+            p: [
+              'When developers told me something was <b>ready for review</b>, I didn’t start with the page. I checked <b>every component against Figma</b> first.',
+              'Only when the components matched <b>one to one</b> did we move on to the pages, and we went through them <b>one by one until they looked exactly like the design</b>.',
+            ],
+            steps: [
+              ['Ready for review', 'The developers flag a page or feature as done.', ''],
+              ['Components', 'Each one checked against Figma: tokens, sizes and states.', ''],
+              ['Pages', 'Reviewed one by one, once every component matches.', ''],
+              ['Match', 'Fixed and checked again, until it looks exactly like the design.', ''],
             ],
           },
         ],

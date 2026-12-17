@@ -627,11 +627,13 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
   font-size: 16px;
   overflow: hidden;
 }
-.cs-more__logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: #fff;
+.cs-more__mark {
+  flex: none;
+  width: auto;
+  height: 14px;
+}
+html[data-theme='dark'] .cs-more__mark {
+  filter: invert(1);
 }
 .cs-more__co {
   font-weight: 500;
@@ -1119,4 +1121,11 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
 .cs-hero.ph--img {
   aspect-ratio: 3 / 2;
   background: transparent;
+}
+/* REVIEW ONLY (remove before merging to main): new text, underlined in sky blue for José */
+.review-new :is(p, h2, h3, b, td, th, dt, dd, li, a) {
+  text-decoration: underline;
+  text-decoration-color: #5ec8f2;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
