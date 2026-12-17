@@ -565,7 +565,7 @@ const STORIES = {
       ['Company', 'AeroGuest · Guest experience'],
       ['Role', 'Product Designer & UX Researcher'],
       ['Method', 'Shape Up'],
-      ['Timeline', '<span class="rn">6 weeks, 2026: 3 design, 3 build</span>'],
+      ['Timeline', '3 weeks, 2026'],
       ['Deliverable', 'Concept brief and annotated flows'],
     ],
     stats: [
@@ -789,7 +789,7 @@ const STORIES = {
         label: 'The process',
         review: true,
         title: 'Three weeks to shape it, three weeks to build it.',
-        lede: 'The project ran for 6 weeks with Shape Up. The first 3 were for research and design, with the developers involved from day one. In the last 3, the developers built it.',
+        lede: 'The whole project ran for 6 weeks with Shape Up. My part was the first 3: research and design, with the developers involved from day one. In the last 3, the developers built it.',
         sections: [
           {
             id: 'at-a-glance',
