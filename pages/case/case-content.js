@@ -299,8 +299,22 @@ const STORIES = {
             eyebrow: 'Alignment',
             title: 'One system, agreed with the designers',
             p: [
-              'With the designers, we agreed to build <b>one design system for all three products</b>: Zest, Flow and the guest Web & App, instead of one per product.',
-              'That decision set the rules for everything after it: <b>one set of tokens, one library, one place to fix things</b>.',
+              'With the designers, we agreed to build <b>one design system for all three products</b>, instead of one per product: <b>one set of tokens, one library, one place to fix things</b>.',
+              'That meant one system had to work for very different people:',
+            ],
+            rows: [
+              [
+                'Zest',
+                'Our <b>internal software</b>: the AeroGuest team uses it to manage the hotels.',
+              ],
+              [
+                'Flow',
+                'The <b>hotels’ software</b>: their staff manage reservations, guests and property settings in it.',
+              ],
+              [
+                'Web & App',
+                'What <b>guests</b> use to check in, open their room door, order extras and check out, in <b>each hotel’s own brand</b>.',
+              ],
             ],
           },
           {
