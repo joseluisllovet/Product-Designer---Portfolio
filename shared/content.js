@@ -128,6 +128,20 @@ CASES.splice(0, CASES.length, ...CASES.filter((c) => !c.hidden));
 // Those without text show "Recommendation coming soon" until the real one arrives.
 const QUOTES = [
   {
+    name: 'Morten Becker Grønning',
+    role: 'Chief Product Officer, AeroGuest',
+    photo: '../../images/morten-becker-gronning.jpg',
+    short:
+      'He involved developers from the planning stage, broke the work into pieces they could build and ship, and agreed on priorities and trade-offs. He knows enough frontend to discuss implementation on the developers’ terms, and he stayed close during the build, so questions got solved quickly.',
+    full: [
+      'As a CPO, I value designers I can hand a messy problem to and trust that it will move forward. José is one of them.',
+      'At AeroGuest he owned the UX for key product areas. He was part of building our design system from scratch, and since then our teams implement and ship new screens noticeably faster, with a consistent and unified language. He then put it to work in the redesign of our platform, rethinking complex, data-heavy screens and keeping them consistent while the product continued to evolve. He also defined our new customer-facing dashboards to provide our users with new and actionable insights.',
+      'He involved developers from the planning stage, broke the work into pieces they could build and ship, and agreed on priorities and trade-offs. He knows enough frontend to discuss implementation on the developers’ terms, and he stayed close during the build, so questions got solved quickly.',
+      'He communicates clearly, raises blockers early, and delivers on time.',
+      'If you need a product designer who owns the outcome and not just the Figma file, talk to José.',
+    ],
+  },
+  {
     name: 'Kasper Tikær',
     role: 'Head of Design, AeroGuest',
     photo: '../../images/kasper-tikaer.jpg',
@@ -150,11 +164,6 @@ const QUOTES = [
       'José is an invaluable product designer within our Product Team at Formalize, with a strong commitment and a positive impact on our team’s efficiency. He built our design system from scratch and owned its ongoing maintenance, while also designing new components and end-to-end pages and flows.',
       'José possesses a strong eye for UI, is highly proficient in Figma, and is highly proactive and self-driven. I wholeheartedly recommend José.',
     ],
-  },
-  {
-    name: 'Morten Becker Grønning',
-    role: 'Chief Product Officer, AeroGuest',
-    photo: '../../images/morten-becker-gronning.jpg',
   },
   {
     name: 'Toni Borras',
