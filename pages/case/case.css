@@ -632,6 +632,10 @@ html[data-theme='dark'] .cs-duel__card--call .cs-duel__label {
   width: auto;
   height: 14px;
 }
+/* AeroGuest's logo is two stacked, tilted words: a little taller so it stays legible */
+.cs-more__mark--aeroguest {
+  height: 26px;
+}
 html[data-theme='dark'] .cs-more__mark {
   filter: invert(1);
 }

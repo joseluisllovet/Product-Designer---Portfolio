@@ -158,11 +158,15 @@ function initReveal(el) {
   // company name for the "More case studies" cards, from the first fact of each story
   const company = (id) => STORIES[id].meta[0][1].split(' · ')[0];
   // company logos, shown small and on their own (no tile): add a file to images/logos/ and its
-  // path here; until then the card shows the company's initial in a dark tile
-  const LOGOS = { Formalize: '../../images/logos/formalize.svg' };
+  // path here (a company without one shows its initial in a dark tile). Both are SVGs in ink,
+  // inverted in dark mode
+  const LOGOS = {
+    AeroGuest: '../../images/logos/aeroguest.svg',
+    Formalize: '../../images/logos/formalize.svg',
+  };
   const logoHTML = (company) =>
     LOGOS[company]
-      ? `<img class="cs-more__mark" src="${LOGOS[company]}" alt="" aria-hidden="true">`
+      ? `<img class="cs-more__mark cs-more__mark--${company.toLowerCase()}" src="${LOGOS[company]}" alt="" aria-hidden="true">`
       : `<span class="cs-more__logo" aria-hidden="true">${company[0]}</span>`;
 
   function render(index) {

@@ -240,10 +240,10 @@ section[id] {
    under the bar (an exception to the design system's "no shadows", asked for by José) */
 .nav.scrolled {
   border-color: var(--line);
-  box-shadow: 0 6px 18px -8px rgba(10, 10, 10, 0.1);
+  box-shadow: 0 8px 22px -8px rgba(10, 10, 10, 0.18);
 }
 html[data-theme='dark'] .nav.scrolled {
-  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.75);
 }
 /* scroll progress along the top of the bar (site.js) */
 .nav__progress {
